@@ -19,15 +19,17 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 .card.lock{outline:2px solid #fff}#info,#notes,#err{margin:8px 0;font-size:.95em}#err{color:#ff8a7a}
 #notes li{margin:3px 0}#hist button{display:block;width:100%;text-align:left;background:#3a2c20;color:#f3e7d1;margin:6px 0;font-weight:normal}
 #dock{position:fixed;left:0;right:0;bottom:0;background:#2b2118ee;border-top:1px solid #6b5438;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}#dock .in{max-width:1000px;margin:0 auto}#dock .big{margin:0}
+#justplay{background:#382b1f;border:1px solid #6b5438;border-radius:8px;margin:8px 0;padding:10px}#justplay .row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}#justplay label{display:flex;flex-direction:column;gap:4px;margin:0;flex:1;min-width:120px}#justplay select{width:100%;min-height:44px}#justplay button{min-height:44px;flex:1;min-width:140px}
 #toast{margin-left:8px;color:#e8c36a;font-size:.95em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #bans button{margin:4px 6px 0 0}.jump{display:inline-block;margin:8px 0;color:#e8c36a}
 </style></head><body><h1>&#9884; Dominion Randomizer</h1><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
-<h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom.</li><li>Don't like something? Use the buttons on that card.</li></ol>
+<h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom.</li><li>Don't like something? Use the buttons on that card.</li><li>Or use Just Play: choose players and how many expansions, then press Just Play. It picks those expansions, a genre, and landscapes, then builds the kingdom.</li><li>Pick random expansions changes only the ticked expansions. You can generate afterward or adjust the selection.</li></ol>
 <h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open its Dominion Strategy Wiki page: exact text, official FAQ and rulings</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
-<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Quick Setup favors cards that need no extra piles, tokens, or mats. Beginner Friendly uses simple cards and avoids harsh Attacks. Treasure Hunt features special Treasures and cards that care about Treasures. Pile Race favors cheap cards, +Buy, and gainers. Long Game favors Duration cards, Projects, and later payoffs, with money and draw. Surprise Me picks a genre the selected expansions can support and shows which one it chose.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count.</li></ul>
+<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Quick Setup favors cards that need no extra piles, tokens, or mats. Beginner Friendly uses simple cards and avoids harsh Attacks. Treasure Hunt features special Treasures and cards that care about Treasures. Pile Race favors cheap cards, +Buy, and gainers. Long Game favors Duration cards, Projects, and later payoffs, with money and draw. Surprise Me picks a genre the selected expansions can support and shows which one it chose.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count.</li><li>Random expansion picks come from the sets that are ticked before the pick. Untick any expansion you do not own, then use Just Play or Pick random expansions. After a random pick, press All if you want the next pick to come from your full collection again.</li></ul>
 </div></details>
+<div id="justplay"><b>Just Play</b><div class="hint">Choose players and how many expansions. Just Play picks the expansions, genre, and landscapes, then builds a kingdom. Pick random expansions only changes the ticked sets.</div><div class="row"><label>Players<select id="jpplayers"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select></label><label>Expansions<select id="jpcount"></select></label><button class="s" id="randsets" type="button">Pick random expansions</button><button id="just" type="button">Just Play</button></div><div id="jpnote" class="hint"></div></div>
 <details><summary>Expansions<div id="setsum" class="hint"></div></summary><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
 <details><summary>&#9881; Options<div id="optsum" class="hint"></div></summary><div class="opts">
@@ -35,7 +37,7 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 <div class="opt"><b>&#127917; Genre</b><select id="genre"></select><div class="hint" id="gdesc"></div></div>
 <div class="opt"><b>&#127183; Kingdom size</b><select id="size"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><div class="hint">How many Kingdom piles go in the Supply. 10 is the standard game.</div></div>
 <div class="opt"><b>&#127748; Landscapes</b><select id="lcount"><option value="0">0 (none)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select><div class="hint">How many Events, Landmarks, Projects and Ways to add (0 = none). Allies and Prophecies are added automatically when your kingdom needs one, and a Trait sometimes shows up if Plunder is on.</div></div>
-<div class="opt"><b>&#129513; Min. expansions</b><select id="minsets"><option value="1" selected>1 (no minimum)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><div class="hint">The kingdom must use cards from at least this many different expansions, so tick at least that many sets above. 1 means no requirement.</div></div>
+<div class="opt"><b>&#129513; Min. expansions</b><select id="minsets"><option value="1" selected>1 (no minimum)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select><div class="hint">The kingdom must use cards from at least this many different expansions, so tick at least that many sets above. 1 means no requirement.</div></div>
 <div class="opt"><b>&#128142; Platinum &amp; Colony</b><select id="plat"><option value="auto">Auto (by Prosperity share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Auto: the more Prosperity cards in the kingdom, the likelier you play with them. Always / Never skips the dice roll. Needs Prosperity ticked.</div></div>
 <div class="opt"><b>&#127962; Shelters</b><select id="shel"><option value="auto">Auto (by Dark Ages share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Shelters replace the starting Estates. Auto works like Platinum &amp; Colony, based on how many Dark Ages cards you drew. Needs Dark Ages ticked.</div></div>
 <div class="opt"><b>&#128295; Filters</b>
@@ -173,6 +175,8 @@ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function sample(p,n){var a=p.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
 var K=[],LS=[],locked={},banned={},notes=[],cur='';
 $('sets').innerHTML=Object.keys(D).map(function(s){return '<label><input type="checkbox" class="sc" value="'+s+'" checked> '+gi(s)+' '+s+(E2.indexOf(s)>=0?' (2nd ed)':'')+'</label>'}).join('');
+var own=Object.keys(D);
+$('jpcount').innerHTML=Object.keys(D).map(function(s,i){return '<option value="'+(i+1)+'"'+(i===2?' selected':'')+'>'+(i+1)+'</option>'}).join('');
 $('genre').innerHTML=Object.keys(G).concat(['Surprise Me']).map(function(g){return '<option>'+g+'</option>'}).join('');
 $('legend').innerHTML=Object.keys(TN).map(function(k){return '<span class="chip"><b>'+TN[k]+'</b> '+TD[k]+'</span>'}).join('');
 function sel(){return [].slice.call(document.querySelectorAll('.sc:checked')).map(function(c){return c.value})}
@@ -344,6 +348,17 @@ function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.lo
  $('info').textContent=K.length?('Seed '+cur+(picked?' · '+picked:'')+' · Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length):'';
  showBans();save()}
 function showSets(){var s=sel();$('setsum').textContent=s.length?('Selected: '+s.join(', ')):'No expansions selected.'}
+function setChecks(list){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=list.indexOf(c.value)>=0});showSets()}
+function poolSize(list){return cards.filter(function(c){return list.indexOf(c.set)>=0&&!banned[c.name]&&!($('noattack').checked&&isAtk(c))}).length}
+function chooseSets(n){var pool=own.slice(),need=$('size').value*1,best=null,bestSize=-1,tries=Math.max(24,pool.length*4);
+ if(n>pool.length)return null;
+ for(var t=0;t<tries;t++){var pick=sample(pool,n),sz=poolSize(pick);if(sz>bestSize){best=pick;bestSize=sz}if(sz>=need)return pick}
+ return best}
+function applyRandomSets(){var n=$('jpcount').value*1;if(!own.length){$('jpnote').textContent='Tick the expansions you own, then pick again.';return null}
+ if(n>own.length){$('jpnote').textContent='Only '+own.length+' owned expansion'+(own.length===1?' is':'s are')+' available. Tick more sets, or choose a smaller number.';return null}
+ if(typeof rnd!='function')rnd=mk(hash(String(Math.random())));
+ var pick=chooseSets(n);if(!pick){$('jpnote').textContent='Could not pick expansions.';return null}
+ setChecks(pick);return pick}
 function showOpts(){var g=$('genre').value,bits=[($('players').value||2)+' players',g==='Surprise Me'&&picked?'Surprise Me: '+picked:g,$('size').value+' cards',$('lcount').value+($('lcount').value==='1'?' landscape':' landscapes')],extra=[];
  if($('minsets').value*1>1)extra.push('min '+$('minsets').value+' sets');
  if($('plat').value!=='auto')extra.push('Plat/Colony '+$('plat').value);
@@ -383,11 +398,13 @@ function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){ret
 function copy(s,m,id){function ok(){$(id).textContent=m}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
 var H=[];function hist(){if(!K.length)return;H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', '),snap:snapshot()});H=H.slice(0,10);save();showH()}
 function showH(){$('hist').innerHTML=H.map(function(h,i){return '<button type="button" data-hist="'+i+'"><b>'+h.s+'</b>: '+h.t+'</button>'}).join('')}
-function save(){try{var st=settings();localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:st.sets,genre:st.genre,size:st.size,lcount:st.lcount,plat:st.plat,shel:st.shel,players:st.players,minsets:st.minsets,evenmix:st.evenmix,noattack:st.noattack,cheap:st.cheap,kingdom:K.length?snapshot():null}))}catch(e){}}
+function save(){try{var st=settings();localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:st.sets,own:own,jpcount:$('jpcount').value,jpnote:$('jpnote').textContent,genre:st.genre,size:st.size,lcount:st.lcount,plat:st.plat,shel:st.shel,players:st.players,minsets:st.minsets,evenmix:st.evenmix,noattack:st.noattack,cheap:st.cheap,kingdom:K.length?snapshot():null}))}catch(e){}}
 function migrate(){var nb={};Object.keys(banned).forEach(function(n){nb[canon(n)]=1});banned=nb;
  H=H.map(function(h){var t=String(h.t||'').replace(/\bHarem\b/g,'Farm').replace(/Sauna\/Avanto/g,'SaunaAvantoPile').replace(/\bSauna\b/g,'Sauna/Avanto').replace(/(^|[^\/])\bAvanto\b/g,'$1Sauna/Avanto').replace(/SaunaAvantoPile/g,'Sauna/Avanto');var out={s:h.s,t:t};if(h.snap)out.snap=h.snap;return out})}
 function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];migrate();
  if(d.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=d.sets.indexOf(c.value)>=0});
+ if(d.own&&d.own.length)own=d.own.filter(function(s){return D[s]});else if(d.sets&&d.sets.length)own=d.sets.slice();
+ if(d.jpcount)$('jpcount').value=d.jpcount;if(d.players)$('jpplayers').value=d.players;if(d.jpnote)$('jpnote').textContent=d.jpnote;
  if(d.genre)$('genre').value=(d.genre==='Surprise Me'||G[d.genre])?d.genre:'Any (pure random)';if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;
  if(d.minsets)$('minsets').value=d.minsets;if(d.evenmix!=null)$('evenmix').checked=!!d.evenmix;if(d.noattack!=null)$('noattack').checked=!!d.noattack;if(d.cheap!=null)$('cheap').checked=!!d.cheap;
  showH();return d}catch(e){return null}}
@@ -395,13 +412,27 @@ function openHash(){var raw=location.hash.length>1?location.hash.slice(1):'';if(
  if(h.indexOf('k=')==0){try{return restore(JSON.parse(h.slice(2)))}catch(e){return false}}
  gen(h);return true}
 $('go').addEventListener('click',function(){gen()});
-$('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true});showSets();save()});
-$('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false});showSets();save()});
+$('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true});own=Object.keys(D);showSets();save()});
+$('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false});own=[];showSets();save()});
+$('jpplayers').addEventListener('change',function(){$('players').value=$('jpplayers').value;showOpts();save()});
+$('players').addEventListener('change',function(){$('jpplayers').value=$('players').value;save()});
+$('jpcount').addEventListener('change',save);
+$('randsets').addEventListener('click',function(){var pick=applyRandomSets();if(!pick)return;showOpts();save();$('jpnote').textContent='Random expansions: '+pick.join(', ')+'. Other settings were left unchanged.'});
+$('just').addEventListener('click',function(){$('players').value=$('jpplayers').value;var pick=applyRandomSets();if(!pick)return;
+ var size=$('size').value*1;$('minsets').value=String(Math.min(pick.length,size));
+ var genres=Object.keys(G).filter(function(g){return g!=='Any (pure random)'&&canSupport(g)});
+ if(!genres.length)genres=['Any (pure random)'];
+ $('genre').value=genres[Math.floor(rnd()*genres.length)];picked='';showG();
+ var landSets=pick.filter(function(s){return L[s]});$('lcount').value=landSets.length?String(Math.floor(rnd()*5)):'0';
+ $('seed').value='';showOpts();gen();
+ var used={};K.forEach(function(c){used[c.set]=1});
+ var ok=pick.every(function(s){return used[s]})&&K.length===$('size').value*1;
+ $('jpnote').textContent=ok?('Just Play chose '+pick.join(', ')+' · '+$('genre').value+' · '+$('lcount').value+($('lcount').value==='1'?' landscape':' landscapes')+' · '+$('players').value+' players. Kingdom uses '+Object.keys(used).join(', ')+'.'):('Just Play chose '+pick.join(', ')+', but could not build a new kingdom. '+($('warn').textContent||''));save()});
 $('copy').addEventListener('click',function(){copy(txt(),'Copied.','copyok')});
 $('share').addEventListener('click',function(){var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}copy(link,'Link copied.','shareok')});
 $('clearhist').addEventListener('click',function(){H=[];save();showH()});
 $('hist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-hist]'):null;if(!b)return;var h=H[+b.getAttribute('data-hist')];if(h&&h.snap)restore(h.snap);else if(h&&h.s)gen(h.s)});
-document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc'))showSets();showOpts();save()});
+document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc')){own=sel();showSets()}showOpts();save()});
 $('seed').addEventListener('input',showOpts);
 $('genre').addEventListener('change',function(){picked='';showG();showOpts()});
 window.addEventListener('hashchange',openHash);

@@ -17,6 +17,10 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen.
 4. Use the buttons on a card if you want a different one.
+5. Or use Just Play. Choose the number of players and expansions, then press Just Play. It randomly picks that many expansions from the sets you ticked, plus a genre and landscapes, and builds the kingdom.
+6. Pick random expansions changes only the ticked expansions. Generate afterward, or adjust the selection yourself.
+
+Random picks use the expansions that are ticked before the pick. Untick any set you do not own first. After a random pick, press All if the next pick should come from your full collection again.
 
 Card buttons:
 
