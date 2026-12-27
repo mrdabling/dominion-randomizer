@@ -14,7 +14,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 ## How to use it
 
 1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected.
-2. Open Options to choose players, a genre, kingdom size, landscapes, and filters.
+2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen.
 4. Use the buttons on a card if you want a different one.
 
