@@ -12,7 +12,7 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 #grid,#land{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .card{position:relative;min-width:0;background:#4a3a2a;border-radius:8px;padding:10px;border-top:6px solid #888}.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}.hd b{flex:1;min-width:0;overflow-wrap:anywhere}.card.land{background:#3a4a3a}
 .card b{font-size:1.02em;display:block}.set{font-size:.78em;opacity:.9;margin-top:4px;display:flex;align-items:center}.ty{font-size:.74em;font-style:italic;margin:3px 0}
-.tags{font-size:.72em;color:#e8c36a;margin:3px 0;min-height:1em}.cost{flex-shrink:0;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
+.tags{font-size:.72em;color:#e8c36a;margin:3px 0;min-height:1em}.pile{font-size:.7em;opacity:.9;margin:3px 0;line-height:1.35}.old{font-size:.72em;opacity:.8;font-weight:normal}#warn{margin:8px 0;font-size:.9em;color:#ffd27a}.cost{flex-shrink:0;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
 .ic{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;background:#f3e7d1;border-radius:50%;padding:2px}.set .ic{width:1.7em;height:1.7em;margin-right:4px}.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.acts button.s{margin:0}a.wk{background:#2f5d7a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:7px 10px;border-radius:8px;display:inline-block}a.wk:hover{background:#3d7399}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#2f241a;border:1px solid #5a4630;border-radius:8px;padding:10px}.opt>b{display:block;color:#e8c36a;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number]{width:100%}.hint{font-size:.8em;opacity:.85;margin-top:6px;line-height:1.4}.opt label{display:block;margin:6px 0 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#5a4630;border-radius:14px;padding:4px 10px;font-size:.8em}.chip b{color:#e8c36a}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5}#guide h3{color:#e8c36a;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:28px;height:28px;object-fit:contain}#notes h3{color:#e8c36a;font-size:.95em;margin:14px 0 4px}#notes ul{margin:4px 0;padding-left:20px;font-size:.9em;line-height:1.5}
 .card.lock{outline:2px solid #fff}#info,#notes,#err{margin:8px 0;font-size:.9em}#err{color:#ff8a7a}
 #notes li{margin:3px 0}#hist div{padding:5px 0;border-bottom:1px solid #5a4630;font-size:.85em}
@@ -21,7 +21,7 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom.</li><li>Don't like something? Use the buttons on that card.</li></ol>
 <h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>Lock</b> keep this card when you generate again</span><span class="chip"><b>Ban</b> never show this card again (Clear bans undoes it)</span><span class="chip"><b>&#128214; Rules</b> open its Dominion Strategy Wiki page: exact text, official FAQ and rulings</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
-<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means the cost can change.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist at the very bottom lists the piles, tokens, mats and special rules your cards need (Curses, Ruins, Potions, Coffers, Debt and so on), scaled to your player count.</li></ul>
+<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist at the very bottom lists the piles, tokens, mats and special rules your cards need (Curses, Ruins, Potions, Coffers, Debt and so on), scaled to your player count.</li></ul>
 </div></details>
 <details open><summary>Expansions</summary><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
@@ -40,7 +40,7 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 <div class="opt"><b>&#127793; Seed</b><input type="text" id="seed" placeholder="random" style="font-size:16px;padding:10px;border-radius:8px;border:0"><div class="hint">A short code that identifies a kingdom. Type one to replay it exactly (with the same settings), or leave it blank for a random kingdom. "Copy share link" lets friends open the same one.</div></div>
 </div></details>
 <button class="big" id="go">Generate Kingdom</button>
-<div id="info"></div><h2>Kingdom</h2><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
+<div id="info"></div><div id="warn"></div><h2>Kingdom</h2><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
 <div><button class="s" id="copy">Copy text</button><button class="s" id="share">Copy share link</button><button class="s" id="clearban">Clear bans</button><button class="s" id="clearhist">Clear history</button></div>
 <details><summary>History (last 10)</summary><div id="hist"></div></details>
 <h2>&#128203; Setup checklist</h2><div id="notes"></div>
@@ -52,30 +52,30 @@ window.onerror=function(m){$('err').textContent='Error: '+m};
 // types: A Action T Treasure V Victory K Attack D Duration R Reaction C Command S Reserve N Night F Fate O Doom H Shadow M Omen L Looter J Castle W Knight G Gathering Z Traveller
 // tags: v village(+2 Actions) d draw(2+ cards) t trash g gain b +buy $ economy p strong terminal c curse-giver j ruins-giver r attack-defense x alt-VP m multiplier
 var D={
-"Base":"Artisan:6:A:g|Bandit:5:AK:|Bureaucrat:4:AK:|Cellar:2:A:|Chapel:2:A:t|Council Room:5:A:dbp|Festival:5:A:vb$|Gardens:4:V:x|Harbinger:3:A:|Laboratory:5:A:d|Library:5:A:dp|Market:5:A:b$|Merchant:3:A:$|Militia:4:AK:$|Mine:5:A:$|Moat:2:AR:dpr|Moneylender:4:A:t$|Poacher:4:A:$|Remodel:4:A:tg|Sentry:5:A:t|Smithy:4:A:dp|Throne Room:4:A:m|Vassal:3:A:$|Village:3:A:v|Witch:5:AK:dc|Workshop:3:A:g",
-"Intrigue":"Baron:4:A:b$|Bridge:4:A:b$|Conspirator:4:A:$|Courtier:5:A:|Courtyard:2:A:dp|Diplomat:4:AR:dr|Duke:5:V:x|Harem:6:TV:$|Ironworks:4:A:g|Lurker:2:A:t|Masquerade:3:A:dt|Mill:4:AV:|Mining Village:4:A:v|Minion:5:AK:$|Nobles:6:AV:vd|Patrol:5:A:d|Pawn:2:A:|Replace:5:AK:tgc|Secret Passage:4:A:d|Shanty Town:3:A:v|Steward:3:A:t$d|Swindler:3:AK:|Torturer:5:AK:dc|Trading Post:5:A:t|Upgrade:5:A:t|Wishing Well:3:A:",
-"Seaside":"Astrolabe:3:TD:$b|Bazaar:5:A:v$|Blockade:4:ADK:gc|Caravan:4:AD:|Corsair:5:ADK:$|Cutpurse:4:AK:$|Fishing Village:3:AD:v$|Haven:2:AD:|Island:4:AV:|Lighthouse:2:AD:$r|Lookout:3:A:t|Merchant Ship:5:AD:$|Monkey:3:AD:|Native Village:2:A:v|Outpost:5:AD:|Pirate:5:ADR:|Sailor:4:AD:|Salvager:4:A:tb|Sea Chart:3:A:|Sea Witch:5:ADK:dc|Smugglers:3:A:|Tactician:5:AD:d|Tide Pools:4:AD:|Treasure Map:4:A:|Treasury:5:A:$|Warehouse:3:A:d|Wharf:5:AD:dbp",
-"Alchemy":"Alchemist:3P:A:d|Apothecary:2P:A:|Apprentice:5:A:td|Familiar:3P:AK:c|Golem:4P:A:|Herbalist:2:A:b$|Philosopher's Stone:3P:T:$|Possession:6P:A:|Scrying Pool:2P:AK:|Transmute:P:A:t|University:2P:A:vg|Vineyard:P:V:x",
-"Prosperity":"Anvil:3:T:g|Bank:7:T:$|Bishop:4:A:t|Charlatan:5:AK:$c|City:5:A:v|Clerk:4:AKR:$|Collection:5:T:b$|Crystal Ball:5:T:$|Expand:7:A:g|Forge:7:A:tg|Grand Market:6:A:b$|Hoard:6:T:$|Investment:4:T:t$|King's Court:7:A:m|Magnate:5:A:d|Mint:5:A:|Monument:4:A:$|Peddler:8:A:$|Quarry:4:T:$|Rabble:5:AK:dp|Tiara:4:T:b|Vault:5:A:d$|War Chest:5:T:g|Watchtower:3:AR:d|Worker's Village:4:A:vb",
-"Cornucopia & Guilds":"Advisor:4:A:|Baker:5:A:$|Butcher:5:A:tg|Candlestick Maker:2:A:b$|Carnival:5:A:|Farmhands:4:A:v|Farrier:2+:A:b|Ferryman:5:A:d|Footpad:5:AK:$|Hamlet:2:A:vb|Herald:4+:A:|Horn of Plenty:5:T:g|Hunting Party:5:A:|Infirmary:3+:A:t|Jester:5:AK:$c|Journeyman:5:A:d|Joust:5:A:$|Menagerie:3:A:d|Merchant Guild:5:A:b$|Plaza:4:A:v|Remake:4:A:t|Shop:3:A:|Soothsayer:5:AK:gc|Stonemason:2+:A:tg|Young Witch:4:AK:dc|Fairgrounds:6:V:x",
-"Hinterlands":"Berserker:5:AK:g|Border Village:6:A:vg|Cartographer:5:A:|Cauldron:5:TK:b$c|Crossroads:2:A:vd|Develop:3:A:tg|Farmland:6:V:t|Fool's Gold:2:TR:$|Guard Dog:3:AR:dr|Haggler:5:A:$g|Highway:5:A:|Inn:5:A:vd|Jack of All Trades:4:A:dt|Margrave:5:AK:db|Nomads:4:A:b$|Oasis:3:A:|Scheme:3:A:|Souk:5:A:b$t|Spice Merchant:4:A:t|Stables:5:A:d|Trader:4:AR:t|Trail:4:AR:|Tunnel:3:VR:|Weaver:4:AR:g|Wheelwright:5:A:g|Witch's Hut:5:AK:dc",
-"Dark Ages":"Altar:6:A:tg|Armory:4:A:g|Band of Misfits:5:AC:|Bandit Camp:5:A:v|Beggar:2:AR:r|Catacombs:5:A:d|Count:5:A:|Counterfeit:5:T:$tb|Cultist:5:AKL:dj|Death Cart:4:AL:t$|Feodum:4:V:x|Forager:3:A:t$b|Fortress:4:A:v|Graverobber:5:A:tg|Hermit:3:A:tg|Hunting Grounds:6:A:d|Ironmonger:4:A:$|Junk Dealer:5:A:t$|Knights:5:AKW:t|Marauder:4:AKL:gj|Market Square:3:AR:|Mystic:5:A:$|Pillage:5:AK:|Poor House:1:A:$|Procession:4:A:m|Rats:4:A:t|Rebuild:5:A:g|Rogue:5:AK:g|Sage:3:A:|Scavenger:4:A:$|Squire:2:A:b|Storeroom:3:A:db|Urchin:3:AK:|Vagrant:2:A:|Wandering Minstrel:4:A:v",
-"Adventures":"Amulet:3:AD:t$|Artificer:5:A:|Bridge Troll:5:ADK:b$|Caravan Guard:3:ADR:r|Coin of the Realm:2:TS:v$|Distant Lands:5:ASV:x|Dungeon:3:AD:|Duplicate:4:AS:g|Gear:3:AD:d|Giant:5:AK:$|Guide:3:AS:|Haunted Woods:5:ADK:d|Hireling:6:AD:d|Lost City:5:A:vd|Magpie:4:A:|Messenger:4:A:b$|Miser:4:A:$|Page:2:AZ:|Peasant:2:AZ:b$|Port:4:A:v|Ranger:4:A:db|Ratcatcher:2:AS:t|Raze:2:A:t|Relic:5:TK:$|Royal Carriage:5:AS:m|Storyteller:5:A:d$|Swamp Hag:5:ADK:$c|Transmogrify:4:AS:tg|Treasure Trove:5:T:$g|Wine Merchant:5:AS:b$",
-"Empires":"Archive:5:AD:|Capital:5:T:b$|Castles:3:VJ:x|Catapult/Rocks:3:AK:tc|Chariot Race:3:A:$|Charm:5:T:b$|City Quarter:8D:A:v|Crown:5:AT:m|Encampment/Plunder:2:A:vd|Enchantress:3:ADK:r|Engineer:4D:A:g|Farmers' Market:3:AG:b$x|Forum:5:A:d|Gladiator/Fortune:3:A:$b|Groundskeeper:5:A:x|Legionary:5:AK:$|Overlord:8D:AC:|Patrician/Emporium:2:A:|Royal Blacksmith:8D:A:d|Sacrifice:4:A:t|Settlers/Bustling Village:2:A:v|Temple:4:AG:tx|Villa:4:A:vb|Wild Hunt:5:AG:x",
-"Nocturne":"Druid:2:AF:b|Faithful Hound:2:AR:d|Guardian:2:ND:r|Monastery:2:N:t|Pixie:2:AF:|Tracker:2:AF:$|Changeling:3:N:|Fool:3:AF:|Ghost Town:3:ND:|Leprechaun:3:AO:$|Night Watchman:3:N:|Secret Cave:3:AD:|Bard:4:AF:$|Blessed Village:4:AF:v|Cemetery:4:V:t|Conclave:4:A:|Devil's Workshop:4:N:g|Exorcist:4:N:t|Necromancer:4:A:|Shepherd:4:A:d|Skulk:4:AKO:b|Cobbler:5:ND:g|Crypt:5:ND:|Cursed Village:5:AO:vd|Den of Sin:5:ND:d|Idol:5:TKF:$c|Pooka:5:A:t|Sacred Grove:5:AF:b$|Tormentor:5:AKO:$|Tragic Hero:5:A:db|Vampire:5:NKO:g|Werewolf:5:ANKO:d|Raider:6:NDK:$",
+"Base":"Artisan:6:A:g|Bandit:5:AK:g|Bureaucrat:4:AK:g|Cellar:2:A:|Chapel:2:A:t|Council Room:5:A:dbp|Festival:5:A:vb$|Gardens:4:V:x|Harbinger:3:A:|Laboratory:5:A:d|Library:5:A:dp|Market:5:A:b$|Merchant:3:A:$|Militia:4:AK:$|Mine:5:A:tg|Moat:2:AR:dpr|Moneylender:4:A:t$|Poacher:4:A:$|Remodel:4:A:tg|Sentry:5:A:t|Smithy:4:A:dp|Throne Room:4:A:m|Vassal:3:A:$|Village:3:A:v|Witch:5:AK:dc|Workshop:3:A:g",
+"Intrigue":"Baron:4:A:b$|Bridge:4:A:b$|Conspirator:4:A:$|Courtier:5:A:|Courtyard:2:A:dp|Diplomat:4:AR:dr|Duke:5:V:x|Farm:6:TV:$|Ironworks:4:A:g|Lurker:2:A:t|Masquerade:3:A:dt|Mill:4:AV:$|Mining Village:4:A:v|Minion:5:AK:$d|Nobles:6:AV:vd|Patrol:5:A:dp|Pawn:2:A:|Replace:5:AK:tgc|Secret Passage:4:A:d|Shanty Town:3:A:v|Steward:3:A:t$d|Swindler:3:AK:$|Torturer:5:AK:dc|Trading Post:5:A:tg|Upgrade:5:A:tg|Wishing Well:3:A:",
+"Seaside":"Astrolabe:3:TD:$b|Bazaar:5:A:v$|Blockade:4:ADK:gc|Caravan:4:AD:|Corsair:5:ADK:$|Cutpurse:4:AK:$|Fishing Village:3:AD:v$|Haven:2:AD:|Island:4:AV:x|Lighthouse:2:AD:$r|Lookout:3:A:t|Merchant Ship:5:AD:$|Monkey:3:AD:|Native Village:2:A:v|Outpost:5:AD:|Pirate:5:ADR:g|Sailor:4:AD:$|Salvager:4:A:tb$|Sea Chart:3:A:|Sea Witch:5:ADK:dc|Smugglers:3:A:g|Tactician:5:AD:db|Tide Pools:4:AD:d|Treasure Map:4:A:tg|Treasury:5:A:$|Warehouse:3:A:d|Wharf:5:AD:dbp",
+"Alchemy":"Alchemist:3P:A:d|Apothecary:2P:A:|Apprentice:5:A:td|Familiar:3P:AK:c|Golem:4P:A:|Herbalist:2:A:b$|Philosopher's Stone:3P:T:$|Possession:6P:A:|Scrying Pool:2P:AK:|Transmute:P:A:tg|University:2P:A:vg|Vineyard:P:V:x",
+"Prosperity":"Anvil:3:T:g$|Bank:7:T:$|Bishop:4:A:t$x|Charlatan:5:AK:$c|City:5:A:v|Clerk:4:AKR:$|Collection:5:T:b$x|Crystal Ball:5:T:$|Expand:7:A:tg|Forge:7:A:tg|Grand Market:6:A:b$|Hoard:6:T:$g|Investment:4:T:t$|King's Court:7:A:m|Magnate:5:A:dp|Mint:5:A:tg|Monument:4:A:$x|Peddler:8*:A:$|Quarry:4:T:$|Rabble:5:AK:d|Tiara:4:T:bm|Vault:5:A:d$p|War Chest:5:T:g|Watchtower:3:AR:d|Worker's Village:4:A:vb",
+"Cornucopia & Guilds":"Advisor:4:A:d|Baker:5:A:$|Butcher:5:A:tg$|Candlestick Maker:2:A:b$|Carnival:5:A:|Farmhands:4:A:v|Farrier:2+:A:b|Ferryman:5:A:d|Footpad:5:AK:$|Hamlet:2:A:vb|Herald:4+:A:|Horn of Plenty:5:T:g|Hunting Party:5:A:|Infirmary:3+:A:t|Jester:5:AK:$c|Journeyman:5:A:d|Joust:5:A:$|Menagerie:3:A:d|Merchant Guild:5:A:b$|Plaza:4:A:v|Remake:4:A:tg|Shop:3:A:|Soothsayer:5:AK:gc|Stonemason:2+:A:tg|Young Witch:4:AK:dc|Fairgrounds:6:V:x",
+"Hinterlands":"Berserker:5:AK:g|Border Village:6:A:vg|Cartographer:5:A:|Cauldron:5:TK:b$c|Crossroads:2:A:vd|Develop:3:A:tg|Farmland:6:V:tg|Fool's Gold:2:TR:$|Guard Dog:3:AR:d|Haggler:5:A:$g|Highway:5:A:|Inn:5:A:vd|Jack of All Trades:4:A:dtp|Margrave:5:AK:db|Nomads:4:A:b$|Oasis:3:A:|Scheme:3:A:|Souk:5:A:b$t|Spice Merchant:4:A:t|Stables:5:A:d|Trader:4:AR:tg|Trail:4:AR:|Tunnel:3:VR:|Weaver:4:AR:g|Wheelwright:5:A:g|Witch's Hut:5:AK:dc",
+"Dark Ages":"Altar:6:A:tg|Armory:4:A:g|Band of Misfits:5:AC:|Bandit Camp:5:A:v|Beggar:2:AR:g|Catacombs:5:A:dp|Count:5:A:|Counterfeit:5:T:$tbm|Cultist:5:AKL:dj|Death Cart:4:AL:t$|Feodum:4:V:x|Forager:3:A:t$b|Fortress:4:A:v|Graverobber:5:A:tg|Hermit:3:A:tg|Hunting Grounds:6:A:dp|Ironmonger:4:A:$|Junk Dealer:5:A:t$|Knights:5:AKW:|Marauder:4:AKL:gj|Market Square:3:AR:b|Mystic:5:A:$|Pillage:5:AK:|Poor House:1:A:$|Procession:4:A:mt|Rats:4:A:t|Rebuild:5:A:gt|Rogue:5:AK:g$|Sage:3:A:|Scavenger:4:A:$|Squire:2:A:b|Storeroom:3:A:db|Urchin:3:AK:|Vagrant:2:A:|Wandering Minstrel:4:A:v",
+"Adventures":"Amulet:3:AD:t$|Artificer:5:A:g|Bridge Troll:5:ADK:b$|Caravan Guard:3:ADR:|Coin of the Realm:2:TS:v$|Distant Lands:5:ASV:x|Dungeon:3:AD:d|Duplicate:4:AS:g|Gear:3:AD:d|Giant:5:AK:$c|Guide:3:AS:|Haunted Woods:5:ADK:d|Hireling:6:AD:d|Lost City:5:A:vd|Magpie:4:A:|Messenger:4:A:b$g|Miser:4:A:$|Page:2:AZ:|Peasant:2:AZ:b$|Port:4:A:v|Ranger:4:A:db|Ratcatcher:2:AS:t|Raze:2:A:t|Relic:5:TK:$|Royal Carriage:5:AS:m|Storyteller:5:A:d$|Swamp Hag:5:ADK:$c|Transmogrify:4:AS:tg|Treasure Trove:5:T:$g|Wine Merchant:5:AS:b$",
+"Empires":"Archive:5:AD:|Capital:5:T:b$|Castles:3:VJ:x|Catapult/Rocks:3:AK:tc|Chariot Race:3:A:$|Charm:5:T:b$|City Quarter:8D:A:v|Crown:5:AT:m|Encampment/Plunder:2:A:vd|Enchantress:3:ADK:d|Engineer:4D:A:g|Farmers' Market:3:AG:b$x|Forum:5:A:db|Gladiator/Fortune:3:A:$b|Groundskeeper:5:A:x|Legionary:5:AK:$|Overlord:8D:AC:|Patrician/Emporium:2:A:|Royal Blacksmith:8D:A:d|Sacrifice:4:A:t|Settlers/Bustling Village:2:A:v|Temple:4:AG:tx|Villa:4:A:vb|Wild Hunt:5:AG:xd",
+"Nocturne":"Druid:2:AF:b|Faithful Hound:2:AR:d|Guardian:2:ND:r|Monastery:2:N:t|Pixie:2:AF:|Tracker:2:AF:$|Changeling:3:N:g|Fool:3:AF:|Ghost Town:3:ND:|Leprechaun:3:AO:$g|Night Watchman:3:N:|Secret Cave:3:AD:$|Bard:4:AF:$|Blessed Village:4:AF:v|Cemetery:4:V:t|Conclave:4:A:$|Devil's Workshop:4:N:g|Exorcist:4:N:t|Necromancer:4:A:|Shepherd:4:A:d|Skulk:4:AKO:bg|Cobbler:5:ND:g|Crypt:5:ND:|Cursed Village:5:AO:vd|Den of Sin:5:ND:d|Idol:5:TKF:$c|Pooka:5:A:td|Sacred Grove:5:AF:b$|Tormentor:5:AKO:$|Tragic Hero:5:A:db|Vampire:5:NKO:g|Werewolf:5:ANKO:d|Raider:6:NDK:$",
 "Renaissance":"Border Guard:2:A:|Ducat:2:T:b$|Lackeys:2:A:dv|Acting Troupe:3:A:v|Cargo Ship:3:AD:$g|Experiment:3:A:d|Improve:3:A:$tg|Flag Bearer:4:A:$|Hideout:4:A:vt|Inventor:4:A:g|Mountain Village:4:A:v|Patron:4:AR:$|Priest:4:A:t$|Research:4:AD:t|Silk Merchant:4:A:db|Old Witch:5:AK:dc|Recruiter:5:A:dt|Scepter:5:TC:$m|Scholar:5:A:d|Sculptor:5:A:g|Seer:5:A:|Spices:5:T:b$|Swashbuckler:5:A:d|Treasurer:5:A:$t|Villain:5:AK:$",
-"Menagerie":"Black Cat:2:AKR:dc|Sleigh:2:AR:g|Supplies:2:T:$|Camel Train:3:A:g|Goatherd:3:A:t|Scrap:3:A:tg|Sheepdog:3:AR:d|Snowy Village:3:A:vb|Stockpile:3:T:b$|Bounty Hunter:4:A:$|Cardinal:4:AK:$|Cavalry:4:A:db|Groom:4:A:g|Hostelry:4:A:v|Village Green:4:ADR:v|Barge:5:AD:db|Coven:5:AK:$c|Displace:5:A:g|Falconer:5:AR:g|Fisherman:5:A:|Gatekeeper:5:ADK:$|Hunting Lodge:5:A:vd|Kiln:5:A:$g|Livery:5:A:$|Mastermind:5:AD:m|Paddock:5:A:$|Sanctuary:5:A:b|Destrier:6:A:|Wayfarer:6:A:|Animal Fair:7:A:b$",
-"Allies":"Bauble:2:T:b$|Sycophant:2:A:$|Townsfolk (split):2:A:|Augurs (split):3:A:|Clashes (split):3:AK:|Forts (split):3:A:|Importer:3:AD:g|Merchant Camp:3:A:v|Odysseys (split):3:A:|Sentinel:3:A:t|Underling:3:A:|Wizards (split):3:A:|Broker:4:A:t|Carpenter:4:A:g|Courier:4:A:$|Innkeeper:4:A:d|Royal Galley:4:AD:|Town:4:A:v|Barbarian:5:AK:g|Capital City:5:A:$|Contract:5:TD:$|Emissary:5:A:d|Galleria:5:T:b$|Guildmaster:5:T:$|Highwayman:5:ADK:|Hunter:5:A:|Modify:5:A:tg|Skirmisher:5:AK:|Specialist:5:A:|Swap:5:A:g|Marquis:6:A:d",
-"Rising Sun":"Fishmonger:2:AH:b$|Snake Witch:2:AK:c|Aristocrat:3:A:|Craftsman:3:A:g|Riverboat:3:AD:|Root Cellar:3:A:d|Alley:4:AH:|Change:4:A:tg|Ninja:4:AKH:|Poet:4:AM:|River Shrine:4:AM:t|Rustic Village:4:AM:v|Gold Mine:5:A:bg|Imperial Envoy:5:A:db|Kitsune:5:AKM:c|Litter:5:A:vd|Rice Broker:5:A:td|Ronin:5:AH:d|Tanuki:5:AH:tg|Tea House:5:AM:$|Mountain Shrine:5D:AM:t|Daimyo:6D:AC:m|Samurai:6:ADK:$|Rice:7:T:b$|Artist:8D:A:d",
-"Plunder":"Cage:2:TD:|Grotto:2:AD:|Jewelled Egg:2:T:b$|Search:2:AD:$|Shaman:2:A:t$|Secluded Shrine:3:AD:t$|Siren:3:ADK:dc|Stowaway:3:ADR:d|Taskmaster:3:AD:$|Abundance:4:TD:b$|Cabin Boy:4:AD:$|Crucible:4:T:t$|Flagship:4:ADC:m$|Fortune Hunter:4:A:$|Gondola:4:TD:$|Harbor Village:4:A:v|Landing Party:4:AD:vd|Mapmaker:4:AR:d|Maroon:4:A:td|Rope:4:TD:b$t|Swamp Shacks:4:A:vd|Tools:4:T:g|Buried Treasure:5:TD:b$|Crew:5:AD:d|Cutthroat:5:ADK:|Enlarge:5:AD:tg|Figurine:5:T:db|First Mate:5:A:d|Frigate:5:ADK:$|Longship:5:AD:v|Mining Road:5:A:b$|Pendant:5:T:$|Pickaxe:5:T:t$|Pilgrim:5:A:d|Quartermaster:5:AD:g|Silver Mine:5:T:$g|Trickster:5:AK:c|Wealthy Village:5:A:v|Sack of Loot:6:T:b$|King's Cache:7:T:$",
-"Promos":"Black Market:3:A:$|Captain:6:ADC:|Church:3:AD:t|Envoy:4:A:d|Walled Village:4:A:v|Dismantle:4:A:tg|Sauna:4:A:|Governor:5:A:g|Avanto:5:A:d|Stash:5:T:$|Marchland:5:V:x|Prince:8:ADC:"};
+"Menagerie":"Black Cat:2:AKR:dc|Sleigh:2:AR:|Supplies:2:T:$|Camel Train:3:A:|Goatherd:3:A:t|Scrap:3:A:tg|Sheepdog:3:AR:d|Snowy Village:3:A:vb|Stockpile:3:T:b$|Bounty Hunter:4:A:$|Cardinal:4:AK:$|Cavalry:4:A:db|Groom:4:A:g|Hostelry:4:A:v|Village Green:4:ADR:v|Barge:5:AD:db|Coven:5:AK:$c|Displace:5:A:g|Falconer:5:AR:g|Fisherman:5*:A:|Gatekeeper:5:ADK:$|Hunting Lodge:5:A:vd|Kiln:5:A:$g|Livery:5:A:$|Mastermind:5:AD:m|Paddock:5:A:$|Sanctuary:5:A:b|Destrier:6*:A:d|Wayfarer:6*:A:d|Animal Fair:7:A:b$",
+"Allies":"Bauble:2:T:b$|Sycophant:2:A:$|Townsfolk (split):2:A:d|Augurs (split):3:A:cdt|Clashes (split):3:A:dx|Forts (split):3:A:dg|Importer:3:AD:g|Merchant Camp:3:A:v|Odysseys (split):3:A:dg|Sentinel:3:A:t|Underling:3:A:|Wizards (split):3:A:tgcdv|Broker:4:A:t|Carpenter:4:A:g|Courier:4:A:$|Innkeeper:4:A:d|Royal Galley:4:AD:m|Town:4:A:v|Barbarian:5:AK:$c|Capital City:5:A:$v|Contract:5:TD:$|Emissary:5:A:d|Galleria:5:A:b$|Guildmaster:5:A:$|Highwayman:5:ADK:d|Hunter:5:A:|Modify:5:A:tg|Skirmisher:5:AK:|Specialist:5:A:m|Swap:5:A:g|Marquis:6:A:db",
+"Rising Sun":"Fishmonger:2:AH:b$|Snake Witch:2:AK:c|Aristocrat:3:A:|Craftsman:3:A:g|Riverboat:3:AD:|Root Cellar:3:A:d|Alley:4:AH:|Change:4:A:tg|Ninja:4:AKH:|Poet:4:AM:|River Shrine:4:AM:tg|Rustic Village:4:AM:v|Gold Mine:5:A:bg|Imperial Envoy:5:A:db|Kitsune:5:AKM:c|Litter:5:A:vd|Rice Broker:5:A:td|Ronin:5:AH:d|Tanuki:5:AH:tg|Tea House:5:AM:$|Mountain Shrine:5D:AM:t$|Daimyo:6D:AC:m|Samurai:6:ADK:$|Rice:7:T:b$|Artist:8D:A:d",
+"Plunder":"Cage:2:TD:|Grotto:2:AD:|Jewelled Egg:2:T:b$|Search:2:AD:$|Shaman:2:A:t$|Secluded Shrine:3:AD:t$|Siren:3:ADK:dct|Stowaway:3:ADR:d|Taskmaster:3:AD:$|Abundance:4:TD:b$|Cabin Boy:4:AD:$|Crucible:4:T:t$|Flagship:4:ADC:m$|Fortune Hunter:4:A:$|Gondola:4:TD:$|Harbor Village:4:A:v|Landing Party:4:AD:vd|Mapmaker:4:AR:d|Maroon:4:A:td|Rope:4:TD:b$t|Swamp Shacks:4:A:vd|Tools:4:T:g|Buried Treasure:5:TD:b$|Crew:5:AD:d|Cutthroat:5:ADK:|Enlarge:5:AD:tg|Figurine:5:T:db|First Mate:5:A:d|Frigate:5:ADK:$|Longship:5:AD:vd|Mining Road:5:A:b$|Pendant:5:T:$|Pickaxe:5:T:t$|Pilgrim:5:A:d|Quartermaster:5:AD:g|Silver Mine:5:T:$g|Trickster:5:AK:c|Wealthy Village:5:A:v|Sack of Loot:6:T:b$|King's Cache:7:T:$m",
+"Promos":"Black Market:3:A:$|Captain:6:ADC:|Church:3:AD:t|Envoy:4:A:dp|Walled Village:4:A:v|Dismantle:4:A:tg|Sauna/Avanto:4:A:td|Governor:5:A:g|Stash:5:T:$|Marchland:5:V:xb|Prince:8:ADC:"};
 var GL={"Base":"🏰","Intrigue":"🗝️","Seaside":"⚓","Alchemy":"⚗️","Prosperity":"💰","Cornucopia & Guilds":"🌽","Hinterlands":"🧭","Dark Ages":"💀","Adventures":"🗡️","Empires":"👑","Nocturne":"🌙","Renaissance":"📜","Menagerie":"🐴","Allies":"🤝","Rising Sun":"🌅","Plunder":"🏴‍☠️","Promos":"⭐"};
 var ICF={"Base":"180px-Dominion_icon.png","Intrigue":"164px-Intrigue_icon.png","Seaside":"152px-Seaside_icon.png","Alchemy":"107px-Alchemy_icon.png","Prosperity":"171px-Prosperity_icon.png","Cornucopia & Guilds":"180px-Cornucopia_&_Guilds_icon.png","Hinterlands":"180px-Hinterlands_icon.png","Dark Ages":"151px-Dark_Ages_icon.png","Adventures":"152px-Adventures_icon.png","Empires":"180px-Empires_icon.png","Nocturne":"167px-Nocturne_icon.png","Renaissance":"180px-Renaissance_icon.png","Menagerie":"172px-Menagerie_(expansion)_icon.png","Allies":"168px-Allies_icon.png","Rising Sun":"180px-Rising_Sun_icon.png","Plunder":"163px-Plunder_(expansion)_icon.png","Promos":"177px-Promo_icon.png"};
 function gi(s){return '<img class="ic" data-s="'+s+'" src="Icons/'+encodeURIComponent(ICF[s])+'" alt="" onerror="icoFail(this)">'}
 window.icoFail=function(el){var sp=document.createElement('span');sp.textContent=GL[el.getAttribute('data-s')]||'';el.parentNode.replaceChild(sp,el)};
 window.coFail=function(el){var p=el.parentNode;p.className='cost';p.textContent=p.getAttribute('data-c')};
-function ci(c){var m=c.match(/^([0-9]*)([+]?)([PD]?)$/);if(!m||c==='')return '';var n=m[1],pl=m[2],t=m[3],f='';
- if(t==='D'&&n!=='')f='Debt'+n+'.png';else if(n!==''&&pl)f='180px-Coin'+n+'plus.png';else if(n!=='')f='180px-Coin'+n+'.png';
+function ci(c){var m=c.match(/^([0-9]*)([+*]?)([PD]?)$/);if(!m||c==='')return '';var n=m[1],pl=m[2],t=m[3],f='';
+ if(t==='D'&&n!=='')f='Debt'+n+'.png';else if(n!==''&&pl==='+')f='180px-Coin'+n+'plus.png';else if(n!==''&&pl==='*')f='180px-Coin'+n+'star.png';else if(n!=='')f='180px-Coin'+n+'.png';
  if(!f&&t!=='P')return '';var o='';
  if(f)o+='<img class="co" src="Icons/'+f+'" alt="" onerror="coFail(this)">';
  if(t==='P')o+='<img class="co" src="Icons/111px-Potion.png" alt="P" onerror="coFail(this)">';return o}
@@ -93,7 +93,7 @@ var L={
 "Promos":{Event:"Summon:5"}};
 var TY={A:'Action',T:'Treasure',V:'Victory',K:'Attack',D:'Duration',R:'Reaction',C:'Command',S:'Reserve',N:'Night',F:'Fate',O:'Doom',H:'Shadow',M:'Omen',L:'Looter',J:'Castle',W:'Knight',G:'Gathering',Z:'Traveller'};
 var TN={v:'Village',d:'Draw',t:'Trasher',g:'Gainer',b:'+Buy',$:'Economy',p:'Terminal',c:'Curser',j:'Junk-giver',r:'Defense',x:'Alt-VP',m:'Multiplier'};
-var TD={v:'gives +2 Actions or more, so you can play more cards per turn',d:'draws 2 or more cards',t:'removes cards from your deck',g:'gains cards from the Supply',b:'gives +Buy to buy more cards',$:'makes extra coins',p:'a strong terminal Action (no +Actions) that suits simple money decks',c:'hands out Curses',j:'hands out Ruins',r:'protects you from Attacks',x:'worth Victory Points in an unusual way',m:'plays another card more than once'};
+var TD={v:'gives +2 Actions or more, or +2 Villagers, so you can play more cards',d:'draws 2 or more cards, including on the next turn',t:'trashes cards from your own deck',g:'gains cards from the Supply',b:'gives +Buy to buy more cards',$:'a real money card, usually +$2 or more, or a Treasure whose job is money',p:'a strong terminal Action (no +Actions) that suits simple money decks',c:'hands out Curses',j:'hands out Ruins',r:'protects you from Attacks, or a Reaction that blunts them',x:'worth Victory Points in an unusual way',m:'plays another card more than once'};
 var GD={'Any (pure random)':'Completely random. No scoring, so anything goes.','Engine':'Favors Villages, draw, +Buy and trashing so you can chain many Actions in one turn.','Big Money+':'Favors money cards plus a couple of strong terminal draw or Attack cards, with few Villages and no multipliers.','Attack-heavy':'Lots of Attacks and Curse-givers. Expect plenty of interaction.','Peaceful':'No Attacks. Villages and draw let you build in your own corner.','Trash & Build':'Trashers and gainers: thin your deck, then build something powerful.','Curse Fest':'Curse-givers plus trashing and Reactions to survive them.','Alt-VP / Gardens-style':'Alternate Victory Point cards, +Buy and gainers: go wide and fill the board.','Villages & Multipliers':'Throne Room-style cards, Villages and draw for huge turns.','Sloggy / Draw-light':'Slow, grindy games with Curses and Attacks and little draw.'};
 function showG(){var e=$('gdesc');if(e)e.textContent=GD[$('genre').value]||''}
 function wk(name){var ps=name.replace(/ \(split\)$/,'').split('/');return ps.map(function(p){return '<a class="wk" target="_blank" rel="noopener" href="https://wiki.dominionstrategy.com/index.php/'+encodeURIComponent(p.replace(/ /g,'_'))+'" title="Open '+p+' on the Dominion Strategy Wiki (rules and FAQ)">&#128214; '+(ps.length>1?p:'Rules')+'</a>'}).join('')}
@@ -102,12 +102,14 @@ var LIAISON="Bauble,Sycophant,Importer,Underling,Broker,Contract,Emissary,Guildm
 var LOOT="Cultist,Death Cart,Marauder".split(',');
 function num(c){var n=parseInt(c,10);return isNaN(n)?0:n}
 function fmt(c){if(c==='')return '';var w=c.match(/^([0-9]+)[+]([0-9]+D)$/);if(w)return '$'+w[1]+' + '+w[2];if(/D/.test(c)&&!/P/.test(c))return c;var m=c.match(/^([0-9]*)(.*)$/);return (m[1]!==''?'$'+m[1]:'')+m[2]}
+function canon(n){if(n==='Harem')return 'Farm';if(n==='Sauna'||n==='Avanto')return 'Sauna/Avanto';return n}
+function isAtk(c){return c.types.indexOf('K')>=0||!!(SPLIT[c.name]&&SPLIT[c.name].atk)}
 function tyStr(t){return t.split('').map(function(x){return TY[x]}).filter(Boolean).join(' - ')}
 var cards=[];Object.keys(D).forEach(function(s){D[s].split('|').forEach(function(e){var p=e.split(':');cards.push({name:p[0],set:s,cost:p[1],types:p[2]||'',tags:p[3]||'',kind:'Kingdom'})})});
 var lands=[];Object.keys(L).forEach(function(s){Object.keys(L[s]).forEach(function(k){L[s][k].split(',').forEach(function(n){var p=n.split(':');lands.push({name:p[0],set:s,kind:k,cost:p[1]===undefined?'':p[1],types:'',tags:''})})})});
 function cnt(k,t){return k.filter(function(c){return c.tags.indexOf(t)>=0}).length}
 function mn(a,b){return Math.min(a,b)}
-function att(k){return k.filter(function(c){return c.types.indexOf('K')>=0}).length}
+function att(k){return k.filter(isAtk).length}
 var G={
 "Any (pure random)":function(k){return 0},
 "Engine":function(k){var v=cnt(k,'v'),d=cnt(k,'d');return mn(v,3)*3+mn(d,3)*3+mn(cnt(k,'b'),2)*2+mn(cnt(k,'t'),2)*2+(cnt(k,'g')?1:0)+(cnt(k,'m')?1:0)-(v&&d?0:6)-mn(att(k),3)*.5},
@@ -127,21 +129,49 @@ $('sets').innerHTML=Object.keys(D).map(function(s){return '<label><input type="c
 $('genre').innerHTML=Object.keys(G).map(function(g){return '<option>'+g+'</option>'}).join('');
 $('legend').innerHTML=Object.keys(TN).map(function(k){return '<span class="chip"><b>'+TN[k]+'</b> '+TD[k]+'</span>'}).join('');
 function sel(){return [].slice.call(document.querySelectorAll('.sc:checked')).map(function(c){return c.value})}
-function pool(){var s=sel();return cards.filter(function(c){return s.indexOf(c.set)>=0&&!banned[c.name]&&!($('noattack').checked&&c.types.indexOf('K')>=0)})}
+function pool(){var s=sel();return cards.filter(function(c){return s.indexOf(c.set)>=0&&!banned[c.name]&&!($('noattack').checked&&isAtk(c))})}
 function score(k){var f=G[$('genre').value](k),n=$('size').value*1;var sets={};k.forEach(function(c){sets[c.set]=1});var ns=Object.keys(sets).length;
  var pen=ns<$('minsets').value*1?-50:0;if($('evenmix').checked){pen-=Math.abs(ns-mn(sel().length,n))*2}
  if($('cheap').checked){var ch=k.filter(function(c){var v=num(c.cost);return v>=2&&v<=3&&!/[PD]/.test(c.cost)}).length;if(ch<2)pen-=30}
  return f+pen}
+function poolHas(t){return pool().some(function(c){return c.tags.indexOf(t)>=0})}
+function poolAtk(){return pool().filter(isAtk).length}
+function issues(k){
+ var g=$('genre').value,out=[],n=$('size').value*1,sets={};k.forEach(function(c){sets[c.set]=1});
+ var ns=Object.keys(sets).length, need=$('minsets').value*1;
+ if(need>1&&ns<need)out.push('This kingdom uses '+ns+' expansion'+(ns==1?'':'s')+', but Min. expansions is '+need+'.');
+ if($('cheap').checked){var ch=k.filter(function(c){var v=num(c.cost);return v>=2&&v<=3&&!/[PD]/.test(c.cost)}).length;if(ch<2)out.push('Need 2+ cheap cards is on, but this kingdom has only '+ch+'.');}
+ if($('noattack').checked&&att(k))out.push('No Attacks is on, but this kingdom still has an Attack.');
+ if(g==='Engine'&&(!cnt(k,'v')||!cnt(k,'d')))out.push('Engine wants at least one Village and one Draw card.');
+ if(g==='Big Money+'&&cnt(k,'v')>2)out.push('Big Money+ prefers few Villages.');
+ if(g==='Big Money+'&&cnt(k,'m'))out.push('Big Money+ prefers no multipliers.');
+ if(g==='Attack-heavy'&&att(k)<3)out.push('Attack-heavy wants at least 3 Attacks. This pool can supply '+poolAtk()+'.');
+ if(g==='Peaceful'&&(att(k)||cnt(k,'c')))out.push('Peaceful wants no Attacks and no Curse-givers.');
+ if(g==='Trash & Build'&&!cnt(k,'t'))out.push('Trash & Build wants at least one Trasher.');
+ if(g==='Curse Fest'&&!cnt(k,'c'))out.push('Curse Fest wants at least one Curser. This pool has '+(poolHas('c')?'some':'none')+'.');
+ if(g==='Alt-VP / Gardens-style'&&!cnt(k,'x'))out.push('Alt-VP wants at least one Alt-VP card. This pool has '+(poolHas('x')?'some':'none')+'.');
+ if(g==='Villages & Multipliers'&&(!cnt(k,'m')||!cnt(k,'v')))out.push('Villages & Multipliers wants a Village and a Multiplier. This pool has '+(poolHas('m')?'a multiplier':'no multiplier')+'.');
+ if(g==='Sloggy / Draw-light'&&cnt(k,'d')>3)out.push('Sloggy prefers little draw.');
+ return out}
+function fail(msg){$('warn').textContent=msg+(K.length?' The previous kingdom is still shown.':'')}
 function gen(seedStr){
  var s=seedStr||$('seed').value.trim()||Math.random().toString(36).slice(2,8);cur=s;rnd=mk(hash(s));
- var p=pool(),n=$('size').value*1;if(p.length<n){$('info').textContent='Select more expansions (need at least '+n+' cards).';return}
- var keep=K.filter(function(c){return locked[c.name]});
+ var p=pool(),n=$('size').value*1;
+ if(sel().length<$('minsets').value*1){fail('Min. expansions is '+$('minsets').value+', but only '+sel().length+' expansion'+(sel().length==1?' is':'s are')+' selected.');return}
+ if(p.length<n){fail('Select more expansions or lower Kingdom size (need at least '+n+' cards, this pool has '+p.length+').');return}
+ var dropped=[];
+ Object.keys(locked).forEach(function(name){if(!p.some(function(c){return c.name==name})){delete locked[name];dropped.push(name)}});
+ var keep=K.filter(function(c){return locked[c.name]&&p.some(function(x){return x.name==c.name})});
+ if(keep.length>n)keep=keep.slice(0,n);
  var rest=p.filter(function(c){return keep.indexOf(c)<0}),best=null,bs=-1e9;
  var m=n-keep.length;
- for(var r=0;r<4;r++){var k=keep.concat(sample(rest,m)),sc=score(k);
-  for(var it=0;it<250&&m>0;it++){var i=keep.length+Math.floor(rnd()*m),c=rest[Math.floor(rnd()*rest.length)];if(k.indexOf(c)>=0)continue;var k2=k.slice();k2[i]=c;var s2=score(k2);if(s2>=sc){k=k2;sc=s2}}
+ if(m>rest.length){fail('Not enough unlocked cards left to fill the kingdom.');return}
+ for(var r=0;r<8;r++){var k=keep.concat(sample(rest,m)),sc=score(k);
+  for(var it=0;it<400&&m>0;it++){var i=keep.length+Math.floor(rnd()*m),c=rest[Math.floor(rnd()*rest.length)];if(k.indexOf(c)>=0)continue;var k2=k.slice();k2[i]=c;var s2=score(k2);if(s2>=sc){k=k2;sc=s2}}
   if(sc>bs){bs=sc;best=k}}
- K=best;pickLand();setup();render();hist()}
+ K=best;pickLand();setup();render();hist();
+ var warn=issues(K);if(dropped.length)warn.unshift('Unlocked '+dropped.join(', ')+' because '+(dropped.length==1?'it is':'they are')+' not in the current card pool.');
+ $('warn').textContent=warn.join(' ')}
 function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]});
  var kinds=lp.filter(function(l){return l.kind!='Prophecy'&&l.kind!='Trait'&&l.kind!='Ally'});
  LS=sample(kinds,n);
@@ -151,6 +181,7 @@ function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l
  if(s.indexOf('Plunder')>=0&&n>0&&rnd()<.4){var tr=lp.filter(function(l){return l.kind=='Trait'}),t=sample(tr,1)[0],tgt=sample(K.filter(function(c){return c.types.indexOf('A')>=0}),1)[0];if(t&&tgt){t=Object.assign({},t);t.note='on '+tgt.name;LS.push(t)}}
  LS=LS.filter(Boolean)}
 var ALS={Townsfolk:'Town Crier, Blacksmith, Miller, Elder',Augurs:'Herb Gatherer, Acolyte, Sorceress, Sibyl',Clashes:'Battle Plan, Archer, Warlord, Territory',Forts:'Tent, Garrison, Hill Fort, Stronghold',Odysseys:'Old Map, Voyage, Sunken Treasure, Distant Shore',Wizards:'Student, Conjurer, Sorcerer, Lich'};
+var SPLIT={'Townsfolk (split)':{atk:0,txt:ALS.Townsfolk},'Augurs (split)':{atk:1,txt:ALS.Augurs},'Clashes (split)':{atk:1,txt:ALS.Clashes},'Forts (split)':{atk:0,txt:ALS.Forts},'Odysseys (split)':{atk:0,txt:ALS.Odysseys},'Wizards (split)':{atk:1,txt:ALS.Wizards},'Sauna/Avanto':{atk:0,txt:'Sauna, then Avanto'},'Catapult/Rocks':{atk:1,txt:'Catapult, then Rocks'},'Encampment/Plunder':{atk:0,txt:'Encampment, then Plunder'},'Gladiator/Fortune':{atk:0,txt:'Gladiator, then Fortune'},'Patrician/Emporium':{atk:0,txt:'Patrician, then Emporium'},'Settlers/Bustling Village':{atk:0,txt:'Settlers, then Bustling Village'},'Castles':{atk:0,txt:'Humble Castle through King\'s Castle'},'Knights':{atk:1,txt:'10 different Knights'}};
 var HL={'Cemetery':'Haunted Mirror','Secret Cave':'Magic Lamp','Pooka':'Cursed Gold','Pixie':'Goat','Shepherd':'Pasture','Tracker':'Pouch','Fool':'Lucky Coin'};
 function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=function(x){return K.filter(function(y){return y.set==x}).length};
  function add(k,t){notes.push({c:k,t:t})}
@@ -182,6 +213,9 @@ function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=fu
  var es=nm(K.filter(function(x){return x.set=='Empires'&&x.name.indexOf('/')>=0}));
  if(es.length)add('p','<b>Empires split piles:</b> '+jn(es)+'. Five of each card, the cheaper card on top.');
  K.filter(function(x){return x.name.indexOf(' (split)')>=0}).forEach(function(x){var b=x.name.replace(' (split)','');add('p','<b>'+b+' pile (Allies):</b> 16 cards, 4 each of '+ALS[b]+', in that order with the cheapest on top.')});
+ if(inK('Sauna/Avanto'))add('p','<b>Sauna/Avanto:</b> one split pile, 5 Saunas on top and 5 Avantos underneath.');
+ if(inK('Ferryman'))add('s','<b>Ferryman:</b> set aside an unused Kingdom pile costing $3 or $4. Gain one of those cards when you gain a Ferryman.');
+ if(inK('Riverboat'))add('s','<b>Riverboat:</b> set aside an unused non-Duration Action card costing $5.');
  if(inK('Joust'))add('p','<b>Rewards:</b> Joust needs the Rewards pile: Coronet, Courser, Demesne, Housecarl, Huge Turnip and Renown, 1 of each (not in the Supply).');
  if(inK('Page'))add('p','<b>Page line:</b> 5 Pages in the Supply, plus 5 each of Treasure Hunter, Warrior, Hero and Champion next to the Supply.');
  if(inK('Peasant'))add('p','<b>Peasant line:</b> 5 Peasants in the Supply, plus 5 each of Soldier, Fugitive, Disciple and Teacher next to the Supply.');
@@ -190,10 +224,9 @@ function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=fu
  var plu=K.some(function(x){return x.set=='Plunder'})||LS.some(function(l){return l.set=='Plunder'});
  if(plu)add('p','<b>Loot:</b> shuffle the 30 Loot cards (15 types, 2 each) face down outside the Supply. Needed if any card, Event or Trait in this game gains Loot (most Plunder cards do).');
  var fate=nm(K.filter(function(x){return x.types.indexOf('F')>=0})),doom=nm(K.filter(function(x){return x.types.indexOf('O')>=0}));
- if(inK('Idol')&&doom.indexOf('Idol')<0)doom.push('Idol');
  if(fate.length)add('p','<b>Boons:</b> shuffle the 12 Boons into a face-down deck. Fate cards: '+jn(fate)+'.');
  if(doom.length)add('p','<b>Hexes:</b> shuffle the 12 Hexes into a face-down deck. Doom cards: '+jn(doom)+'.');
- if(doom.length||fate.length)add('p','<b>States:</b> '+(doom.length?'put Deluded, Envious and Miserable (Twice Miserable on the back) near the Supply, for the Hexes. ':'')+(inK('Fool')?'Fool also needs Lost in the Woods.':''));
+ if(doom.length||inK('Fool'))add('p','<b>States:</b> '+(doom.length?'put Deluded, Envious and Miserable (Twice Miserable on the back) near the Supply, for the Hexes. ':'')+(inK('Fool')?'Fool also needs Lost in the Woods.':''));
  var imp=aK(["Devil's Workshop",'Tormentor','Exorcist']),ghost=aK(['Exorcist','Cemetery']),sp2=[];
  if(imp.length)sp2.push('Imp ('+jn(imp)+')');if(ghost.length)sp2.push('Ghost ('+jn(ghost)+')');if(inK('Exorcist'))sp2.push("Will-o'-Wisp (Exorcist)");
  if(sp2.length)add('p','<b>Spirit piles (not in the Supply):</b> '+jn(sp2)+'.');
@@ -242,8 +275,10 @@ function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=fu
  if(inL('Obelisk'))add('s','<b>Obelisk:</b> choose a random Action Supply pile to be the Obelisk pile.');
  if(inL('Way of the Mouse'))add('s','<b>Way of the Mouse:</b> set aside an unused Action card costing $2 or $3 face up next to it.')}
 function cardHtml(c,i,isL){var tg=(c.note?c.note+' · ':'')+c.tags.split('').map(function(t){return TN[t]}).filter(Boolean).join(' · ');
- var ty=isL?c.kind:tyStr(c.types);
- return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+'" style="border-top-color:'+(COL[c.set]||'#888')+'"><div class="hd"><b>'+c.name.replace(/\//g,'/<wbr>')+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div><div class="tags">'+tg+'</div><div class="acts">'+
+ var ty=isL?c.kind:tyStr(c.types);if(!isL&&LIAISON.indexOf(c.name)>=0)ty+=(ty?' - ':'')+'Liaison';if(!isL&&isAtk(c)&&c.types.indexOf('K')<0)ty+=(ty?' - ':'')+'Attack pile';
+ var title=c.name.replace(/\//g,'/<wbr>')+(c.name==='Farm'?' <span class="old">formerly Harem</span>':'');
+ var pile=SPLIT[c.name]?'<div class="pile">'+SPLIT[c.name].txt+'</div>':'';
+ return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+'" style="border-top-color:'+(COL[c.set]||'#888')+'"><div class="hd"><b>'+title+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div>'+pile+'<div class="tags">'+tg+'</div><div class="acts">'+
  '<button class="s" data-a="re" data-i="'+i+'" data-l="'+(isL?1:0)+'">Reroll</button>'+(isL?'':'<button class="s" data-a="lock" data-i="'+i+'">'+(locked[c.name]?'Unlock':'Lock')+'</button>')+'<button class="s" data-a="ban" data-i="'+i+'" data-l="'+(isL?1:0)+'">Ban</button>'+wk(c.name)+'</div></div>'}
 function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.localeCompare(b.name)});
  $('grid').innerHTML=K.map(function(c,i){return cardHtml(c,i,0)}).join('');
@@ -255,7 +290,8 @@ function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
  if(isL){var s=sel(),used=LS.map(function(l){return l.name}),lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]&&used.indexOf(l.name)<0&&l.kind==LS[i].kind});if(lp.length)LS[i]=sample(lp,1)[0];setup();render();return}
  var p=pool().filter(function(c){return K.indexOf(c)<0}),b=null,bs=-1e9;
  sample(p,80).forEach(function(c){var k=K.slice();k[i]=c;var sc=score(k)+rnd();if(sc>bs){bs=sc;b=c}});
- if(b){delete locked[K[i].name];K[i]=b}setup();render()}
+ if(b){delete locked[K[i].name];K[i]=b;setup();render();$('warn').textContent=issues(K).join(' ')}
+ else $('warn').textContent='No other card in the current pool can replace this one.'}
 document.addEventListener('click',function(e){var t=e.target;if(t.tagName!='BUTTON'||!t.getAttribute('data-a'))return;var a=t.getAttribute('data-a'),i=+t.getAttribute('data-i'),l=t.getAttribute('data-l')=='1';
  if(a=='re')reroll(i,l);else if(a=='lock'){var n=K[i].name;locked[n]?delete locked[n]:locked[n]=1;render()}
  else if(a=='ban'){var c=(l?LS:K)[i];banned[c.name]=1;save();reroll(i,l)}});
@@ -265,7 +301,9 @@ function copy(s,m){if(navigator.clipboard&&navigator.clipboard.writeText){naviga
 var H=[];function hist(){H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', ')});H=H.slice(0,10);save();showH()}
 function showH(){$('hist').innerHTML=H.map(function(h){return '<div><b>'+h.s+'</b>: '+h.t+'</div>'}).join('')}
 function save(){try{localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value,players:$('players').value}))}catch(e){}}
-function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];
+function migrate(){var nb={};Object.keys(banned).forEach(function(n){nb[canon(n)]=1});banned=nb;
+ H=H.map(function(h){var t=String(h.t||'').replace(/\bHarem\b/g,'Farm').replace(/Sauna\/Avanto/g,'SaunaAvantoPile').replace(/\bSauna\b/g,'Sauna/Avanto').replace(/(^|[^\/])\bAvanto\b/g,'$1Sauna/Avanto').replace(/SaunaAvantoPile/g,'Sauna/Avanto');return {s:h.s,t:t}})}
+function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];migrate();
  if(d.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=d.sets.indexOf(c.value)>=0});
  if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;showH()}catch(e){}}
 $('go').addEventListener('click',function(){$('seed').value='';gen()});
