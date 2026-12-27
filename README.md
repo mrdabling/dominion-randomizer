@@ -15,10 +15,12 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected.
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
-3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button.
+3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button. Each press uses a new random seed unless you typed a seed in Options.
 4. Use the buttons on a card if you want a different one.
-5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions from every set, plus a genre and landscapes, builds the kingdom, and closes the pop-up.
-6. Random sets, in the same pop-up, changes only the ticked expansions, choosing from every set. The pop-up shows which sets it picked. Generate afterward, or adjust the selection yourself.
+5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, builds the kingdom, and closes the pop-up.
+6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
+
+Just Play adds landscape cards only from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.
 
 Manual expansion ticks still control a normal Generate. Random picks do not depend on the current ticks, and pressing the button again chooses from every expansion again.
 
@@ -38,7 +40,7 @@ Card buttons:
 - **Spread across expansions** prefers a mix of the selected sets.
 - **No Attacks** removes Attack cards. A split pile counts as an Attack if any card in it is an Attack.
 - **Need 2+ cheap cards** asks for at least two cards costing $2 to $3.
-- **Seed** replays a kingdom. Leave it blank for a random seed. Typing a seed and pressing Generate uses that seed with the current settings.
+- **Seed** replays a kingdom. Leave it blank for a new random seed on every Generate Kingdom press. Typing a seed and pressing Generate uses that seed with the current settings. **Replay this seed** fills in the current kingdom's seed so the next Generate can rebuild it. The seed in use is shown under Options.
 
 If a genre or option cannot be fully satisfied, the app still builds the closest kingdom it can and shows a warning.
 
@@ -78,13 +80,13 @@ The icon and set name on the card still show the expansion. The cost badge shows
 
 The browser remembers the selected expansions, options, bans, history, and the current kingdom, including rerolls and locks. Reloading the page restores that kingdom.
 
-**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. Older links that contain only a seed still generate from that seed and the opener's current settings.
+**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
 
-History keeps the last 10 kingdoms. Tap one to open it again.
+History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time, genre, expansions used, and player count. The seed is on a smaller second line, followed by a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again.
 
 ## Setup checklist
 
-The setup checklist sits below the banned-card list, with a shortcut near the kingdom. It is a plain list of what to put out for that game. It is not a set of checkboxes.
+The setup checklist sits below the banned-card list, with a shortcut near the kingdom. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
 
 ## Run it locally
 
