@@ -4,7 +4,7 @@
 <title>Dominion Randomizer</title><style>
 *{box-sizing:border-box}body{font-family:Georgia,serif;background:#2b2118;color:#f3e7d1;margin:0 auto;padding:12px 12px 120px;max-width:1000px;-webkit-text-size-adjust:100%}
 h1{text-align:center;color:#e8c36a;font-size:1.5em;margin:6px}h2{color:#e8c36a;font-size:1.05em;margin:14px 0 4px}
-details{background:#382b1f;border:1px solid #6b5438;border-radius:8px;margin:8px 0;padding:8px}summary{cursor:pointer;font-weight:bold;color:#e8c36a}
+details{background:#382b1f;border:1px solid #6b5438;border-radius:8px;margin:8px 0;padding:8px}summary{cursor:pointer;font-weight:bold;color:#e8c36a;min-height:44px}#setsum{font-weight:normal;margin-top:4px}
 label{display:inline-block;margin:4px 12px 4px 0;font-size:1em}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #4a3a2a}#sets input,.opt input[type=checkbox]{width:22px;height:22px;flex:none}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;font-family:inherit}
 input[type=number],select{background:#f3e7d1;color:#2b2118}
 button{background:#c9992e;color:#2b2118;font-weight:bold;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
@@ -28,7 +28,7 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 <h3>Card tags</h3><div class="chips" id="legend"></div>
 <h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count.</li></ul>
 </div></details>
-<details open><summary>Expansions</summary><div id="setsum" class="hint"></div><div id="sets"></div>
+<details><summary>Expansions<div id="setsum" class="hint"></div></summary><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
 <details><summary>&#9881; Options</summary><div class="opts">
 <div class="opt"><b>&#128101; Players</b><select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select><div class="hint">Used to work out setup counts in the checklist at the bottom, such as Curses, Ruins, VP tokens and Sun tokens.</div></div>
@@ -141,7 +141,7 @@ $('genre').innerHTML=Object.keys(G).map(function(g){return '<option>'+g+'</optio
 $('legend').innerHTML=Object.keys(TN).map(function(k){return '<span class="chip"><b>'+TN[k]+'</b> '+TD[k]+'</span>'}).join('');
 function sel(){return [].slice.call(document.querySelectorAll('.sc:checked')).map(function(c){return c.value})}
 function pool(){var s=sel();return cards.filter(function(c){return s.indexOf(c.set)>=0&&!banned[c.name]&&!($('noattack').checked&&isAtk(c))})}
-function score(k){var f=G[$('genre').value](k),n=$('size').value*1;var sets={};k.forEach(function(c){sets[c.set]=1});var ns=Object.keys(sets).length;
+function score(k){var f=(G[$('genre').value]||G['Any (pure random)'])(k),n=$('size').value*1;var sets={};k.forEach(function(c){sets[c.set]=1});var ns=Object.keys(sets).length;
  var pen=ns<$('minsets').value*1?-50:0;if($('evenmix').checked){pen-=Math.abs(ns-mn(sel().length,n))*2}
  if($('cheap').checked){var ch=k.filter(function(c){var v=num(c.cost);return v>=2&&v<=3&&!/[PD]/.test(c.cost)}).length;if(ch<2)pen-=30}
  return f+pen}
@@ -194,7 +194,7 @@ function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l
 var ALS={Townsfolk:'Town Crier, Blacksmith, Miller, Elder',Augurs:'Herb Gatherer, Acolyte, Sorceress, Sibyl',Clashes:'Battle Plan, Archer, Warlord, Territory',Forts:'Tent, Garrison, Hill Fort, Stronghold',Odysseys:'Old Map, Voyage, Sunken Treasure, Distant Shore',Wizards:'Student, Conjurer, Sorcerer, Lich'};
 var SPLIT={'Townsfolk (split)':{atk:0,txt:ALS.Townsfolk},'Augurs (split)':{atk:1,txt:ALS.Augurs},'Clashes (split)':{atk:1,txt:ALS.Clashes},'Forts (split)':{atk:0,txt:ALS.Forts},'Odysseys (split)':{atk:0,txt:ALS.Odysseys},'Wizards (split)':{atk:1,txt:ALS.Wizards},'Sauna/Avanto':{atk:0,txt:'Sauna, then Avanto'},'Catapult/Rocks':{atk:1,txt:'Catapult, then Rocks'},'Encampment/Plunder':{atk:0,txt:'Encampment, then Plunder'},'Gladiator/Fortune':{atk:0,txt:'Gladiator, then Fortune'},'Patrician/Emporium':{atk:0,txt:'Patrician, then Emporium'},'Settlers/Bustling Village':{atk:0,txt:'Settlers, then Bustling Village'},'Castles':{atk:0,txt:'Humble Castle through King\'s Castle'},'Knights':{atk:1,txt:'10 different Knights'}};
 var HL={'Cemetery':'Haunted Mirror','Secret Cave':'Magic Lamp','Pooka':'Cursed Gold','Pixie':'Goat','Shepherd':'Pasture','Tracker':'Pouch','Fool':'Lucky Coin'};
-function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=function(x){return K.filter(function(y){return y.set==x}).length};
+function setup(){if(typeof rnd!='function')rnd=mk(hash(cur||'setup'));notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=function(x){return K.filter(function(y){return y.set==x}).length};
  function add(k,t){notes.push({c:k,t:t})}
  function inK(x){return K.some(function(k){return k.name==x})}
  function inL(x){return LS.some(function(l){return l.name==x})}
@@ -302,12 +302,13 @@ function showBans(){var names=Object.keys(banned);$('bans').innerHTML=names.leng
 function snapshot(){return {s:cur,K:K.map(function(c){return c.name}),LS:LS.map(function(l){return {name:l.name,note:l.note||''}}),locked:Object.keys(locked),warn:$('warn').textContent,notes:notes,settings:settings()}}
 function settings(){return {sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value,players:$('players').value,minsets:$('minsets').value,evenmix:$('evenmix').checked,noattack:$('noattack').checked,cheap:$('cheap').checked}}
 function applySettings(st){if(!st)return;if(st.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=st.sets.indexOf(c.value)>=0});
- if(st.genre)$('genre').value=st.genre;if(st.size)$('size').value=st.size;if(st.lcount)$('lcount').value=st.lcount;if(st.plat)$('plat').value=st.plat;if(st.shel)$('shel').value=st.shel;if(st.players)$('players').value=st.players;if(st.minsets)$('minsets').value=st.minsets;
+ if(st.genre)$('genre').value=G[st.genre]?st.genre:'Any (pure random)';if(st.size)$('size').value=st.size;if(st.lcount)$('lcount').value=st.lcount;if(st.plat)$('plat').value=st.plat;if(st.shel)$('shel').value=st.shel;if(st.players)$('players').value=st.players;if(st.minsets)$('minsets').value=st.minsets;
  if(st.evenmix!=null)$('evenmix').checked=!!st.evenmix;if(st.noattack!=null)$('noattack').checked=!!st.noattack;if(st.cheap!=null)$('cheap').checked=!!st.cheap;showG();showSets()}
-function restore(snap){if(!snap||!snap.K)return false;applySettings(snap.settings);cur=snap.s||cur;$('seed').value=cur;
- K=snap.K.map(function(n){return cards.filter(function(c){return c.name==n})[0]}).filter(Boolean);
+function restore(snap){if(!snap||!snap.K||!snap.K.map)return false;applySettings(snap.settings);cur=snap.s||cur;$('seed').value=cur;
+ if(typeof rnd!='function')rnd=mk(hash(cur||'restore'));
+ K=snap.K.map(function(n){n=canon(n);return cards.filter(function(c){return c.name==n})[0]}).filter(Boolean);
  LS=(snap.LS||[]).map(function(x){var l=lands.filter(function(c){return c.name==x.name})[0];if(!l)return null;l=Object.assign({},l);if(x.note)l.note=x.note;return l}).filter(Boolean);
- locked={};(snap.locked||[]).forEach(function(n){locked[n]=1});if(snap.notes)notes=snap.notes;else setup();render();$('warn').textContent=snap.warn||'';return K.length>0}
+ locked={};(snap.locked||[]).forEach(function(n){locked[canon(n)]=1});if(snap.notes&&snap.notes.map)notes=snap.notes;else setup();render();$('warn').textContent=snap.warn||'';return K.length>0}
 function shareHash(){try{return 'k='+encodeURIComponent(JSON.stringify(snapshot()))}catch(e){return cur}}
 function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
  if(isL){var s=sel(),used=LS.map(function(l){return l.name}),lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]&&used.indexOf(l.name)<0&&l.kind==LS[i].kind});if(lp.length)LS[i]=sample(lp,1)[0];setup();render();return}
@@ -329,13 +330,13 @@ var H=[];function hist(){if(!K.length)return;H.unshift({s:cur,t:K.map(function(c
 function showH(){$('hist').innerHTML=H.map(function(h,i){return '<button type="button" data-hist="'+i+'"><b>'+h.s+'</b>: '+h.t+'</button>'}).join('')}
 function save(){try{var st=settings();localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:st.sets,genre:st.genre,size:st.size,lcount:st.lcount,plat:st.plat,shel:st.shel,players:st.players,minsets:st.minsets,evenmix:st.evenmix,noattack:st.noattack,cheap:st.cheap,kingdom:K.length?snapshot():null}))}catch(e){}}
 function migrate(){var nb={};Object.keys(banned).forEach(function(n){nb[canon(n)]=1});banned=nb;
- H=H.map(function(h){var t=String(h.t||'').replace(/\bHarem\b/g,'Farm').replace(/Sauna\/Avanto/g,'SaunaAvantoPile').replace(/\bSauna\b/g,'Sauna/Avanto').replace(/(^|[^\/])\bAvanto\b/g,'$1Sauna/Avanto').replace(/SaunaAvantoPile/g,'Sauna/Avanto');return {s:h.s,t:t}})}
+ H=H.map(function(h){var t=String(h.t||'').replace(/\bHarem\b/g,'Farm').replace(/Sauna\/Avanto/g,'SaunaAvantoPile').replace(/\bSauna\b/g,'Sauna/Avanto').replace(/(^|[^\/])\bAvanto\b/g,'$1Sauna/Avanto').replace(/SaunaAvantoPile/g,'Sauna/Avanto');var out={s:h.s,t:t};if(h.snap)out.snap=h.snap;return out})}
 function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];migrate();
  if(d.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=d.sets.indexOf(c.value)>=0});
- if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;
+ if(d.genre)$('genre').value=G[d.genre]?d.genre:'Any (pure random)';if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;
  if(d.minsets)$('minsets').value=d.minsets;if(d.evenmix!=null)$('evenmix').checked=!!d.evenmix;if(d.noattack!=null)$('noattack').checked=!!d.noattack;if(d.cheap!=null)$('cheap').checked=!!d.cheap;
  showH();return d}catch(e){return null}}
-function openHash(){var h=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';if(!h)return false;
+function openHash(){var raw=location.hash.length>1?location.hash.slice(1):'';if(!raw)return false;var h;try{h=decodeURIComponent(raw)}catch(e){return false}if(!h)return false;
  if(h.indexOf('k=')==0){try{return restore(JSON.parse(h.slice(2)))}catch(e){return false}}
  gen(h);return true}
 $('go').addEventListener('click',function(){gen()});
@@ -348,7 +349,7 @@ $('hist').addEventListener('click',function(e){var b=e.target.closest?e.target.c
 document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc'))showSets();save()});
 $('genre').addEventListener('change',showG);
 window.addEventListener('hashchange',openHash);
-var saved=load();showG();showSets();
-if(!openHash()){if(saved&&saved.kingdom)restore(saved.kingdom)}
+var saved=load();showG();showSets();showBans();
+try{if(!openHash()){if(saved&&saved.kingdom)restore(saved.kingdom)}}catch(e){$('err').textContent='Error: '+e.message}
 })();
 </script></body></html>
