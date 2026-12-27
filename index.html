@@ -64,7 +64,7 @@ button.s.copied{background:#2f6b45;color:#f3e7d1}button.s .ico{display:inline-bl
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
-window.onerror=function(m){$('err').textContent='Error: '+m};
+window.onerror=function(m,src,line,col,err){var msg=String(m||'');if(/^(Uncaught )?Script error\.?$/.test(msg)&&!src&&!line&&!err)return;$('err').textContent='Error: '+msg};
 // Card format: Name:cost:types:tags
 // types: A Action T Treasure V Victory K Attack D Duration R Reaction C Command S Reserve N Night F Fate O Doom H Shadow M Omen L Looter J Castle W Knight G Gathering Z Traveller
 // tags: v village(+2 Actions) d draw(2+ cards) t trash g gain b +buy $ economy p strong terminal c curse-giver j ruins-giver r attack-defense x alt-VP m multiplier
