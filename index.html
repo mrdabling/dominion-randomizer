@@ -24,7 +24,8 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 #jmodal .sheet{width:100%;max-width:420px;background:#382b1f;border:1px solid #6b5438;border-radius:12px;padding:12px;margin-bottom:64px}
 #jmodal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#jclose{min-height:44px;min-width:44px}
 #justplay .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#justplay label{display:flex;flex-direction:column;gap:2px;margin:0;font-size:.9em}#justplay select,#justplay button{width:100%;min-height:44px}#justplay button{white-space:nowrap;padding:8px 6px;font-size:15px}#jpnote:empty{display:none}#jpnote{margin-top:8px}
-#toast{margin-left:8px;color:#e8c36a;font-size:.95em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#toastmsg{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1812;color:#e8c36a;border:1px solid #6b5438;border-radius:8px;padding:8px 12px;z-index:6;opacity:0;pointer-events:none;transition:opacity .35s ease;max-width:calc(100% - 24px);text-align:center}#toastmsg.on{opacity:1}
+button.s.copied{background:#2f6b45;color:#f3e7d1;transition:background .35s ease,color .35s ease}button.s .ico{display:inline-block;width:1.1em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #bans button{margin:4px 6px 0 0}.jump{display:inline-block;margin:8px 0;color:#e8c36a}
 </style></head><body><h1>&#9884; Dominion Randomizer</h1><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
@@ -52,7 +53,8 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 <div id="info"></div><div id="warn"></div>
 <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban">Undo ban</button></div>
 <h2>Kingdom</h2><a class="jump" href="#notes">Jump to setup checklist</a><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
-<div><button class="s" id="copy">Copy text</button><span id="copyok" class="hint"></span> <button class="s" id="share">Copy share link</button><span id="shareok" class="hint"></span></div>
+<div><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button></div>
+<div id="toastmsg" role="status" aria-live="polite"></div>
 <h2>Banned cards</h2><div id="bans" class="hint">No banned cards.</div>
 <h2>&#128203; Setup checklist</h2><div id="notes"></div>
 <details><summary>History (last 10)</summary><div id="hist"></div><button class="s" id="clearhist">Clear history</button></details>
@@ -398,7 +400,12 @@ document.addEventListener('click',function(e){var t=e.target;if(t.getAttribute&&
  else if(a=='ban'){var c=(l?LS:K)[i];lastBan={banned:Object.assign({},banned),snap:snapshot()};banned[c.name]=1;$('banmsg').textContent='Banned '+c.name+'.';$('banbar').className='on';save();reroll(i,l)}});
 var NL=String.fromCharCode(10);
 function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.map(function(x){return x.t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')}).join(NL)}
-function copy(s,m,id){function ok(){$(id).textContent=m}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
+var copyTimer=0,toastTimer=0;
+function flashCopy(btn,msg){var ico=btn.querySelector('.ico');btn.classList.add('copied');if(ico)ico.textContent='✓';
+ clearTimeout(copyTimer);copyTimer=setTimeout(function(){btn.classList.remove('copied');if(ico)ico.innerHTML='&#10697;'},2000);
+ var t=$('toastmsg');t.textContent=msg;t.classList.add('on');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on')},2000)}
+function copy(s,msg,btn){function ok(){flashCopy(btn,msg)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
 var H=[];function hist(){if(!K.length)return;H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', '),snap:snapshot()});H=H.slice(0,10);save();showH()}
 function showH(){$('hist').innerHTML=H.map(function(h,i){return '<button type="button" data-hist="'+i+'"><b>'+h.s+'</b>: '+h.t+'</button>'}).join('')}
 function save(){try{var st=settings();localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:st.sets,jpcount:$('jpcount').value,jpnote:$('jpnote').textContent,genre:st.genre,size:st.size,lcount:st.lcount,plat:st.plat,shel:st.shel,players:st.players,minsets:st.minsets,evenmix:st.evenmix,noattack:st.noattack,cheap:st.cheap,kingdom:K.length?snapshot():null}))}catch(e){}}
@@ -448,8 +455,8 @@ $('dice').addEventListener('click',openJust);
 $('jclose').addEventListener('click',closeJust);
 $('jmodal').addEventListener('click',function(e){if(e.target===$('jmodal'))closeJust()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('jmodal').hidden)closeJust()});
-$('copy').addEventListener('click',function(){copy(txt(),'Copied.','copyok')});
-$('share').addEventListener('click',function(){var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}copy(link,'Link copied.','shareok')});
+$('copy').addEventListener('click',function(){copy(txt(),'Copied.',$('copy'))});
+$('share').addEventListener('click',function(){var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}copy(link,'Link copied.',$('share'))});
 $('clearhist').addEventListener('click',function(){H=[];save();showH()});
 $('hist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-hist]'):null;if(!b)return;clearJp();var h=H[+b.getAttribute('data-hist')];if(h&&h.snap)restore(h.snap);else if(h&&h.s)gen(h.s)});
 document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc'))showSets();clearJp();showOpts();save()});

@@ -78,7 +78,7 @@ The icon and set name on the card still show the expansion. The cost badge shows
 
 The browser remembers the selected expansions, options, bans, history, and the current kingdom, including rerolls and locks. Reloading the page restores that kingdom.
 
-**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. Older links that contain only a seed still generate from that seed and the opener's current settings.
+**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
 
 History keeps the last 10 kingdoms. Tap one to open it again.
 
