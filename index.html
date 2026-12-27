@@ -8,7 +8,7 @@ details{background:#382b1f;border:1px solid #6b5438;border-radius:8px;margin:8px
 label{display:inline-block;margin:4px 12px 4px 0;font-size:1em}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #4a3a2a}#sets input,.opt input[type=checkbox]{width:22px;height:22px;flex:none}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;font-family:inherit}
 input[type=number],select{background:#f3e7d1;color:#2b2118}
 button{background:#c9992e;color:#2b2118;font-weight:bold;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
-button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margin:2px 2px 0 0;min-height:44px}button.big{width:100%;margin:8px 0;font-size:18px;min-height:48px}
+button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margin:2px 2px 0 0;min-height:44px;transition:background .35s ease,color .35s ease}button.big{width:100%;margin:8px 0;font-size:18px;min-height:48px}
 #grid,#land{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (max-width:340px){#grid,#land{grid-template-columns:1fr}}
 @media (min-width:800px){#grid,#land{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
@@ -24,8 +24,8 @@ button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margi
 #jmodal .sheet{width:100%;max-width:420px;background:#382b1f;border:1px solid #6b5438;border-radius:12px;padding:12px;margin-bottom:64px}
 #jmodal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#jclose{min-height:44px;min-width:44px}
 #justplay .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#justplay label{display:flex;flex-direction:column;gap:2px;margin:0;font-size:.9em}#justplay select,#justplay button{width:100%;min-height:44px}#justplay button{white-space:nowrap;padding:8px 6px;font-size:15px}#jpnote:empty{display:none}#jpnote{margin-top:8px}
-#toastmsg{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1812;color:#e8c36a;border:1px solid #6b5438;border-radius:8px;padding:8px 12px;z-index:6;opacity:0;pointer-events:none;transition:opacity .35s ease;max-width:calc(100% - 24px);text-align:center}#toastmsg.on{opacity:1}
-button.s.copied{background:#2f6b45;color:#f3e7d1;transition:background .35s ease,color .35s ease}button.s .ico{display:inline-block;width:1.1em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#toastmsg{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1812;color:#f3e7d1;border:1px solid #6b5438;border-radius:8px;padding:8px 14px;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:calc(100% - 24px);text-align:center}#toastmsg.on{opacity:1}
+button.s.copied{background:#2f6b45;color:#f3e7d1}button.s .ico{display:inline-block;width:1.1em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #bans button{margin:4px 6px 0 0}.jump{display:inline-block;margin:8px 0;color:#e8c36a}
 </style></head><body><h1>&#9884; Dominion Randomizer</h1><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
@@ -400,9 +400,9 @@ document.addEventListener('click',function(e){var t=e.target;if(t.getAttribute&&
  else if(a=='ban'){var c=(l?LS:K)[i];lastBan={banned:Object.assign({},banned),snap:snapshot()};banned[c.name]=1;$('banmsg').textContent='Banned '+c.name+'.';$('banbar').className='on';save();reroll(i,l)}});
 var NL=String.fromCharCode(10);
 function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.map(function(x){return x.t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')}).join(NL)}
-var copyTimer=0,toastTimer=0;
+var toastTimer=0;
 function flashCopy(btn,msg){var ico=btn.querySelector('.ico');btn.classList.add('copied');if(ico)ico.textContent='✓';
- clearTimeout(copyTimer);copyTimer=setTimeout(function(){btn.classList.remove('copied');if(ico)ico.innerHTML='&#10697;'},2000);
+ clearTimeout(btn.copyTimer);btn.copyTimer=setTimeout(function(){btn.classList.remove('copied');if(ico)ico.innerHTML='&#10697;'},2000);
  var t=$('toastmsg');t.textContent=msg;t.classList.add('on');
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on')},2000)}
 function copy(s,msg,btn){function ok(){flashCopy(btn,msg)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
