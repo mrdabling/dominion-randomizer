@@ -1,1 +1,87 @@
-# dominion-randomizer
+# Dominion Randomizer
+
+Dominion Randomizer builds a Dominion kingdom from the expansions you choose. It runs in the browser, including on a phone, and needs no install.
+
+Live site: https://mrdabling.github.io/dominion-randomizer/
+
+## What it does
+
+- Picks Kingdom cards from Base, Intrigue, Seaside, Alchemy, Prosperity, Cornucopia & Guilds, Hinterlands, Dark Ages, Adventures, Empires, Nocturne, Renaissance, Menagerie, Allies, Rising Sun, Plunder, and Promos.
+- Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
+- Writes a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count.
+- Saves the current kingdom and settings in the browser, and can copy a share link.
+
+## How to use it
+
+1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected.
+2. Open Options to choose players, a genre, kingdom size, landscapes, and filters.
+3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen.
+4. Use the buttons on a card if you want a different one.
+
+Card buttons:
+
+- **Reroll** swaps that card for another that fits the current genre.
+- **Rules** opens the card on the Dominion Strategy Wiki.
+- **More** contains Lock and Ban. Lock keeps the card when you generate again. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later.
+
+## Options
+
+- **Players** sets setup counts such as Curses, Ruins, VP tokens, and Sun tokens.
+- **Kingdom size** is 10 to 14 piles. 10 is the standard game.
+- **Landscapes** adds 0 to 4 Events, Landmarks, Projects, or Ways. An Ally or Prophecy is added when the kingdom needs one. A Trait sometimes appears if Plunder is selected.
+- **Min. expansions** requires the kingdom to use at least that many selected sets.
+- **Platinum & Colony** and **Shelters** can be automatic, always on, or off.
+- **Spread across expansions** prefers a mix of the selected sets.
+- **No Attacks** removes Attack cards. A split pile counts as an Attack if any card in it is an Attack.
+- **Need 2+ cheap cards** asks for at least two cards costing $2 to $3.
+- **Seed** replays a kingdom. Leave it blank for a random seed. Typing a seed and pressing Generate uses that seed with the current settings.
+
+If a genre or option cannot be fully satisfied, the app still builds the closest kingdom it can and shows a warning.
+
+## Genres
+
+- **Any (pure random):** no scoring.
+- **Engine:** Villages, draw, +Buy, and trashing.
+- **Big Money+:** money cards and a few strong terminal cards, with few Villages.
+- **Attack-heavy:** Attacks and Curse-givers.
+- **Peaceful:** no Attacks, with Villages and draw.
+- **Trash & Build:** trashers and gainers.
+- **Curse Fest:** Curse-givers, plus trashing and Reactions.
+- **Alt-VP / Gardens-style:** alternate Victory cards, +Buy, and gainers.
+- **Villages & Multipliers:** Throne Room-style cards, Villages, and draw.
+- **Sloggy / Draw-light:** Curses and Attacks, with little draw.
+- **Quick Setup:** cards that need no extra piles, tokens, or mats.
+- **Beginner Friendly:** simple cards, no harsh Attacks, and a few clear ways to build a deck.
+- **Treasure Hunt:** special Treasures and cards that interact with Treasures.
+- **Pile Race:** cheap cards, +Buy, and gainers.
+- **Long Game:** Duration cards, Projects, and other later payoffs, with money and draw.
+- **Surprise Me:** picks a genre the selected expansions can support, then shows which genre it chose. The same seed picks the same genre.
+
+## Reading the cards
+
+The stripe on top of a card matches the organizer divider color for that pile, not the expansion:
+
+- Yellow: Treasure, and Ally cards
+- Green: Victory, including Landmarks
+- Purple: Traits
+- Orange: Duration, including Projects
+- Blue: Reaction, including Ways and Prophecies
+- White: Action, Night, Events, and other piles
+
+The icon and set name on the card still show the expansion. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
+
+## Saving and sharing
+
+The browser remembers the selected expansions, options, bans, history, and the current kingdom, including rerolls and locks. Reloading the page restores that kingdom.
+
+**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. Older links that contain only a seed still generate from that seed and the opener's current settings.
+
+History keeps the last 10 kingdoms. Tap one to open it again.
+
+## Setup checklist
+
+The setup checklist sits below the banned-card list, with a shortcut near the kingdom. It is a plain list of what to put out for that game. It is not a set of checkboxes.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep the `Icons` folder next to `index.html` so the expansion icons load.
