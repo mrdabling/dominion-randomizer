@@ -2,30 +2,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2b2118">
 <title>Dominion Randomizer</title><style>
-*{box-sizing:border-box}body{font-family:Georgia,serif;background:#2b2118;color:#f3e7d1;margin:0 auto;padding:12px;max-width:1000px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{font-family:Georgia,serif;background:#2b2118;color:#f3e7d1;margin:0 auto;padding:12px 12px 120px;max-width:1000px;-webkit-text-size-adjust:100%}
 h1{text-align:center;color:#e8c36a;font-size:1.5em;margin:6px}h2{color:#e8c36a;font-size:1.05em;margin:14px 0 4px}
 details{background:#382b1f;border:1px solid #6b5438;border-radius:8px;margin:8px 0;padding:8px}summary{cursor:pointer;font-weight:bold;color:#e8c36a}
-label{display:inline-block;margin:4px 12px 4px 0;font-size:.95em}select,input[type=number],button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;font-family:inherit}
+label{display:inline-block;margin:4px 12px 4px 0;font-size:1em}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #4a3a2a}#sets input,.opt input[type=checkbox],#notes input{width:22px;height:22px;flex:none}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;font-family:inherit}
 input[type=number],select{background:#f3e7d1;color:#2b2118}
 button{background:#c9992e;color:#2b2118;font-weight:bold;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
-button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin:2px 2px 0 0}button.big{width:100%;margin:8px 0;font-size:18px}
-#grid,#land{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+button.s{background:#5a4630;color:#f3e7d1;padding:10px 12px;font-size:15px;margin:2px 2px 0 0;min-height:44px}button.big{width:100%;margin:8px 0;font-size:18px;min-height:48px}
+#grid,#land{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:340px){#grid,#land{grid-template-columns:1fr}}
+@media (min-width:800px){#grid,#land{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 .card{position:relative;min-width:0;background:#4a3a2a;border-radius:8px;padding:10px;border-top:6px solid #888}.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}.hd b{flex:1;min-width:0;overflow-wrap:anywhere}.card.land{background:#3a4a3a}
 .card b{font-size:1.02em;display:block}.set{font-size:.78em;opacity:.9;margin-top:4px;display:flex;align-items:center}.ty{font-size:.74em;font-style:italic;margin:3px 0}
-.tags{font-size:.72em;color:#e8c36a;margin:3px 0;min-height:1em}.pile{font-size:.7em;opacity:.9;margin:3px 0;line-height:1.35}.old{font-size:.72em;opacity:.8;font-weight:normal}#warn{margin:8px 0;font-size:.9em;color:#ffd27a}.cost{flex-shrink:0;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
-.ic{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;background:#f3e7d1;border-radius:50%;padding:2px}.set .ic{width:1.7em;height:1.7em;margin-right:4px}.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.acts button.s{margin:0}a.wk{background:#2f5d7a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:7px 10px;border-radius:8px;display:inline-block}a.wk:hover{background:#3d7399}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#2f241a;border:1px solid #5a4630;border-radius:8px;padding:10px}.opt>b{display:block;color:#e8c36a;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number]{width:100%}.hint{font-size:.8em;opacity:.85;margin-top:6px;line-height:1.4}.opt label{display:block;margin:6px 0 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#5a4630;border-radius:14px;padding:4px 10px;font-size:.8em}.chip b{color:#e8c36a}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5}#guide h3{color:#e8c36a;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:28px;height:28px;object-fit:contain}#notes h3{color:#e8c36a;font-size:.95em;margin:14px 0 4px}#notes ul{margin:4px 0;padding-left:20px;font-size:.9em;line-height:1.5}
-.card.lock{outline:2px solid #fff}#info,#notes,#err{margin:8px 0;font-size:.9em}#err{color:#ff8a7a}
-#notes li{margin:3px 0}#hist div{padding:5px 0;border-bottom:1px solid #5a4630;font-size:.85em}
+.tags{font-size:.86em;color:#e8c36a;margin:3px 0;min-height:1em}.pile{font-size:.82em;opacity:.9;margin:3px 0;line-height:1.35}.old{font-size:.82em;opacity:.85;font-weight:normal}#warn{margin:8px 0;font-size:.95em;color:#ffd27a}.cost{flex-shrink:0;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
+.ic{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;background:#f3e7d1;border-radius:50%;padding:2px}.set .ic{width:1.7em;height:1.7em;margin-right:4px}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.acts button.s,.acts a.wk{margin:0}a.wk{background:#2f5d7a;color:#fff;text-decoration:none;font-size:15px;font-weight:bold;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;min-height:44px}a.wk:hover{background:#3d7399}.menu{display:contents}.menu .pop{display:none}.menu.open .pop{display:flex;flex-wrap:wrap;gap:6px;width:100%}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#2f241a;border:1px solid #5a4630;border-radius:8px;padding:10px}.opt>b{display:block;color:#e8c36a;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number]{width:100%;min-height:44px}.hint{font-size:.92em;opacity:.9;margin-top:6px;line-height:1.45}.opt label{display:flex;align-items:center;gap:8px;margin:8px 0 0;min-height:44px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#5a4630;border-radius:14px;padding:4px 10px;font-size:.8em}.chip b{color:#e8c36a}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5}#guide h3{color:#e8c36a;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:28px;height:28px;object-fit:contain}#notes h3{color:#e8c36a;font-size:.95em;margin:14px 0 4px}#notes ul{margin:4px 0;padding-left:20px;font-size:.9em;line-height:1.5}
+.card.lock{outline:2px solid #fff}#info,#notes,#err{margin:8px 0;font-size:.95em}#err{color:#ff8a7a}
+#notes li{margin:6px 0}#notes label{display:flex;gap:8px;align-items:flex-start;min-height:44px}#notes label.done{opacity:.55;text-decoration:line-through}#hist button{display:block;width:100%;text-align:left;background:#3a2c20;color:#f3e7d1;margin:6px 0;font-weight:normal}
+#dock{position:fixed;left:0;right:0;bottom:0;background:#2b2118ee;border-top:1px solid #6b5438;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}#dock .in{max-width:1000px;margin:0 auto}#dock .big{margin:0}
+#toast{margin-left:8px;color:#e8c36a;font-size:.95em}#banbar{display:none;margin:8px 0;padding:10px;background:#3a2c20;border-radius:8px}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bans button{margin:4px 6px 0 0}.jump{display:inline-block;margin:8px 0;color:#e8c36a}
 </style></head><body><h1>&#9884; Dominion Randomizer</h1><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom.</li><li>Don't like something? Use the buttons on that card.</li></ol>
-<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>Lock</b> keep this card when you generate again</span><span class="chip"><b>Ban</b> never show this card again (Clear bans undoes it)</span><span class="chip"><b>&#128214; Rules</b> open its Dominion Strategy Wiki page: exact text, official FAQ and rulings</span></div>
+<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open its Dominion Strategy Wiki page: exact text, official FAQ and rulings</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
-<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist at the very bottom lists the piles, tokens, mats and special rules your cards need (Curses, Ruins, Potions, Coffers, Debt and so on), scaled to your player count.</li></ul>
+<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count. Tick each pile as you pull it out of the box.</li></ul>
 </div></details>
-<details open><summary>Expansions</summary><div id="sets"></div>
+<details open><summary>Expansions</summary><div id="setsum" class="hint"></div><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
-<details open><summary>&#9881; Options</summary><div class="opts">
+<details><summary>&#9881; Options</summary><div class="opts">
 <div class="opt"><b>&#128101; Players</b><select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select><div class="hint">Used to work out setup counts in the checklist at the bottom, such as Curses, Ruins, VP tokens and Sun tokens.</div></div>
 <div class="opt"><b>&#127917; Genre</b><select id="genre"></select><div class="hint" id="gdesc"></div></div>
 <div class="opt"><b>&#127183; Kingdom size</b><select id="size"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><div class="hint">How many Kingdom piles go in the Supply. 10 is the standard game.</div></div>
@@ -39,11 +44,14 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 <label><input type="checkbox" id="cheap"> Need 2+ cheap cards</label><div class="hint">Makes sure at least two cards cost $2-$3, so openings aren't awkward.</div></div>
 <div class="opt"><b>&#127793; Seed</b><input type="text" id="seed" placeholder="random" style="font-size:16px;padding:10px;border-radius:8px;border:0"><div class="hint">A short code that identifies a kingdom. Type one to replay it exactly (with the same settings), or leave it blank for a random kingdom. "Copy share link" lets friends open the same one.</div></div>
 </div></details>
-<button class="big" id="go">Generate Kingdom</button>
-<div id="info"></div><div id="warn"></div><h2>Kingdom</h2><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
-<div><button class="s" id="copy">Copy text</button><button class="s" id="share">Copy share link</button><button class="s" id="clearban">Clear bans</button><button class="s" id="clearhist">Clear history</button></div>
-<details><summary>History (last 10)</summary><div id="hist"></div></details>
+<div id="info"></div><div id="warn"></div>
+<div id="banbar"><span id="banmsg"></span><button class="s" id="undoban">Undo ban</button></div>
+<h2>Kingdom</h2><a class="jump" href="#notes">Jump to setup checklist</a><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
+<div><button class="s" id="copy">Copy text</button><span id="copyok" class="hint"></span> <button class="s" id="share">Copy share link</button><span id="shareok" class="hint"></span></div>
+<h2>Banned cards</h2><div id="bans" class="hint">No banned cards.</div>
 <h2>&#128203; Setup checklist</h2><div id="notes"></div>
+<details><summary>History (last 10)</summary><div id="hist"></div><button class="s" id="clearhist">Clear history</button></details>
+<div id="dock"><div class="in"><button class="big" id="go">Generate Kingdom</button></div></div>
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
@@ -169,9 +177,9 @@ function gen(seedStr){
  for(var r=0;r<8;r++){var k=keep.concat(sample(rest,m)),sc=score(k);
   for(var it=0;it<400&&m>0;it++){var i=keep.length+Math.floor(rnd()*m),c=rest[Math.floor(rnd()*rest.length)];if(k.indexOf(c)>=0)continue;var k2=k.slice();k2[i]=c;var s2=score(k2);if(s2>=sc){k=k2;sc=s2}}
   if(sc>bs){bs=sc;best=k}}
- K=best;pickLand();setup();render();hist();
+ K=best;checked={};pickLand();setup();render();hist();
  var warn=issues(K);if(dropped.length)warn.unshift('Unlocked '+dropped.join(', ')+' because '+(dropped.length==1?'it is':'they are')+' not in the current card pool.');
- $('warn').textContent=warn.join(' ')}
+ $('warn').textContent=warn.join(' ');$('seed').value=cur;save()}
 function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]});
  var kinds=lp.filter(function(l){return l.kind!='Prophecy'&&l.kind!='Trait'&&l.kind!='Ally'});
  LS=sample(kinds,n);
@@ -279,42 +287,67 @@ function cardHtml(c,i,isL){var tg=(c.note?c.note+' · ':'')+c.tags.split('').map
  var title=c.name.replace(/\//g,'/<wbr>')+(c.name==='Farm'?' <span class="old">formerly Harem</span>':'');
  var pile=SPLIT[c.name]?'<div class="pile">'+SPLIT[c.name].txt+'</div>':'';
  return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+'" style="border-top-color:'+(COL[c.set]||'#888')+'"><div class="hd"><b>'+title+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div>'+pile+'<div class="tags">'+tg+'</div><div class="acts">'+
- '<button class="s" data-a="re" data-i="'+i+'" data-l="'+(isL?1:0)+'">Reroll</button>'+(isL?'':'<button class="s" data-a="lock" data-i="'+i+'">'+(locked[c.name]?'Unlock':'Lock')+'</button>')+'<button class="s" data-a="ban" data-i="'+i+'" data-l="'+(isL?1:0)+'">Ban</button>'+wk(c.name)+'</div></div>'}
+ '<button class="s" data-a="re" data-i="'+i+'" data-l="'+(isL?1:0)+'">Reroll</button>'+wk(c.name)+'<div class="menu"><button class="s" data-a="more" data-i="'+i+'" data-l="'+(isL?1:0)+'">More</button><div class="pop">'+(isL?'':'<button class="s" data-a="lock" data-i="'+i+'">'+(locked[c.name]?'Unlock':'Lock')+'</button>')+'<button class="s" data-a="ban" data-i="'+i+'" data-l="'+(isL?1:0)+'">Ban</button></div></div></div></div>'}
+var checked={};
 function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.localeCompare(b.name)});
  $('grid').innerHTML=K.map(function(c,i){return cardHtml(c,i,0)}).join('');
  $('land').innerHTML=LS.map(function(c,i){return cardHtml(c,i,1)}).join('');$('lh').style.display=LS.length?'':'none';
- var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||2)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
- $('info').textContent='Seed '+cur+' · Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length;
- try{location.hash=cur}catch(e){}}
+ var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||2)+' players. Tick a line when that pile or item is out. Anything not listed uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){var key=x.t.replace(/<[^>]+>/g,'');var on=checked[key]?' checked':'';return '<li><label class="'+(checked[key]?'done':'')+'"><input type="checkbox" data-note="'+key.replace(/"/g,'&quot;')+'"'+on+'> <span>'+x.t+'</span></label></li>'}).join('')+'</ul>':''}).join('');
+ $('info').textContent=K.length?('Seed '+cur+' · Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length):'';
+ showBans();save()}
+function showSets(){var s=sel();$('setsum').textContent=s.length?('Selected: '+s.join(', ')):'No expansions selected.'}
+function showBans(){var names=Object.keys(banned);$('bans').innerHTML=names.length?names.map(function(n){return '<button class="s" data-unban="'+n.replace(/"/g,'')+'">'+n+' ×</button>'}).join(''):'No banned cards.'}
+function snapshot(){return {s:cur,K:K.map(function(c){return c.name}),LS:LS.map(function(l){return {name:l.name,note:l.note||''}}),locked:Object.keys(locked),warn:$('warn').textContent,checked:checked,notes:notes,settings:settings()}}
+function settings(){return {sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value,players:$('players').value,minsets:$('minsets').value,evenmix:$('evenmix').checked,noattack:$('noattack').checked,cheap:$('cheap').checked}}
+function applySettings(st){if(!st)return;if(st.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=st.sets.indexOf(c.value)>=0});
+ if(st.genre)$('genre').value=st.genre;if(st.size)$('size').value=st.size;if(st.lcount)$('lcount').value=st.lcount;if(st.plat)$('plat').value=st.plat;if(st.shel)$('shel').value=st.shel;if(st.players)$('players').value=st.players;if(st.minsets)$('minsets').value=st.minsets;
+ if(st.evenmix!=null)$('evenmix').checked=!!st.evenmix;if(st.noattack!=null)$('noattack').checked=!!st.noattack;if(st.cheap!=null)$('cheap').checked=!!st.cheap;showG();showSets()}
+function restore(snap){if(!snap||!snap.K)return false;applySettings(snap.settings);cur=snap.s||cur;$('seed').value=cur;
+ K=snap.K.map(function(n){return cards.filter(function(c){return c.name==n})[0]}).filter(Boolean);
+ LS=(snap.LS||[]).map(function(x){var l=lands.filter(function(c){return c.name==x.name})[0];if(!l)return null;l=Object.assign({},l);if(x.note)l.note=x.note;return l}).filter(Boolean);
+ locked={};(snap.locked||[]).forEach(function(n){locked[n]=1});checked=snap.checked||{};if(snap.notes)notes=snap.notes;else setup();render();$('warn').textContent=snap.warn||'';return K.length>0}
+function shareHash(){try{return 'k='+encodeURIComponent(JSON.stringify(snapshot()))}catch(e){return cur}}
 function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
  if(isL){var s=sel(),used=LS.map(function(l){return l.name}),lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]&&used.indexOf(l.name)<0&&l.kind==LS[i].kind});if(lp.length)LS[i]=sample(lp,1)[0];setup();render();return}
  var p=pool().filter(function(c){return K.indexOf(c)<0}),b=null,bs=-1e9;
  sample(p,80).forEach(function(c){var k=K.slice();k[i]=c;var sc=score(k)+rnd();if(sc>bs){bs=sc;b=c}});
  if(b){delete locked[K[i].name];K[i]=b;setup();render();$('warn').textContent=issues(K).join(' ')}
  else $('warn').textContent='No other card in the current pool can replace this one.'}
-document.addEventListener('click',function(e){var t=e.target;if(t.tagName!='BUTTON'||!t.getAttribute('data-a'))return;var a=t.getAttribute('data-a'),i=+t.getAttribute('data-i'),l=t.getAttribute('data-l')=='1';
+var lastBan=null;
+document.addEventListener('click',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-unban')){delete banned[t.getAttribute('data-unban')];save();showBans();return}
+ if(t.id=='undoban'&&lastBan){banned=lastBan.banned;restore(lastBan.snap);lastBan=null;$('banbar').className='';return}
+ if(t.tagName!='BUTTON'||!t.getAttribute('data-a'))return;var a=t.getAttribute('data-a'),i=+t.getAttribute('data-i'),l=t.getAttribute('data-l')=='1';
+ if(a=='more'){var m=t.parentNode;m.className=m.className.indexOf('open')>=0?'menu':'menu open';return}
  if(a=='re')reroll(i,l);else if(a=='lock'){var n=K[i].name;locked[n]?delete locked[n]:locked[n]=1;render()}
- else if(a=='ban'){var c=(l?LS:K)[i];banned[c.name]=1;save();reroll(i,l)}});
+ else if(a=='ban'){var c=(l?LS:K)[i];lastBan={banned:Object.assign({},banned),snap:snapshot()};banned[c.name]=1;$('banmsg').textContent='Banned '+c.name+'.';$('banbar').className='on';save();reroll(i,l)}});
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-note')!=null){var key=t.getAttribute('data-note');if(t.checked)checked[key]=1;else delete checked[key];t.parentNode.className=t.checked?'done':'';save()}});
 var NL=String.fromCharCode(10);
 function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.map(function(x){return x.t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')}).join(NL)}
-function copy(s,m){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){$('info').textContent=m},function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
-var H=[];function hist(){H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', ')});H=H.slice(0,10);save();showH()}
-function showH(){$('hist').innerHTML=H.map(function(h){return '<div><b>'+h.s+'</b>: '+h.t+'</div>'}).join('')}
-function save(){try{localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value,players:$('players').value}))}catch(e){}}
+function copy(s,m,id){function ok(){$(id).textContent=m}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
+var H=[];function hist(){if(!K.length)return;H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', '),snap:snapshot()});H=H.slice(0,10);save();showH()}
+function showH(){$('hist').innerHTML=H.map(function(h,i){return '<button type="button" data-hist="'+i+'"><b>'+h.s+'</b>: '+h.t+'</button>'}).join('')}
+function save(){try{var st=settings();localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:st.sets,genre:st.genre,size:st.size,lcount:st.lcount,plat:st.plat,shel:st.shel,players:st.players,minsets:st.minsets,evenmix:st.evenmix,noattack:st.noattack,cheap:st.cheap,kingdom:K.length?snapshot():null}))}catch(e){}}
 function migrate(){var nb={};Object.keys(banned).forEach(function(n){nb[canon(n)]=1});banned=nb;
  H=H.map(function(h){var t=String(h.t||'').replace(/\bHarem\b/g,'Farm').replace(/Sauna\/Avanto/g,'SaunaAvantoPile').replace(/\bSauna\b/g,'Sauna/Avanto').replace(/(^|[^\/])\bAvanto\b/g,'$1Sauna/Avanto').replace(/SaunaAvantoPile/g,'Sauna/Avanto');return {s:h.s,t:t}})}
 function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];migrate();
  if(d.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=d.sets.indexOf(c.value)>=0});
- if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;showH()}catch(e){}}
-$('go').addEventListener('click',function(){$('seed').value='';gen()});
-$('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true})});
-$('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false})});
-$('copy').addEventListener('click',function(){copy(txt(),'Copied.')});
-$('share').addEventListener('click',function(){copy(location.href.split('#')[0]+'#'+cur,'Link copied (same seed + same settings gives same kingdom).')});
-$('clearban').addEventListener('click',function(){banned={};save();$('info').textContent='Bans cleared.'});
+ if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;
+ if(d.minsets)$('minsets').value=d.minsets;if(d.evenmix!=null)$('evenmix').checked=!!d.evenmix;if(d.noattack!=null)$('noattack').checked=!!d.noattack;if(d.cheap!=null)$('cheap').checked=!!d.cheap;
+ showH();return d}catch(e){return null}}
+function openHash(){var h=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'';if(!h)return false;
+ if(h.indexOf('k=')==0){try{return restore(JSON.parse(h.slice(2)))}catch(e){return false}}
+ gen(h);return true}
+$('go').addEventListener('click',function(){gen()});
+$('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true});showSets();save()});
+$('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false});showSets();save()});
+$('copy').addEventListener('click',function(){copy(txt(),'Copied.','copyok')});
+$('share').addEventListener('click',function(){var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}copy(link,'Link copied.','shareok')});
 $('clearhist').addEventListener('click',function(){H=[];save();showH()});
-document.addEventListener('change',save);
+$('hist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-hist]'):null;if(!b)return;var h=H[+b.getAttribute('data-hist')];if(h&&h.snap)restore(h.snap);else if(h&&h.s)gen(h.s)});
+document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc'))showSets();save()});
 $('genre').addEventListener('change',showG);
-load();showG();if(location.hash.length>1)gen(decodeURIComponent(location.hash.slice(1)));
+window.addEventListener('hashchange',openHash);
+var saved=load();showG();showSets();
+if(!openHash()){if(saved&&saved.kingdom)restore(saved.kingdom)}
 })();
 </script></body></html>
