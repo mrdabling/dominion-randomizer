@@ -10,10 +10,10 @@ input[type=number],select{background:#f3e7d1;color:#2b2118}
 button{background:#c9992e;color:#2b2118;font-weight:bold;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
 button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin:2px 2px 0 0}button.big{width:100%;margin:8px 0;font-size:18px}
 #grid,#land{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.card{position:relative;background:#4a3a2a;border-radius:8px;padding:10px;border-top:6px solid #888}.card.land{background:#3a4a3a}
-.card b{font-size:1.02em;display:block;padding-right:34px}.set{font-size:.78em;opacity:.9;margin-top:4px;display:flex;align-items:center}.ty{font-size:.74em;font-style:italic;margin:3px 0}
-.tags{font-size:.72em;color:#e8c36a;margin:3px 0;min-height:1em}.cost{position:absolute;top:6px;right:6px;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
-.ic{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;background:#f3e7d1;border-radius:50%;padding:2px}.set .ic{width:1.7em;height:1.7em;margin-right:4px}.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.acts button.s{margin:0}a.wk{background:#2f5d7a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:7px 10px;border-radius:8px;display:inline-block}a.wk:hover{background:#3d7399}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#2f241a;border:1px solid #5a4630;border-radius:8px;padding:10px}.opt>b{display:block;color:#e8c36a;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number]{width:100%}.hint{font-size:.8em;opacity:.85;margin-top:6px;line-height:1.4}.opt label{display:block;margin:6px 0 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#5a4630;border-radius:14px;padding:4px 10px;font-size:.8em}.chip b{color:#e8c36a}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5}#guide h3{color:#e8c36a;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:30px;height:30px;object-fit:contain}
+.card{position:relative;min-width:0;background:#4a3a2a;border-radius:8px;padding:10px;border-top:6px solid #888}.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}.hd b{flex:1;min-width:0;overflow-wrap:anywhere}.card.land{background:#3a4a3a}
+.card b{font-size:1.02em;display:block}.set{font-size:.78em;opacity:.9;margin-top:4px;display:flex;align-items:center}.ty{font-size:.74em;font-style:italic;margin:3px 0}
+.tags{font-size:.72em;color:#e8c36a;margin:3px 0;min-height:1em}.cost{flex-shrink:0;background:#e8c36a;color:#2b2118;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-weight:bold;font-size:.8em;padding:0 3px}
+.ic{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;background:#f3e7d1;border-radius:50%;padding:2px}.set .ic{width:1.7em;height:1.7em;margin-right:4px}.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.acts button.s{margin:0}a.wk{background:#2f5d7a;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:7px 10px;border-radius:8px;display:inline-block}a.wk:hover{background:#3d7399}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#2f241a;border:1px solid #5a4630;border-radius:8px;padding:10px}.opt>b{display:block;color:#e8c36a;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number]{width:100%}.hint{font-size:.8em;opacity:.85;margin-top:6px;line-height:1.4}.opt label{display:block;margin:6px 0 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#5a4630;border-radius:14px;padding:4px 10px;font-size:.8em}.chip b{color:#e8c36a}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5}#guide h3{color:#e8c36a;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:28px;height:28px;object-fit:contain}#notes h3{color:#e8c36a;font-size:.95em;margin:14px 0 4px}#notes ul{margin:4px 0;padding-left:20px;font-size:.9em;line-height:1.5}
 .card.lock{outline:2px solid #fff}#info,#notes,#err{margin:8px 0;font-size:.9em}#err{color:#ff8a7a}
 #notes li{margin:3px 0}#hist div{padding:5px 0;border-bottom:1px solid #5a4630;font-size:.85em}
 </style></head><body><h1>&#9884; Dominion Randomizer</h1><div id="err"></div>
@@ -21,15 +21,16 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom.</li><li>Don't like something? Use the buttons on that card.</li></ol>
 <h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>Lock</b> keep this card when you generate again</span><span class="chip"><b>Ban</b> never show this card again (Clear bans undoes it)</span><span class="chip"><b>&#128214; Rules</b> open its Dominion Strategy Wiki page: exact text, official FAQ and rulings</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
-<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means the cost can change.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>Setup notes list extra piles and special rules to prepare before you start (Potions, Ruins, Shelters and so on).</li></ul>
+<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card shows its expansion, and the small icon names the set.</li><li>The cost badge shows coins, Potions or Debt. A + means the cost can change.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist at the very bottom lists the piles, tokens, mats and special rules your cards need (Curses, Ruins, Potions, Coffers, Debt and so on), scaled to your player count.</li></ul>
 </div></details>
 <details open><summary>Expansions</summary><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
 <details open><summary>&#9881; Options</summary><div class="opts">
+<div class="opt"><b>&#128101; Players</b><select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select><div class="hint">Used to work out setup counts in the checklist at the bottom, such as Curses, Ruins, VP tokens and Sun tokens.</div></div>
 <div class="opt"><b>&#127917; Genre</b><select id="genre"></select><div class="hint" id="gdesc"></div></div>
 <div class="opt"><b>&#127183; Kingdom size</b><select id="size"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><div class="hint">How many Kingdom piles go in the Supply. 10 is the standard game.</div></div>
-<div class="opt"><b>&#127748; Landscapes</b><input type="number" id="lcount" min="0" max="4" value="2"><div class="hint">How many Events, Landmarks, Projects and Ways to add (0 = none). Allies and Prophecies are added automatically when your kingdom needs one, and a Trait sometimes shows up if Plunder is on.</div></div>
-<div class="opt"><b>&#129513; Min. expansions</b><input type="number" id="minsets" min="1" max="6" value="1"><div class="hint">The kingdom must use cards from at least this many different expansions. 1 means no requirement.</div></div>
+<div class="opt"><b>&#127748; Landscapes</b><select id="lcount"><option value="0">0 (none)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select><div class="hint">How many Events, Landmarks, Projects and Ways to add (0 = none). Allies and Prophecies are added automatically when your kingdom needs one, and a Trait sometimes shows up if Plunder is on.</div></div>
+<div class="opt"><b>&#129513; Min. expansions</b><select id="minsets"><option value="1" selected>1 (no minimum)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><div class="hint">The kingdom must use cards from at least this many different expansions, so tick at least that many sets above. 1 means no requirement.</div></div>
 <div class="opt"><b>&#128142; Platinum &amp; Colony</b><select id="plat"><option value="auto">Auto (by Prosperity share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Auto: the more Prosperity cards in the kingdom, the likelier you play with them. Always / Never skips the dice roll. Needs Prosperity ticked.</div></div>
 <div class="opt"><b>&#127962; Shelters</b><select id="shel"><option value="auto">Auto (by Dark Ages share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Shelters replace the starting Estates. Auto works like Platinum &amp; Colony, based on how many Dark Ages cards you drew. Needs Dark Ages ticked.</div></div>
 <div class="opt"><b>&#128295; Filters</b>
@@ -40,9 +41,9 @@ button.s{background:#5a4630;color:#f3e7d1;padding:7px 10px;font-size:13px;margin
 </div></details>
 <button class="big" id="go">Generate Kingdom</button>
 <div id="info"></div><h2>Kingdom</h2><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
-<h2>Setup notes</h2><ul id="notes"></ul>
 <div><button class="s" id="copy">Copy text</button><button class="s" id="share">Copy share link</button><button class="s" id="clearban">Clear bans</button><button class="s" id="clearhist">Clear history</button></div>
 <details><summary>History (last 10)</summary><div id="hist"></div></details>
+<h2>&#128203; Setup checklist</h2><div id="notes"></div>
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
@@ -97,7 +98,7 @@ var GD={'Any (pure random)':'Completely random. No scoring, so anything goes.','
 function showG(){var e=$('gdesc');if(e)e.textContent=GD[$('genre').value]||''}
 function wk(name){var ps=name.replace(/ \(split\)$/,'').split('/');return ps.map(function(p){return '<a class="wk" target="_blank" rel="noopener" href="https://wiki.dominionstrategy.com/index.php/'+encodeURIComponent(p.replace(/ /g,'_'))+'" title="Open '+p+' on the Dominion Strategy Wiki (rules and FAQ)">&#128214; '+(ps.length>1?p:'Rules')+'</a>'}).join('')}
 var OMEN="Kitsune,Mountain Shrine,Poet,River Shrine,Rustic Village".split(',');
-var LIAISON="Underling,Importer,Contract,Emissary,Broker,Courier,Innkeeper,Carpenter".split(',');
+var LIAISON="Bauble,Sycophant,Importer,Underling,Broker,Contract,Emissary,Guildmaster,Wizards (split)".split(',');
 var LOOT="Cultist,Death Cart,Marauder".split(',');
 function num(c){var n=parseInt(c,10);return isNaN(n)?0:n}
 function fmt(c){if(c==='')return '';if(/D/.test(c)&&!/P/.test(c))return c;var m=c.match(/^([0-9]*)(.*)$/);return (m[1]!==''?'$'+m[1]:'')+m[2]}
@@ -145,34 +146,106 @@ function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l
  if(K.some(function(c){return LIAISON.indexOf(c.name)>=0})){var al=lp.filter(function(l){return l.kind=='Ally'});if(al.length)LS.unshift(sample(al,1)[0])}
  if(s.indexOf('Plunder')>=0&&n>0&&rnd()<.4){var tr=lp.filter(function(l){return l.kind=='Trait'}),t=sample(tr,1)[0],tgt=sample(K.filter(function(c){return c.types.indexOf('A')>=0}),1)[0];if(t&&tgt){t=Object.assign({},t);t.note='on '+tgt.name;LS.push(t)}}
  LS=LS.filter(Boolean)}
-function setup(){notes=[];var n=K.length,s=sel(),c=function(x){return K.filter(function(y){return y.set==x}).length};
- var pm=$('plat').value;
- if(s.indexOf('Prosperity')>=0){if(pm=='on')notes.push('Use Platinum & Colony (toggle: always).');else if(pm=='auto'&&c('Prosperity')&&rnd()<c('Prosperity')/n)notes.push('Use Platinum & Colony (rolled by Prosperity share).')}
- var sm=$('shel').value;
- if(s.indexOf('Dark Ages')>=0){if(sm=='on')notes.push('Use Shelters instead of Estates (toggle: always).');else if(sm=='auto'&&c('Dark Ages')&&rnd()<c('Dark Ages')/n)notes.push('Use Shelters instead of Estates (rolled by Dark Ages share).')}
- if(c('Alchemy'))notes.push('Add Potion to the Supply.');
- if(K.some(function(x){return x.name=='Young Witch'})){var b=cards.filter(function(x){var v=num(x.cost);return s.indexOf(x.set)>=0&&v>=2&&v<=3&&!/[PD+]/.test(x.cost)&&x.name.indexOf('(split)')<0&&x.name.indexOf('/')<0&&!K.some(function(k){return k.name==x.name})});if(b.length)notes.push('Young Witch Bane: '+sample(b,1)[0].name+' (extra Kingdom pile costing $2-$3).')}
- if(K.some(function(x){return LOOT.indexOf(x.name)>=0}))notes.push('Add the Ruins pile.');
- if(K.some(function(x){return x.name=='Bandit Camp'||x.name=='Marauder'||x.name=='Pillage'}))notes.push('Add Spoils pile.');
- if(c('Nocturne'))notes.push('Nocturne: set up Boons/Hexes/Heirlooms/Will-o-Wisp etc. as your cards require.');
- if(K.some(function(x){return x.name=='Knights'}))notes.push('Knights is a 10-card split pile.');
- if(K.some(function(x){return x.name=='Joust'}))notes.push('Joust: add the Rewards pile.');
- if(K.some(function(x){return x.name=='Page'||x.name=='Peasant'}))notes.push('Traveller pile: include its upgrade cards (Page line / Peasant line).');
- if(K.some(function(x){return x.set=='Empires'&&x.name.indexOf('/')>=0}))notes.push('Empires split piles: 5 cards of each half, cheaper half on top.');
- if(K.some(function(x){return x.name=='Castles'}))notes.push('Castles: sorted pile, cheapest on top.');
- if(c('Plunder')||LS.some(function(l){return l.set=='Plunder'}))notes.push('Plunder: include the Loot pile if any card/event gains Loot.');
- if(K.some(function(x){return x.name=='Black Market'}))notes.push('Black Market: build a 25+ card unused-kingdom deck.');
- if(LS.some(function(l){return l.kind=='Prophecy'}))notes.push('Prophecy: set up Sun tokens per the card.');
- if(K.some(function(x){return x.name.indexOf('(split)')>=0}))notes.push('Allies split pile: 16 cards, 4 of each of the four halves.');
- if(K.some(function(x){return x.types.indexOf('N')>=0}))notes.push('Night cards in play: remember the Night phase after Buy.')}
+var ALS={Townsfolk:'Town Crier, Blacksmith, Miller, Elder',Augurs:'Herb Gatherer, Acolyte, Sorceress, Sibyl',Clashes:'Battle Plan, Archer, Warlord, Territory',Forts:'Tent, Garrison, Hill Fort, Stronghold',Odysseys:'Old Map, Voyage, Sunken Treasure, Distant Shore',Wizards:'Student, Conjurer, Sorcerer, Lich'};
+var HL={'Cemetery':'Haunted Mirror','Secret Cave':'Magic Lamp','Pooka':'Cursed Gold','Pixie':'Goat','Shepherd':'Pasture','Tracker':'Pouch','Fool':'Lucky Coin'};
+function setup(){notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=function(x){return K.filter(function(y){return y.set==x}).length};
+ function add(k,t){notes.push({c:k,t:t})}
+ function inK(x){return K.some(function(k){return k.name==x})}
+ function inL(x){return LS.some(function(l){return l.name==x})}
+ function aK(a){return a.filter(inK)}
+ function aL(a){return a.filter(inL)}
+ function jn(a){return a.join(', ')}
+ function nm(a){return a.map(function(x){return x.name})}
+ var cg=nm(K.filter(function(x){return x.tags.indexOf('c')>=0&&x.name!='Rats'}));
+ ['Replace','Blockade','Black Cat'].forEach(function(x){if(inK(x)&&cg.indexOf(x)<0)cg.push(x)});
+ aL(['Circle of Witches']).forEach(function(x){cg.push(x+' (Ally)')});if(inL('Cursed'))cg.push('Cursed (Trait)');
+ add('p','<b>Curses:</b> '+10*(pl-1)+' in the Supply (10 per player beyond the first).'+(cg.length?' Curse-givers in this game: '+jn(cg)+'.':''));
+ var pc=nm(K.filter(function(x){return /P/.test(x.cost)}));
+ if(pc.length)add('p','<b>Potions:</b> add the Potion pile (16) to the Supply. Cards that cost Potions: '+jn(pc)+'.');
+ var pm=$('plat').value,useP=false;
+ if(s.indexOf('Prosperity')>=0){if(pm=='on')useP=true;else if(pm=='auto'&&c('Prosperity')&&rnd()<c('Prosperity')/n)useP=true}
+ if(useP)add('p','<b>Platinum &amp; Colony:</b> add Platinum (12) and Colony ('+(pl==2?8:12)+') to the Supply'+(pm=='on'?' (always-on setting).':' (rolled from your Prosperity share).'));
+ var sm=$('shel').value,useS=false;
+ if(s.indexOf('Dark Ages')>=0){if(sm=='on')useS=true;else if(sm=='auto'&&c('Dark Ages')&&rnd()<c('Dark Ages')/n)useS=true}
+ if(useS)add('s','<b>Shelters:</b> each player starts with Hovel, Necropolis and Overgrown Estate instead of 3 Estates'+(sm=='on'?' (always-on setting).':' (rolled from your Dark Ages share).'));
+ var lo=nm(K.filter(function(x){return x.types.indexOf('L')>=0}));
+ if(lo.length)add('p','<b>Ruins:</b> '+10*(pl-1)+' cards (10 per player beyond the first) drawn from Abandoned Mine, Ruined Library, Ruined Market, Ruined Village and Survivors, shuffled with the top card face up. Needed by '+jn(lo)+'.');
+ var sp=aK(['Bandit Camp','Marauder','Pillage']);if(sp.length)add('p','<b>Spoils:</b> 15 Spoils cards (not in the Supply). Needed by '+jn(sp)+'.');
+ if(inK('Hermit'))add('p','<b>Madman:</b> 10 Madmen (not in the Supply), for Hermit.');
+ if(inK('Urchin'))add('p','<b>Mercenary:</b> 10 Mercenaries (not in the Supply), for Urchin.');
+ if(inK('Knights'))add('p','<b>Knights:</b> 10 different Knights, shuffled face down with the top card face up.');
+ if(inK('Rats'))add('p','<b>Rats:</b> the pile has 20 cards, not 10.');
+ if(inK('Castles'))add('p','<b>Castles:</b> '+(pl==2?8:12)+' cards, sorted by cost with the cheapest on top.');
+ var es=nm(K.filter(function(x){return x.set=='Empires'&&x.name.indexOf('/')>=0}));
+ if(es.length)add('p','<b>Empires split piles:</b> '+jn(es)+'. Five of each card, the cheaper card on top.');
+ K.filter(function(x){return x.name.indexOf(' (split)')>=0}).forEach(function(x){var b=x.name.replace(' (split)','');add('p','<b>'+b+' pile (Allies):</b> 16 cards, 4 each of '+ALS[b]+', in that order with the cheapest on top.')});
+ if(inK('Joust'))add('p','<b>Rewards:</b> Joust needs the Rewards pile: Coronet, Courser, Demesne, Housecarl, Huge Turnip and Renown, 1 of each (not in the Supply).');
+ if(inK('Page'))add('p','<b>Page line:</b> 5 Pages in the Supply, plus 5 each of Treasure Hunter, Warrior, Hero and Champion next to the Supply.');
+ if(inK('Peasant'))add('p','<b>Peasant line:</b> 5 Peasants in the Supply, plus 5 each of Soldier, Fugitive, Disciple and Teacher next to the Supply.');
+ var hg=aK(['Cavalry','Groom','Hostelry','Livery','Paddock','Scrap','Sleigh','Supplies']).concat(aL(['Ride','Stampede','Bargain','Demand','Way of the Horse']));
+ if(hg.length)add('p','<b>Horses:</b> add the Horse pile (not in the Supply). Used by '+jn(hg)+'.');
+ var plu=K.some(function(x){return x.set=='Plunder'})||LS.some(function(l){return l.set=='Plunder'});
+ if(plu)add('p','<b>Loot:</b> shuffle the 30 Loot cards (15 types, 2 each) face down outside the Supply. Needed if any card, Event or Trait in this game gains Loot (most Plunder cards do).');
+ var fate=nm(K.filter(function(x){return x.types.indexOf('F')>=0})),doom=nm(K.filter(function(x){return x.types.indexOf('O')>=0}));
+ if(inK('Idol')&&doom.indexOf('Idol')<0)doom.push('Idol');
+ if(fate.length)add('p','<b>Boons:</b> shuffle the 12 Boons into a face-down deck. Fate cards: '+jn(fate)+'.');
+ if(doom.length)add('p','<b>Hexes:</b> shuffle the 12 Hexes into a face-down deck. Doom cards: '+jn(doom)+'.');
+ if(doom.length||fate.length)add('p','<b>States:</b> '+(doom.length?'put Deluded, Envious and Miserable (Twice Miserable on the back) near the Supply, for the Hexes. ':'')+(inK('Fool')?'Fool also needs Lost in the Woods.':''));
+ var imp=aK(["Devil's Workshop",'Tormentor','Exorcist']),ghost=aK(['Exorcist','Cemetery']),sp2=[];
+ if(imp.length)sp2.push('Imp ('+jn(imp)+')');if(ghost.length)sp2.push('Ghost ('+jn(ghost)+')');if(inK('Exorcist'))sp2.push("Will-o'-Wisp (Exorcist)");
+ if(sp2.length)add('p','<b>Spirit piles (not in the Supply):</b> '+jn(sp2)+'.');
+ if(inK('Leprechaun'))add('p','<b>Wish:</b> add the Wish pile, for Leprechaun.');
+ if(inK('Vampire'))add('p','<b>Bat:</b> add the Bat pile, for Vampire.');
+ if(inK('Necromancer'))add('s','<b>Zombies:</b> put Zombie Apprentice, Zombie Mason and Zombie Spy in the trash before the game, for Necromancer.');
+ if(inK('Druid'))add('s','<b>Druid:</b> set aside 3 Boons face up.');
+ var hl=aK(Object.keys(HL));
+ if(hl.length)add('s','<b>Heirlooms:</b> each player swaps one starting Copper for: '+hl.map(function(x){return HL[x]+' ('+x+')'}).join(', ')+'.');
+ if(inK('Black Market'))add('s','<b>Black Market:</b> build a deck from unused Kingdom cards, shuffled face down.');
+ if(inK('Young Witch')){var b=cards.filter(function(x){var v=num(x.cost);return s.indexOf(x.set)>=0&&v>=2&&v<=3&&!/[PD+]/.test(x.cost)&&x.name.indexOf('(split)')<0&&x.name.indexOf('/')<0&&!K.some(function(k){return k.name==x.name})});if(b.length)add('s','<b>Young Witch Bane:</b> '+sample(b,1)[0].name+' (an extra Kingdom pile costing $2-$3).')}
+ if(K.some(function(x){return x.types.indexOf('N')>=0}))add('s','<b>Night cards:</b> after your Buy phase you get a Night phase to play Night cards.');
+ var cf=aK(['Candlestick Maker','Baker','Butcher','Footpad','Merchant Guild','Plaza','Ducat','Patron','Silk Merchant','Spices','Swashbuckler','Villain']).concat(aL(['Exploration','Pageant','Guildhall']));
+ var vg=aK(['Lackeys','Acting Troupe','Patron','Silk Merchant','Recruiter','Sculptor']).concat(aL(['Exploration','Academy']));
+ if(cf.length)add('t','<b>Coffers:</b> each player needs a Coffers mat and coin tokens. Used by '+jn(cf)+'.'+(inK('Baker')?' Baker: each player starts with 1 Coffers token.':''));
+ if(vg.length)add('t','<b>Villagers:</b> each player needs a Villagers mat and coin tokens (the same mat can hold both). Used by '+jn(vg)+'.');
+ if(inL('Sinister Plot'))add('t','<b>Sinister Plot:</b> keep coin tokens handy to put on it.');
+ var dd=nm(K.concat(LS).filter(function(x){return /D/.test(x.cost)})).concat(aK(['Change','Craftsman','Gold Mine','Imperial Envoy','Litter','Root Cellar','Capital']),aL(['Credit','Tax','Harsh Winter']));
+ if(inK('Gladiator/Fortune'))dd.push('Fortune (Gladiator/Fortune)');
+ dd=dd.filter(function(x,i){return dd.indexOf(x)==i});
+ if(dd.length)add('t','<b>Debt tokens:</b> keep a pool of Debt tokens. Used by '+jn(dd)+'.');
+ var vc=aK(['Bishop','Monument','Collection','Temple','Wild Hunt',"Farmers' Market",'Groundskeeper','Chariot Race','Sacrifice','Patrician/Emporium','Encampment/Plunder','Castles']).concat(aL(['Salt the Earth','Wedding','Conquest','Triumph','Dominate','Aqueduct','Arena','Basilica','Baths','Battlefield','Colonnade','Defiled Shrine','Labyrinth','Mountain Pass','Tomb']));
+ if(vc.length)add('t','<b>VP tokens:</b> keep a pool of VP tokens. Used by '+jn(vc)+'.');
+ var T1=[['+1 Card token',['Pathfinding']],['+1 Action token',['Lost Arts']],['+1 Buy token',['Seaway']],['+$1 token',['Training']],['-$2 cost token',['Ferry']],['Trashing token',['Plan']],['-1 Card token',['Relic','Borrow','Raid']],['-$1 token',['Bridge Troll','Ball']],['Journey token (starts face up, shared)',['Ranger','Giant','Pilgrimage']],['Estate token',['Inheritance']]],at=[];
+ T1.forEach(function(r){var m=r[1].filter(function(x){return inK(x)||inL(x)});if(m.length)at.push(r[0]+' ('+jn(m)+')')});
+ if(inK('Peasant'))at.push('+1 Card, +1 Action, +1 Buy and +$1 tokens (Teacher)');
+ if(at.length)add('t','<b>Adventures tokens:</b> each player takes a set of their own color. Needed: '+at.join('; ')+'.');
+ var tv=nm(K.filter(function(x){return x.types.indexOf('S')>=0}));if(inK('Miser'))tv.push('Miser');if(inK('Peasant'))tv.push('Teacher');
+ if(tv.length)add('t','<b>Tavern mats:</b> each player needs a Tavern mat. Used by '+jn(tv)+'.');
+ if(inK('Island'))add('t','<b>Island mat:</b> each player needs an Island mat, for Island.');
+ if(inK('Native Village'))add('t','<b>Native Village mat:</b> each player needs a Native Village mat.');
+ var ex=aK(['Bounty Hunter','Camel Train','Cardinal','Coven','Displace','Gatekeeper','Sanctuary','Stockpile']).concat(aL(['Banish','Invest']));
+ if(ex.length)add('t','<b>Exile mats:</b> each player needs an Exile mat. Used by '+jn(ex)+'.');
+ var af=[];[['Border Guard','Horn and Lantern'],['Flag Bearer','Flag'],['Swashbuckler','Treasure Chest'],['Treasurer','Key']].forEach(function(r){if(inK(r[0]))af.push(r[1]+' ('+r[0]+')')});
+ if(af.length)add('t','<b>Artifacts:</b> put these beside the Supply: '+jn(af)+'.');
+ if(LS.some(function(l){return l.kind=='Project'}))add('t','<b>Project cubes:</b> each player needs 2 cubes in their color to mark the Projects they buy.');
+ var al=LS.filter(function(l){return l.kind=='Ally'});
+ if(al.length)add('t','<b>Favors:</b> Ally in play is '+al[0].name+'. Each player starts with 1 Favor token'+(inK('Importer')?' (Importer: 5 Favors instead)':'')+'. Liaison cards: '+jn(nm(K.filter(function(x){return LIAISON.indexOf(x.name)>=0})))+'.');
+ LS.filter(function(l){return l.kind=='Prophecy'}).forEach(function(l){add('s','<b>'+l.name+' (Prophecy):</b> put '+[5,8,10,12,13][pl-2]+' Sun tokens on it. Omens in this game: '+jn(aK(OMEN))+'.'+(l.name=='Approaching Army'?' Also add an extra Attack card pile to the Supply.':''))});
+ LS.filter(function(l){return l.kind=='Trait'}).forEach(function(l){add('s','<b>'+l.name+' (Trait):</b> place it on the '+(l.note?l.note.replace('on ',''):'chosen')+' pile.')});
+ var six=aL(['Arena','Basilica','Baths','Battlefield','Colonnade','Labyrinth']);
+ if(six.length)add('s','<b>Landmark VP:</b> put '+6*pl+' VP tokens (6 per player) on each of: '+jn(six)+'.');
+ if(inL('Aqueduct'))add('s','<b>Aqueduct:</b> put 8 VP tokens on the Silver pile and 8 on the Gold pile.');
+ if(inL('Defiled Shrine')){var gt=nm(K.filter(function(x){return x.types.indexOf('G')>=0}));add('s','<b>Defiled Shrine:</b> put 2 VP tokens on each non-Gathering Action Supply pile'+(gt.length?' (Gathering piles to skip: '+jn(gt)+')':'')+'.')}
+ if(inL('Tax'))add('s','<b>Tax:</b> put 1 Debt token on each Supply pile.');
+ if(inL('Obelisk'))add('s','<b>Obelisk:</b> choose a random Action Supply pile to be the Obelisk pile.');
+ if(inL('Way of the Mouse'))add('s','<b>Way of the Mouse:</b> set aside an unused Action card costing $2 or $3 face up next to it.')}
 function cardHtml(c,i,isL){var tg=(c.note?c.note+' · ':'')+c.tags.split('').map(function(t){return TN[t]}).filter(Boolean).join(' · ');
  var ty=isL?c.kind:tyStr(c.types);
- return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+'" style="border-top-color:'+(COL[c.set]||'#888')+'"><b>'+c.name+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'<div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div><div class="tags">'+tg+'</div><div class="acts">'+
+ return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+'" style="border-top-color:'+(COL[c.set]||'#888')+'"><div class="hd"><b>'+c.name.replace(/\//g,'/<wbr>')+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div><div class="tags">'+tg+'</div><div class="acts">'+
  '<button class="s" data-a="re" data-i="'+i+'" data-l="'+(isL?1:0)+'">Reroll</button>'+(isL?'':'<button class="s" data-a="lock" data-i="'+i+'">'+(locked[c.name]?'Unlock':'Lock')+'</button>')+'<button class="s" data-a="ban" data-i="'+i+'" data-l="'+(isL?1:0)+'">Ban</button>'+wk(c.name)+'</div></div>'}
 function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.localeCompare(b.name)});
  $('grid').innerHTML=K.map(function(c,i){return cardHtml(c,i,0)}).join('');
  $('land').innerHTML=LS.map(function(c,i){return cardHtml(c,i,1)}).join('');$('lh').style.display=LS.length?'':'none';
- $('notes').innerHTML=notes.map(function(x){return '<li>'+x+'</li>'}).join('')||'<li>No special setup.</li>';
+ var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||2)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
  $('info').textContent='Seed '+cur+' · Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+cnt(K,'a')+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length;
  try{location.hash=cur}catch(e){}}
 function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
@@ -184,14 +257,14 @@ document.addEventListener('click',function(e){var t=e.target;if(t.tagName!='BUTT
  if(a=='re')reroll(i,l);else if(a=='lock'){var n=K[i].name;locked[n]?delete locked[n]:locked[n]=1;render()}
  else if(a=='ban'){var c=(l?LS:K)[i];banned[c.name]=1;save();reroll(i,l)}});
 var NL=String.fromCharCode(10);
-function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.join(NL)}
+function txt(){return 'Dominion kingdom (seed '+cur+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.map(function(x){return x.t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')}).join(NL)}
 function copy(s,m){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){$('info').textContent=m},function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
 var H=[];function hist(){H.unshift({s:cur,t:K.map(function(c){return c.name}).join(', ')});H=H.slice(0,10);save();showH()}
 function showH(){$('hist').innerHTML=H.map(function(h){return '<div><b>'+h.s+'</b>: '+h.t+'</div>'}).join('')}
-function save(){try{localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value}))}catch(e){}}
+function save(){try{localStorage.setItem('domrand2',JSON.stringify({banned:banned,H:H,sets:sel(),genre:$('genre').value,size:$('size').value,lcount:$('lcount').value,plat:$('plat').value,shel:$('shel').value,players:$('players').value}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem('domrand2')||'null');if(!d)return;banned=d.banned||{};H=d.H||[];
  if(d.sets)[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=d.sets.indexOf(c.value)>=0});
- if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;showH()}catch(e){}}
+ if(d.genre)$('genre').value=d.genre;if(d.size)$('size').value=d.size;if(d.lcount)$('lcount').value=d.lcount;if(d.plat)$('plat').value=d.plat;if(d.shel)$('shel').value=d.shel;if(d.players)$('players').value=d.players;showH()}catch(e){}}
 $('go').addEventListener('click',function(){$('seed').value='';gen()});
 $('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true})});
 $('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false})});
