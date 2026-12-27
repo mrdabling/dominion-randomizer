@@ -17,7 +17,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button. Each press uses a new random seed unless you typed a seed in Options.
 4. Use the buttons on a card if you want a different one.
-5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, builds the kingdom, and closes the pop-up.
+5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, builds the kingdom, and closes the pop-up. Warnings use the Options settings after Just Play finishes.
 6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
 
 Just Play adds landscape cards only from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.
@@ -42,14 +42,14 @@ Card buttons:
 - **Need 2+ cheap cards** asks for at least two cards costing $2 to $3.
 - **Seed** replays a kingdom. Leave it blank for a new random seed on every Generate Kingdom press. Typing a seed and pressing Generate uses that seed with the current settings. **Replay this seed** fills in the current kingdom's seed so the next Generate can rebuild it. The seed in use is shown under Options.
 
-If a genre or option cannot be fully satisfied, the app still builds the closest kingdom it can and shows a warning.
+Except for Any (pure random), genres favor at least two cheap opening cards that do not need a Potion. If a genre or option cannot be fully satisfied, the app still builds the closest kingdom it can and shows a warning.
 
 ## Genres
 
 - **Any (pure random):** no scoring.
-- **Engine:** Villages, draw, +Buy, and trashing.
+- **Engine:** Villages, draw, +Buy, and trashing. Some Engine kingdoms also include one Attack.
 - **Big Money+:** money cards and a few strong terminal cards, with few Villages.
-- **Attack-heavy:** Attacks and Curse-givers.
+- **Attack-heavy:** about 4 or 5 Attacks and some Curse-givers, plus a trasher or defense card.
 - **Peaceful:** no Attacks, with Villages and draw.
 - **Trash & Build:** trashers and gainers.
 - **Curse Fest:** Curse-givers, plus trashing and Reactions.
