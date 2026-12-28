@@ -1,11 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f3e6cc">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f3e6cc" id="themecolor">
+<script>
+(function(){var m=document.getElementById('themecolor'),q=window.matchMedia('(prefers-color-scheme: dark)');function a(){m.setAttribute('content',q.matches?'#231a14':'#f3e6cc')}a();if(q.addEventListener)q.addEventListener('change',a);else if(q.addListener)q.addListener(a)})();
+</script>
 <title>Dominion Randomizer</title><style>
 @font-face{font-family:Cinzel;src:url("fonts/Cinzel.ttf") format("truetype");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/CormorantGaramond.ttf") format("truetype");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3.ttf") format("truetype");font-weight:400 700;font-display:swap}
-*{box-sizing:border-box}html,body{overflow-x:hidden}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:18px 14px 108px;max-width:1000px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{color-scheme:light dark;background:#f3e6cc}html,body{overflow-x:hidden}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:18px 14px 108px;max-width:1000px;-webkit-text-size-adjust:100%}
 .hero{text-align:center;margin:2px 0 14px}.crest{display:flex;align-items:center;justify-content:center;gap:10px;color:#7a2433;margin-bottom:2px}.crest .line{height:1px;width:54px;background:linear-gradient(90deg,transparent,#7a2433)}.crest .line.r{background:linear-gradient(90deg,#7a2433,transparent)}.dia{width:7px;height:7px;background:#7a2433;transform:rotate(45deg)}
 h1{margin:0;font-family:Cinzel,serif;font-weight:600;font-size:25px;letter-spacing:.04em;color:#6d2230;line-height:1.15}.eyebrow{font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8a6232;margin-top:4px}
 h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6d2230;font-weight:600}.khead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}.khead h2{margin:0}.khead .jump{margin:0;white-space:nowrap}
@@ -33,6 +36,42 @@ button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 
 #toastmsg{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fffaf1;color:#2c2118;border:1px solid #d8c4a0;border-radius:4px;padding:8px 14px;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:calc(100% - 24px);text-align:center;box-shadow:0 1px 2px rgba(80,50,20,.08)}#toastmsg.on{opacity:1}
 button.s.copied{background:#6d2230;color:#fbf4e6;border-color:#6d2230}button.s .ico{display:inline-block;width:1.1em}#banbar{display:none;margin:8px 0;padding:10px;background:#fffaf1;border:1px solid #e0ccaa;border-radius:4px;color:#2c2118}#banbar.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #bans button{margin:4px 6px 0 0}.jump{display:inline-block;margin:8px 0;color:#6d2230;font-weight:600;text-decoration:none;border-bottom:1px solid #c4a27a}
+@media (prefers-color-scheme: dark){
+html{background:#231a14}
+body{background:radial-gradient(120% 80% at 50% -10%,#3a2a20 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#1a120e 0%,transparent 50%),#231a14;color:#f3e6d0}
+.crest{color:#e8a0ad}.crest .line{background:linear-gradient(90deg,transparent,#e8a0ad)}.crest .line.r{background:linear-gradient(90deg,#e8a0ad,transparent)}.dia{background:#e8a0ad}
+h1,h2,summary,.opt>b,#guide h3,#notes h3,#jmodal .top b,.jump,#warn,.tags,.chip b,#hist .nowlab,#saved .nowlab{color:#e8a0ad}
+.eyebrow{color:#d4b07a}
+details{background:rgba(46,34,27,.88);border-color:#5a4536;box-shadow:0 1px 0 rgba(255,230,200,.06) inset}
+#setsum,#optsum,.hint,#info,#notes{color:#cbb79e}
+label,.randrow label,#justplay label,#guide ol,#guide ul,#notes ul,.chip{color:#f3e6d0}
+#sets label{border-bottom-color:#4a382c}
+#sets input,.opt input[type=checkbox]{accent-color:#e8a0ad}
+select,input[type=number],input[type=text],button{border-color:#6a5340}
+input[type=number],input[type=text],select,#savename input,#saved .renamein{background:#2a2018;color:#f3e6d0}
+input::placeholder{color:#b9a48c}
+button{background:#8f3042;color:#fbf4e6;border-color:#8f3042}
+button.s{background:#3a2c24;color:#efe0c8;border-color:#6a5340}
+.card,.card.land,.opt,.chip,#hist button,#saved .open,#banbar,#toastmsg,#jmodal .sheet{background:#362820;border-color:#5a4536;color:#f3e6d0}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.card.bar-white{border-top-color:#f3efe6;box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.card b,#hist .htop,#saved .htop{color:#f6ead6}
+.set,#hist .hseed,#saved .hseed{color:#cbb79e}
+.ty,.old,.pile,#hist .hcards,#saved .hcards{color:#d4c4ae}
+.cost{background:#2a2018;color:#e8a0ad;border-color:#5a4536}
+.ic{filter:brightness(0) invert(0.92)}
+a.wk,#dock .big,#justplay #just,button.s.copied{background:#8f3042;color:#fbf4e6;border-color:#8f3042}
+a.wk:hover{background:#a33a4e}
+.card.lock,#hist button.now,#saved .open.now{outline-color:#e8a0ad}
+#err{color:#f0b4be}
+#savename input,#saved .renamein{border-color:#6a5340}
+#dock{background:rgba(35,26,20,.94);border-top-color:#5a4536}
+#dice{background:#3a2c24;color:#e8a0ad;border-color:#e8a0ad}
+#jmodal{background:#120c09cc}
+#jmodal .sheet{color:#f3e6d0}
+#toastmsg{box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.jump{border-bottom-color:#8a6a48}
+}
 </style></head><body><header class="hero"><div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div><h1>Dominion Randomizer</h1><div class="eyebrow">A kingdom for the table</div></header><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom. Each press uses a new random seed unless you typed a seed in Options.</li><li>Don't like something? Use the buttons on that card.</li><li>Or tap the dice button beside Generate Kingdom. In the pop-up, choose players and how many expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, then builds the kingdom and closes the pop-up.</li><li>Random sets, in Expansions, changes only the ticked expansions, choosing from every set.</li></ol>
