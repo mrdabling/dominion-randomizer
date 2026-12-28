@@ -530,8 +530,7 @@ function ruleBlock(name){var e=ruleEntry(name);if(!e)return '<section class="now
  if(e.gap)h+='<p class="src">'+esc(e.gap)+'</p>';
  h+=sourceHtml(name,e)+'</section>';
  return h}
-function iosPdf(){var ua=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
-function bookHref(e){var url=e&&e.bookUrl||'';if(!url||!e.bookPage||url.indexOf('.pdf')<0)return url;return url+(iosPdf()?'#page':'#page=')+e.bookPage}
+function bookHref(e){var url=e&&e.bookUrl||'';if(!url||!e.bookPage||url.indexOf('.pdf')<0)return url;return url+'#page='+e.bookPage}
 function sourceHtml(name,e){var h='<p class="src">Sources: <a target="_blank" rel="noopener" href="'+wikiHref(name)+'">'+esc(name)+' on the Dominion Strategy Wiki</a>';
  if(e&&e.bookUrl){var label=e.bookName||'official rulebook';if(e.bookPage)label+=', page '+e.bookPage;h+=' and the <a target="_blank" rel="noopener" href="'+esc(bookHref(e))+'">'+esc(label)+'</a>'}
  return h+'.</p>'}
