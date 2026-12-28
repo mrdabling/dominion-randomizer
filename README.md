@@ -1,6 +1,6 @@
 # Dominion Randomizer
 
-Dominion Randomizer builds a Dominion kingdom from the expansions you choose. It runs in the browser, including on a phone, and needs no install.
+Dominion Randomizer builds a Dominion kingdom from the expansions you choose. It runs in the browser, including on a phone, and needs no install. The page follows the device appearance setting, using the parchment light theme or a matching dark theme.
 
 Live site: https://mrdabling.github.io/dominion-randomizer/
 
@@ -74,7 +74,7 @@ The stripe on top of a card matches the organizer divider color for that pile, n
 - Blue: Reaction, including Ways and Prophecies
 - White: Action, Night, Events, and other piles
 
-The icon and set name on the card still show the expansion. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
+The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
 
 ## Saving and sharing
 
