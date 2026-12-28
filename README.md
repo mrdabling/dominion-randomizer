@@ -92,4 +92,4 @@ The setup checklist sits below the banned-card list, with a shortcut near the ki
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep the `Icons` folder next to `index.html` so the expansion icons load.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep the `Icons` and `fonts` folders next to `index.html` so the expansion icons and typefaces load.
