@@ -29,7 +29,7 @@ Manual expansion ticks still control a normal Generate. Random picks do not depe
 Card buttons:
 
 - **Reroll** swaps that card for another that fits the current genre.
-- **Rules** opens the card on the Dominion Strategy Wiki.
+- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles with two named cards have a Rules button for each card. Allies split piles, Knights, and Castles open every card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
 - **More** contains Lock and Ban. Lock keeps the card when you generate again. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later.
 
 ## Options
@@ -100,4 +100,10 @@ The setup checklist sits below the banned-card list, with a shortcut near the ki
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep the `Icons` and `fonts` folders next to `index.html` so the expansion icons and typefaces load.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js` and the `Icons` and `fonts` folders next to `index.html` so the rules pop-up, expansion icons, and typefaces load.
+
+## Rules pop-up
+
+Rules are bundled in `rules.js`, so the pop-up opens without a network request. Each entry summarizes the current official card rules, the official rulebook clarifications, and official errata when a later printing or rules update changed the card. The current rules are shown first. A changed card says what earlier printings did. If a card has no errata, the pop-up does not mention errata. The notes are summaries, not a reprint of the published wording. The Sources line links to that card on the Dominion Strategy Wiki and to the official rulebook page where that card's rules are described. The page number is the PDF page, which is the page the link opens. Every device, including iPhone and iPad, uses the `#page=N` link. Promo cards link to the official promo rules page.
+
+Sources are the current Rio Grande Games rulebooks and the Dominion Strategy Wiki, which records the latest official card text, official FAQ, and errata. Where a posted rulebook still describes an earlier printing, the later official errata is used and the change is noted. Promo cards use the official promo clarifications published by Rio Grande Games, checked against the wiki.
