@@ -42,7 +42,7 @@ button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 
 #rbody .now{background:#fff;border:1px solid #e0ccaa;border-radius:4px;padding:10px;margin:8px 0}
 #rbody .changed{background:#f8efe0;border-left:3px solid #6d2230;padding:8px 10px;margin:8px 0}
 #rbody .src{font-size:.82em;color:#5e4c3a;margin-top:10px}
-#rbody .wikilink{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#6d2230;font-weight:700}
+#rbody .src a{color:#6d2230;font-weight:700}
 #rbody .rel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 #rbody .rel button{min-height:44px}
 #rbody img.sym{width:18px;height:18px;object-fit:contain;vertical-align:-3px}
@@ -90,7 +90,7 @@ button.wk:hover{background:#a33a4e}
 #jmodal,#rmodal{background:#120c09cc}
 #jmodal .sheet,#rmodal .sheet{background:#362820;border-color:#5a4536;color:#f3e6d0}
 #rmodal .top{border-bottom-color:#5a4536}
-#rbody h3,#rbody h4,#rbody .wikilink{color:#e8a0ad}
+#rbody h3,#rbody h4,#rbody .src a{color:#e8a0ad}
 #rbody .now{background:#2a2018;border-color:#5a4536}
 #rbody .changed{background:#2f241c;border-left-color:#e8a0ad}
 #rbody .src{color:#cbb79e}
@@ -104,7 +104,7 @@ button.wk:hover{background:#a33a4e}
 </style></head><body><header class="hero"><div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div><h1>Dominion Randomizer</h1><div class="eyebrow">A kingdom for the table</div></header><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom. Each press uses a new random seed unless you typed a seed in Options.</li><li>Don't like something? Use the buttons on that card.</li><li>Or tap the dice button beside Generate Kingdom. In the pop-up, choose players and how many expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, then builds the kingdom and closes the pop-up.</li><li>Random sets, in Expansions, changes only the ticked expansions, choosing from every set.</li><li>Open Standard sets, at the bottom of the page, to browse the recommended kingdoms from the rulebooks. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and setup details.</li></ol>
-<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open that card's current official rules, FAQ, and errata. The wiki link is at the end of the pop-up</span></div>
+<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open that card's current official rules, FAQ, and errata. The Sources line links to the wiki and the rulebook</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
 <h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Quick Setup favors cards that need no extra piles, tokens, or mats. Beginner Friendly uses simple cards and avoids harsh Attacks. Treasure Hunt features special Treasures and cards that care about Treasures. Pile Race favors cheap cards, +Buy, and gainers. Long Game favors Duration cards, Projects, and later payoffs, with money and draw. Engine usually builds with Villages and draw, and some Engine kingdoms also include one Attack. Attack-heavy aims for about 4 or 5 Attacks, plus a trasher or defense card. Except for Any (pure random), genres favor at least two cheap opening cards that do not need a Potion. Surprise Me picks a genre the selected expansions can support and shows which one it chose.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count. Jump to setup checklist only scrolls there. It does not generate a kingdom or change the seed.</li><li>Generate Kingdom uses a new random seed each time, unless you type a seed in Options. Replay this seed puts the current seed in that box so the next Generate can rebuild the same kingdom with the current settings. History restores a previous kingdom exactly.</li><li>History keeps the last 10 kingdoms. Each entry shows the game number, date and time when known, genre, expansions used, and players. The seed is on a smaller second line, then a short card preview. The current kingdom is marked. Older entries without a saved time keep no date. Rerolling a card or landscape, or banning a card, updates the matching History entry and marks it Rerolled. If the current kingdom is not in History, the reroll adds an entry and later rerolls keep updating that same entry. Restoring it brings back the final version.</li><li>Save stores the current kingdom, including rerolls, in Saved. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. You can name a save and rename it later. Changing the current kingdom does not change a saved copy.</li><li>Just Play and Random sets always choose from every expansion. Manual expansion ticks still control a normal Generate. Just Play adds 0 to 2 landscape cards from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.</li><li>Standard sets are the recommended kingdoms printed in the current rulebooks, including first games. The panel starts collapsed. Pick an expansion to browse its sets, then tap one to load it. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match the rulebook. Your player count stays as it is. Farm is used wherever a rulebook still prints Harem. Sets that need cards removed from the current editions are left out.</li></ul>
 </div></details>
@@ -527,10 +527,12 @@ function ruleBlock(name){var e=ruleEntry(name);if(!e)return '<section class="now
  var h='<section class="now"><h4>'+esc(name)+'</h4><p>'+symHtml(e.now)+'</p>';
  if(e.faq&&e.faq.length){h+='<h3>Official clarifications</h3><ul>'+e.faq.map(function(x){return '<li>'+symHtml(x)+'</li>'}).join('')+'</ul>'}
  if(e.errata&&e.errata.length){h+='<h3>What changed</h3>'+e.errata.map(function(x){return '<div class="changed">'+symHtml(x)+'</div>'}).join('')}
- else h+='<p class="src">No official errata is recorded for this card.</p>';
  if(e.gap)h+='<p class="src">'+esc(e.gap)+'</p>';
- h+='<p class="src">'+esc(e.src||'Sources: official rulebooks and the Dominion Strategy Wiki.')+'</p></section>';
+ h+=sourceHtml(name,e)+'</section>';
  return h}
+function sourceHtml(name,e){var h='<p class="src">Sources: <a target="_blank" rel="noopener" href="'+wikiHref(name)+'">'+esc(name)+' on the Dominion Strategy Wiki</a>';
+ if(e&&e.bookUrl)h+=' and the <a target="_blank" rel="noopener" href="'+esc(e.bookUrl)+'">'+esc(e.bookName||'official rulebook')+'</a>';
+ return h+'.</p>'}
 function relatedFor(name){var out=(RULE_RELATED[name]||[]).slice();
  if(FATE_CARDS.indexOf(name)>=0)out=out.concat(BOONS);
  if(DOOM_CARDS.indexOf(name)>=0)out=out.concat(HEXES,['Deluded','Envious','Miserable','Twice Miserable']);
@@ -539,12 +541,11 @@ function relatedFor(name){var out=(RULE_RELATED[name]||[]).slice();
  return out.filter(function(x,i){return out.indexOf(x)==i&&x!=name})}
 function openRules(name){var names=RULE_GROUPS[name]||[name.replace(/ \(split\)$/,'')];
  rulesFocus=name;$('rtitle').textContent=names.length>1?name.replace(/ \(split\)$/,''):names[0];
- var html='<p class="src">Current rules are shown first. Earlier printings are noted only when the official rules changed. These notes summarize the official rulebooks and the Dominion Strategy Wiki; the wiki link has the published wording.</p>';
+ var html='<p class="src">Current rules are shown first. Earlier printings are noted only when the official rules changed. These notes summarize the official sources linked below.</p>';
  names.forEach(function(n){html+=ruleBlock(n)});
  var rel=[];names.forEach(function(n){relatedFor(n).forEach(function(r){if(rel.indexOf(r)<0)rel.push(r)})});
  if(RULE_GROUPS[name])relatedFor(name).forEach(function(r){if(rel.indexOf(r)<0)rel.push(r)});
  if(rel.length){html+='<h3>Related cards</h3><div class="rel">'+rel.map(function(r){return '<button class="s" type="button" data-rule="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div>'}
- html+=names.map(function(n){return '<a class="wikilink" target="_blank" rel="noopener" href="'+wikiHref(n)+'">'+esc(n)+' on the Dominion Strategy Wiki</a>'}).join('<br>');
  $('rbody').innerHTML=html;$('rbody').scrollTop=0;$('rmodal').hidden=false;document.body.classList.add('rulock');$('rclose').focus()}
 function closeRules(){$('rmodal').hidden=true;document.body.classList.remove('rulock');rulesFocus=null}
 $('rclose').addEventListener('click',closeRules);
