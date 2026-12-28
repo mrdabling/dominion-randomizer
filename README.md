@@ -6,19 +6,21 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## What it does
 
-- Picks Kingdom cards from Base, Intrigue, Seaside, Alchemy, Prosperity, Cornucopia & Guilds, Hinterlands, Dark Ages, Adventures, Empires, Nocturne, Renaissance, Menagerie, Allies, Rising Sun, Plunder, and Promos.
+- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
 - Writes a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count.
 - Saves the current kingdom and settings in the browser, and can copy a share link.
+- Loads the recommended kingdoms printed in the current rulebooks, including first games.
 
 ## How to use it
 
-1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected.
+1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected. Random sets stays at the top of that panel. The expansion checkboxes are listed alphabetically.
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button. Each press uses a new random seed unless you typed a seed in Options.
 4. Use the buttons on a card if you want a different one.
 5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, builds the kingdom, and closes the pop-up. Warnings use the Options settings after Just Play finishes.
 6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
+7. Open Standard sets to browse the recommended kingdoms from the rulebooks. The panel starts collapsed. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and the setup details the rulebook specifies. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match it. Your player count stays the same.
 
 Just Play adds landscape cards only from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.
 
@@ -75,6 +77,12 @@ The stripe on top of a card matches the organizer divider color for that pile, n
 - White: Action, Night, Events, and other piles
 
 The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
+
+## Standard sets
+
+Standard sets are the recommended kingdoms from the current Dominion rulebooks. Where a newer rulebook reprinted a set with current cards, that version is used. Farm is loaded wherever an older printing still says Harem. A set is left out when it needs a card that is not in the current edition and no current rulebook reprinted a replacement. Promos have no rulebook recommended kingdoms.
+
+Some sets name extra setup, such as a Young Witch Bane, Druid Boons, a Ferryman or Riverboat card, a Way of the Mouse card, or the pile a Trait goes on. Those details appear in the setup checklist. Prosperity sets use Platinum and Colony. Dark Ages sets use Shelters. Invasion Fleet and Distant Hordes include the extra Attack pile that Approaching Army asks for, so those two kingdoms have 11 piles.
 
 ## Saving and sharing
 
