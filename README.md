@@ -1,6 +1,6 @@
 # Dominion Randomizer
 
-Dominion Randomizer builds a Dominion kingdom from the expansions you choose. It runs in the browser, including on a phone, and needs no install. The page follows the device appearance setting, using the parchment light theme or a matching dark theme.
+Dominion Randomizer builds a Dominion kingdom from the expansions you choose. It runs in the browser, including on a phone. On iPhone you can add it to the Home Screen and open it like an app. The page follows the device appearance setting, using the parchment light theme or a matching dark theme.
 
 Live site: https://mrdabling.github.io/dominion-randomizer/
 
@@ -9,7 +9,8 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 - Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
 - Writes a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count.
-- Saves the current kingdom and settings in the browser, and can copy a share link.
+- Saves the current kingdom and settings in the browser, and can copy or share a link.
+- Deals a new kingdom in one card at a time, flips a rerolled card, and keeps the screen awake while the page is open. If the phone asks for reduced motion, those animations stay off.
 - Loads the recommended kingdoms printed in the current rulebooks, including first games.
 
 ## How to use it
@@ -18,7 +19,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button. Each press uses a new random seed unless you typed a seed in Options.
 4. Use the buttons on a card if you want a different one.
-5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, builds the kingdom, and closes the pop-up. Warnings use the Options settings after Just Play finishes.
+5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. The dice button tumbles, then Just Play randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom. Warnings use the Options settings after Just Play finishes.
 6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
 7. Open Standard sets, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks. The panel starts collapsed. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and the setup details the rulebook specifies. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match it. Your player count stays the same.
 
@@ -28,7 +29,7 @@ Manual expansion ticks still control a normal Generate. Random picks do not depe
 
 Card buttons:
 
-- **Reroll** swaps that card for another that fits the current genre.
+- **Reroll** swaps that card for another from the ticked expansions that best fits the current genre and options. The same choice is used when you ban a card and it has to be replaced. A landscape reroll stays within the landscape rules for that genre, and a Trait keeps a pile to sit on.
 - **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles with two named cards have a Rules button for each card. Allies split piles, Knights, and Castles open every card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
 - **More** contains Lock and Ban. Lock keeps the card when you generate again. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later.
 
@@ -88,11 +89,15 @@ Some sets name extra setup, such as a Young Witch Bane, Druid Boons, a Ferryman 
 
 The browser remembers the selected expansions, options, bans, history, and the current kingdom, including rerolls and locks. Reloading the page restores that kingdom.
 
-**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
+**Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. **Share** opens the phone share sheet with the kingdom text and that link. If sharing is not available, Share copies the text and link instead. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
 
 History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time, genre, expansions used, and player count. The seed is on a smaller second line, followed by a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again. Rerolling a card or landscape, or banning a card, updates the matching History entry and marks it Rerolled. If the current kingdom came from Saved, a share link, or after History was cleared, the reroll adds a History entry and later rerolls keep updating that same entry. Undo ban updates the entry too. Restoring the entry brings back the final version. A named saved kingdom stays unchanged.
 
-**Save** stores the current kingdom, including rerolls, in Saved, and briefly confirms the save. If the browser cannot store it, the page shows an error. You can name the save and rename it later. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. Changing the current kingdom does not change a saved copy. Tap a saved kingdom to restore it.
+**Save** stores the current kingdom, including rerolls, in Saved, briefly confirms the save, and shows a short confetti burst. If the browser cannot store it, the page shows an error. You can name the save and rename it later. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. Changing the current kingdom does not change a saved copy. Tap a saved kingdom to restore it.
+
+## Home Screen and offline use
+
+On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The Home Screen icon opens the randomizer without the Safari toolbar. After the first visit, the page, rules, fonts, and icons are stored so a kingdom can still be opened offline. When you are online, the app checks for a newer page and rules file, so an update is not stuck behind an old copy.
 
 ## Setup checklist
 
@@ -100,7 +105,7 @@ The setup checklist sits below the banned-card list, with a shortcut near the ki
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js` and the `Icons` and `fonts` folders next to `index.html` so the rules pop-up, expansion icons, and typefaces load.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons` and `fonts` folders next to `index.html` so the rules pop-up, expansion icons, typefaces, and offline cache load. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer, without offline caching.
 
 ## Rules pop-up
 
