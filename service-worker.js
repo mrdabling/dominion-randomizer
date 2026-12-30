@@ -1,4 +1,4 @@
-const VERSION='dominion-iphone-2';
+const VERSION='dominion-iphone-3';
 const PRECACHE=[
   "./",
   "./index.html",
@@ -108,8 +108,17 @@ const PRECACHE=[
   "./splash/light-1290x2796.png",
   "./splash/light-1320x2868.png",
   "./splash/light-750x1334.png",
-  "./splash/light-828x1792.png"
+  "./splash/light-828x1792.png",
+  "./splash/light-1284x2778.png",
+  "./splash/dark-1284x2778.png",
+  "./splash/light-1242x2688.png",
+  "./splash/dark-1242x2688.png",
+  "./splash/light-1242x2208.png",
+  "./splash/dark-1242x2208.png",
+  "./splash/light-640x1136.png",
+  "./splash/dark-640x1136.png"
 ];
+self.addEventListener('message',function(e){if(e.data&&e.data.type==='skip')self.skipWaiting()});
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(cache){return cache.addAll(PRECACHE)}).then(function(){return self.skipWaiting()}));
 });
@@ -119,7 +128,7 @@ self.addEventListener('activate',function(e){
   }).then(function(){return self.clients.claim()}));
 });
 function fresh(req){
-  return fetch(req).then(function(res){
+    return fetch(req,{cache:'no-store'}).then(function(res){
     if(res&&res.ok){var copy=res.clone();caches.open(VERSION).then(function(cache){cache.put(req,copy)})}
     return res;
   });
