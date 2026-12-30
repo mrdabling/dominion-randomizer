@@ -15,11 +15,11 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## How to use it
 
-1. Open Expansions and tick the sets you own. The panel starts collapsed and shows which sets are selected. Random sets stays at the top of that panel. The expansion checkboxes are listed alphabetically.
+1. Open Expansions and tick the sets you own. The panel starts collapsed and shows how many sets are selected. Random sets stays at the top of that panel. The expansion checkboxes are listed alphabetically.
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
-3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside the dice button. Each press uses a new random seed unless you typed a seed in Options.
-4. Use the buttons on a card if you want a different one.
-5. Or tap the dice button beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. The dice button tumbles, then Just Play randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom. Warnings use the Options settings after Just Play finishes.
+3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside Just Play. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
+4. Tap a card to open its rules, or use the buttons on that card if you want a different one.
+5. Or tap Just Play beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. Just Play ignores the expansions ticked on the page. The dice tumbles, then Just Play randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom. Warnings use the Options settings after Just Play finishes.
 6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
 7. Open Standard sets, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks. The panel starts collapsed. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and the setup details the rulebook specifies. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match it. Your player count stays the same.
 
@@ -31,8 +31,8 @@ Card buttons:
 
 - **Reroll** swaps that card for another from the ticked expansions that best fits the current genre and options. The same choice is used when you ban a card and it has to be replaced. A landscape reroll stays within the landscape rules for that genre, and a Trait keeps a pile to sit on.
 - **Reroll all landscapes** replaces every landscape at once. New landscapes can come from any ticked expansion, not only the expansion the old landscape came from. The result keeps the same number of Events, Landmarks, Projects, and Ways the kingdom already has. A Prophecy stays required when an Omen is in the kingdom, an Ally stays required when a Liaison is in the kingdom, and a Trait is replaced only when the kingdom already has one. The Trait still points at an Action pile. Landscapes cannot be locked, so none are held back. The kingdom cards and the seed stay the same. The button is hidden when the kingdom has no landscapes, and disabled when the ticked expansions have no other landscape to use.
-- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles with two named cards have a Rules button for each card. Allies split piles, Knights, and Castles open every card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
-- **More** contains Lock and Ban. Lock keeps the card when you generate again. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later.
+- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. Tapping the card itself opens the same pop-up. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles with two named cards have a Rules button for each card. Allies split piles, Knights, and Castles open every card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
+- **More** contains Lock and Ban. The menu opens over the card and does not change the card's size. Lock keeps the card when you generate again, and a locked card says Locked. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later. Landscape cards show Ban directly, because landscapes cannot be locked.
 
 ## Options
 
@@ -92,7 +92,7 @@ The browser remembers the selected expansions, options, bans, history, and the c
 
 **Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. **Share** opens the phone share sheet with the kingdom text and that link. If sharing is not available, Share copies the text and link instead. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
 
-History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time, genre, expansions used, and player count. The seed is on a smaller second line, followed by a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again. Rerolling a card or landscape, using Reroll all landscapes, or banning a card, updates the matching History entry and marks it Rerolled. A toast then offers Undo for a few seconds. Undo restores the kingdom, bans, and History to the state before that change. If the current kingdom came from Saved, a share link, or after History was cleared, the reroll adds a History entry and later rerolls keep updating that same entry. Undo ban updates the entry too. Restoring the entry brings back the final version. A named saved kingdom stays unchanged.
+History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time and genre on the first line, then the expansions, then the player count, seed, and a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again. Rerolling a card or landscape, using Reroll all landscapes, or banning a card, updates the matching History entry and marks it Rerolled. A toast then offers Undo for a few seconds. Undo restores the kingdom, bans, and History to the state before that change. If the current kingdom came from Saved, a share link, or after History was cleared, the reroll adds a History entry and later rerolls keep updating that same entry. Undo ban updates the entry too. Restoring the entry brings back the final version. A named saved kingdom stays unchanged.
 
 **Save** stores the current kingdom, including rerolls, in Saved, briefly confirms the save, and shows a short confetti burst. If the browser cannot store it, the page shows an error. You can name the save and rename it later. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. Changing the current kingdom does not change a saved copy. Tap a saved kingdom to restore it.
 
@@ -102,7 +102,7 @@ On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The
 
 ## Setup checklist
 
-Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, and Save stay hidden. The setup checklist sits below the banned-card list, with a shortcut near the kingdom. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
+Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, Save, Banned cards, the setup checklist, and the jump links stay hidden. After a kingdom exists, Cards, Setup, and History jump to those sections. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
 
 ## Run it locally
 
