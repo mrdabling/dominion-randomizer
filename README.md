@@ -102,7 +102,7 @@ On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The
 
 ## Setup checklist
 
-The setup checklist sits below the banned-card list, with a shortcut near the kingdom. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
+Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, and Save stay hidden. The setup checklist sits below the banned-card list, with a shortcut near the kingdom. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
 
 ## Run it locally
 

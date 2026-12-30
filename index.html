@@ -33,11 +33,11 @@
 @font-face{font-family:Cinzel;src:url("fonts/Cinzel.ttf") format("truetype");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/CormorantGaramond.ttf") format("truetype");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3.ttf") format("truetype");font-weight:400 700;font-display:swap}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{color-scheme:light dark;background:#f3e6cc;font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-y:none}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-size:1rem;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));max-width:1000px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{color-scheme:light dark;background:#f3e6cc;font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-y:none}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-size:1rem;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:0 max(14px, env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));max-width:1000px}
 .hero{text-align:center;margin:2px 0 14px}.crest{display:flex;align-items:center;justify-content:center;gap:10px;color:#7a2433;margin-bottom:2px}.crest .line{height:1px;width:54px;background:linear-gradient(90deg,transparent,#7a2433)}.crest .line.r{background:linear-gradient(90deg,#7a2433,transparent)}.dia{width:7px;height:7px;background:#7a2433;transform:rotate(45deg)}
 h1{margin:0;font-family:Cinzel,serif;font-weight:600;font-size:25px;letter-spacing:.04em;color:#6d2230;line-height:1.15}.eyebrow{font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#6f4e28;margin-top:4px}
 h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6d2230;font-weight:600}.khead,#lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 8px}.khead h2,#lhead h2{margin:0}.khead .jump{margin:0;white-space:nowrap}#lhead[hidden]{display:none}#rerolland{margin:0;min-height:44px;white-space:nowrap}#rerolland:disabled{opacity:.45;cursor:default}
-details{background:rgba(255,250,240,.72);border:1px solid #d8c4a0;border-radius:4px;margin:0 0 8px;padding:10px 12px 11px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}summary{cursor:pointer;font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-weight:700;color:#6d2230;min-height:44px;font-size:14px}#setsum,#optsum{font-weight:500;margin-top:5px;color:#4e3d2e;font-size:13.5px;line-height:1.4}
+details{background:rgba(255,250,240,.72);border:1px solid #d8c4a0;border-radius:4px;margin:0 0 8px;padding:10px 12px 11px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}summary{cursor:pointer;font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-weight:700;color:#6d2230;min-height:44px;font-size:14px}#guidebox>summary{display:flex;align-items:center}#setsum,#optsum{font-weight:500;margin-top:5px;color:#4e3d2e;font-size:13.5px;line-height:1.4}
 label{display:inline-block;margin:4px 12px 4px 0;font-size:1em;color:#2c2118}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #e0ccaa}#sets input{width:22px;height:22px;flex:none;accent-color:#6d2230}.opt input[type=checkbox],.opt input[switch]{width:51px;height:31px;flex:none}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:3px;border:1px solid #d3be9c;font-family:"Source Sans 3","Source Sans Pro",sans-serif}
 input[type=number],input[type=text],select{background:#fffaf1;color:#2c2118}
 button,a,summary,select,input,label{touch-action:manipulation}button{background:#6d2230;color:#fbf4e6;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;transition:transform .16s cubic-bezier(.2,.9,.2,1.15),filter .16s ease,background .2s ease}button:active,button.pressed,.card.pressed{transform:scale(.94);filter:brightness(.9)}
@@ -62,18 +62,13 @@ button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 
 ::view-transition-old(reroll),::view-transition-old(reroll0),::view-transition-old(reroll1),::view-transition-old(reroll2),::view-transition-old(reroll3),::view-transition-old(reroll4),::view-transition-old(reroll5),::view-transition-old(reroll6),::view-transition-old(reroll7){animation:flipout .32s ease both}
 ::view-transition-new(reroll),::view-transition-new(reroll0),::view-transition-new(reroll1),::view-transition-new(reroll2),::view-transition-new(reroll3),::view-transition-new(reroll4),::view-transition-new(reroll5),::view-transition-new(reroll6),::view-transition-new(reroll7){animation:flipin .32s ease both}
 @keyframes flipout{to{transform:rotateY(-80deg);opacity:.2}}
-header.hero{position:sticky;top:0;z-index:4;margin:0 calc(-1 * max(14px, env(safe-area-inset-right))) 10px calc(-1 * max(14px, env(safe-area-inset-left)));padding:calc(8px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));background:rgba(243,230,204,.9);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
-header.hero.compact .crest,header.hero.compact .eyebrow{display:none}
-header.hero.compact h1{font-size:1.05rem}
-header.hero.compact{padding-bottom:6px;background:#f3e6cc}
-@supports (animation-timeline: scroll()){
-header.hero{animation:compactHead linear both;animation-timeline:scroll();animation-range:0 72px}
-@keyframes compactHead{to{padding-bottom:6px}}
-header.hero h1{animation:compactTitle linear both;animation-timeline:scroll();animation-range:0 72px}
-@keyframes compactTitle{to{font-size:1.05rem}}
-header.hero .crest,header.hero .eyebrow{animation:compactFade linear both;animation-timeline:scroll();animation-range:0 48px}
-@keyframes compactFade{to{opacity:0;height:0;margin:0;overflow:hidden}}
-}
+header.hero{position:sticky;top:0;z-index:4;margin:0 calc(-1 * max(14px, env(safe-area-inset-right))) 10px calc(-1 * max(14px, env(safe-area-inset-left)));padding:calc(10px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));background:rgba(243,230,204,.9);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.hero-full,.hero-compact{transition:opacity .22s ease,transform .22s ease}
+.hero-compact{position:absolute;left:0;right:0;top:calc(10px + env(safe-area-inset-top));font-family:Cinzel,serif;font-weight:600;font-size:1.05rem;letter-spacing:.04em;color:#6d2230;opacity:0;transform:translateY(6px);pointer-events:none}
+header.hero.compact .hero-full{opacity:0;transform:scale(.92)}
+header.hero.compact .hero-compact{opacity:1;transform:none}
+#emptyk{margin:8px 0 4px}
+#kingacts[hidden],#emptyk[hidden]{display:none}
 input[switch]{appearance:auto;width:51px;height:31px}
 input[type=checkbox].sw{appearance:none;width:51px;height:31px;border-radius:16px;background:#d8c4a0;border:0;position:relative;flex:none}
 input[type=checkbox].sw:checked{background:#6d2230}
@@ -82,7 +77,7 @@ input[type=checkbox].sw:checked:after{transform:translateX(20px)}
 #toastmsg{display:flex;gap:8px;align-items:center;justify-content:center}
 #toastmsg button{min-height:36px;padding:6px 10px}
 @media (prefers-reduced-motion: reduce){
-.card.deal,.card.flipin,#dice.tumble svg,button,.card,#jmodal .sheet,#rmodal .sheet,header.hero,header.hero h1,header.hero .crest,header.hero .eyebrow{animation:none!important;transition:none!important}
+.card.deal,.card.flipin,#dice.tumble svg,button,.card,#jmodal .sheet,#rmodal .sheet,.hero-full,.hero-compact{animation:none!important;transition:none!important}
 button:active,button.pressed,.card.pressed{transform:none;filter:none}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }#info,#notes,#err{margin:8px 0;font-size:.95em;color:#5c4a38}#info{font-weight:500}#err{color:#8a1f2d;font-weight:700}
@@ -150,6 +145,7 @@ button.wk:hover{background:#a33a4e}
 #savename input,#saved .renamein{border-color:#6a5340}
 #dock,header.hero{background:rgba(35,26,20,.9)}
 header.hero.compact{background:#231a14}
+.hero-compact{color:#e8a0ad}
 #dock{border-top-color:#5a4536}
 input[type=checkbox].sw{background:#5a4536}
 input[type=checkbox].sw:checked{background:#8f3042}
@@ -169,8 +165,8 @@ input[type=checkbox].sw:checked{background:#8f3042}
 #stdlist .htop{color:#f6ead6}#stdlist .hseed,#stdlist .hcards{color:#cbb79e}
 #stdpick{color:#f3e6d0}
 }
-</style></head><body><header class="hero"><div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div><h1>Dominion Randomizer</h1><div class="eyebrow">A kingdom for the table</div></header><div id="err"></div>
-<details><summary>&#10067; Guide: what everything means</summary><div id="guide">
+</style></head><body><header class="hero"><div class="hero-full"><div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div><h1>Dominion Randomizer</h1><div class="eyebrow">A kingdom for the table</div></div><div class="hero-compact" aria-hidden="true">Dominion Randomizer</div></header><div id="err"></div>
+<details id="guidebox"><summary>&#10067; Guide: what everything means</summary><div id="guide">
 <h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom. Each press uses a new random seed unless you typed a seed in Options.</li><li>Don't like something? Use the buttons on that card. Reroll and Ban pick a replacement with the same genre, expansions, and options as Generate.</li><li>Or tap the dice button beside Generate Kingdom. In the pop-up, choose players and how many expansions, then press Just Play. The dice tumbles, then it randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom.</li><li>Random sets, in Expansions, changes only the ticked expansions, choosing from every set.</li><li>Open Standard sets, at the bottom of the page, to browse the recommended kingdoms from the rulebooks. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and setup details.</li></ol>
 <h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another from the same expansions that fits the current genre and options. Ban uses that same replacement</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open that card's current official rules, FAQ, and errata. The Sources line links to the wiki and the rulebook</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
@@ -194,13 +190,13 @@ input[type=checkbox].sw:checked{background:#8f3042}
 </div></details>
 <div id="info" aria-live="polite"></div><div id="warn" role="status" aria-live="polite"></div>
 <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban">Undo ban</button></div>
-<div class="khead"><h2>Kingdom</h2><a class="jump" id="jumpnotes" href="#notes">Jump to setup checklist</a></div><div id="grid"></div><div class="khead" id="lhead" hidden><h2 id="lh">Landscapes</h2><button class="s" id="rerolland" type="button">Reroll all landscapes</button></div><div id="land"></div>
-<div><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button> <button class="s" id="sharesheet" type="button"><span class="ico">&#10697;</span> Share</button> <button class="s" id="savek" type="button"><span class="ico">&#10697;</span> Save</button></div>
+<div class="khead"><h2>Kingdom</h2><a class="jump" id="jumpnotes" href="#notes">Jump to setup checklist</a></div><div id="emptyk" class="hint">No kingdom yet. Tap Generate Kingdom to deal one.</div><div id="grid"></div><div class="khead" id="lhead" hidden><h2 id="lh">Landscapes</h2><button class="s" id="rerolland" type="button">Reroll all landscapes</button></div><div id="land"></div>
+<div id="kingacts" hidden><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button> <button class="s" id="sharesheet" type="button"><span class="ico">&#10697;</span> Share</button> <button class="s" id="savek" type="button"><span class="ico">&#10697;</span> Save</button></div>
 <canvas id="confetti" hidden></canvas>
 <div id="savename" hidden><input type="text" id="savetitle" placeholder="Name this kingdom" maxlength="40"><button class="s" id="saveok" type="button">Save</button><button class="s" id="savecancel" type="button">Cancel</button></div>
 <div id="toastmsg" role="status" aria-live="polite"><span id="toasttext"></span><button class="s" id="toastundo" type="button" hidden>Undo</button></div>
 <h2>Banned cards</h2><div id="bans" class="hint">No banned cards.</div>
-<h2>&#128203; Setup checklist</h2><div id="notes" aria-live="polite"></div>
+<h2>&#128203; Setup checklist</h2><div id="notes" aria-live="polite"><div class="hint">The setup checklist appears after a kingdom is generated.</div></div>
 <details><summary>History (last 10)</summary><div id="hist"></div><button class="s" id="clearhist">Clear history</button></details>
 <details><summary>Saved</summary><div id="saved"></div></details>
 <details id="stdbox"><summary>Standard sets<div id="stdsum" class="hint">Rulebook kingdoms</div></summary><div class="hint">Recommended kingdoms from the current rulebooks. Loading a set selects the expansions it uses. Your player count stays the same.</div><label id="stdpick">Expansion<select id="stdset"></select></label><div id="stdlist"></div></details>
@@ -543,10 +539,11 @@ function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.lo
  dealSeq=0;
  $('grid').innerHTML=K.map(function(c,i){return cardHtml(c,i,0)}).join('');
  $('land').innerHTML=LS.map(function(c,i){return cardHtml(c,i,1)}).join('');showLandBtn();
+ $('emptyk').hidden=K.length>0;$('kingacts').hidden=!K.length;
  if(dealNext&&!reducedMotion()){[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){el.classList.add('deal')})}
  if(!reducedMotion()&&!document.startViewTransition){(flipNames.length?flipNames:(flipName?[flipName]:[])).forEach(function(nm){var flipped=document.querySelector('.card[data-name="'+String(nm).replace(/"/g,'')+'"]');if(flipped)flipped.classList.add('flipin')})}
  dealNext=false;flipName='';flipNames=[];
- var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||4)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
+ var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML=K.length?'<div class="hint">Scaled for '+($('players').value||4)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join(''):'<div class="hint">The setup checklist appears after a kingdom is generated.</div>';
  $('info').textContent=K.length?((setName?'Standard set: '+setName+(setChanged?' (changed)':'')+' · ':'Seed '+cur+' · ')+(picked?picked+' · ':'')+'Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length):'';
  showBans();save()}
 
@@ -818,7 +815,7 @@ window.addEventListener('hashchange',openHash);
 $('stdset').innerHTML=stdExpansions().map(function(s){return '<option>'+s+'</option>'}).join('');showStd();$('stdset').addEventListener('change',showStd);$('stdlist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-std]'):null;if(b)loadStd(+b.getAttribute('data-std'))});
 bindSheet('rmodal',closeRules);bindSheet('jmodal',closeJust);
 var nativeSwitch='switch' in document.createElement('input');[].forEach.call(document.querySelectorAll('input[switch]'),function(el){if(nativeSwitch)el.classList.remove('sw');else el.classList.add('sw')});
-window.addEventListener('scroll',function(){document.querySelector('header.hero').classList.toggle('compact',window.scrollY>24)},{passive:true});
+(function(){var hero=document.querySelector('header.hero'),compact=false,tick=false;function sync(){tick=false;var y=window.scrollY||0,next=compact?y>8:y>28;if(next===compact)return;compact=next;hero.classList.toggle('compact',compact)}window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(sync)},{passive:true})})();
 document.addEventListener('touchstart',function(e){var t=e.target.closest?e.target.closest('button,.card'):null;if(!t||reducedMotion())return;t.classList.add('pressed')},{passive:true});
 function clearPressed(){[].forEach.call(document.querySelectorAll('.pressed'),function(el){el.classList.remove('pressed')})}
 document.addEventListener('touchend',clearPressed,{passive:true});document.addEventListener('touchcancel',clearPressed,{passive:true});
