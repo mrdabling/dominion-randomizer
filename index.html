@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f3e6cc" id="themecolor">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dominion"><meta name="theme-color" content="#f3e6cc" id="themecolor">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="Icons/162px-Icon.png"><link rel="icon" href="Icons/162px-Icon.png">
 <script>
 (function(){var m=document.getElementById('themecolor'),q=window.matchMedia('(prefers-color-scheme: dark)');function a(){m.setAttribute('content',q.matches?'#231a14':'#f3e6cc')}a();if(q.addEventListener)q.addEventListener('change',a);else if(q.addListener)q.addListener(a)})();
 </script>
@@ -11,7 +12,7 @@
 *{box-sizing:border-box}html{color-scheme:light dark;background:#f3e6cc}html,body{overflow-x:hidden}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:18px 14px 108px;max-width:1000px;-webkit-text-size-adjust:100%}
 .hero{text-align:center;margin:2px 0 14px}.crest{display:flex;align-items:center;justify-content:center;gap:10px;color:#7a2433;margin-bottom:2px}.crest .line{height:1px;width:54px;background:linear-gradient(90deg,transparent,#7a2433)}.crest .line.r{background:linear-gradient(90deg,#7a2433,transparent)}.dia{width:7px;height:7px;background:#7a2433;transform:rotate(45deg)}
 h1{margin:0;font-family:Cinzel,serif;font-weight:600;font-size:25px;letter-spacing:.04em;color:#6d2230;line-height:1.15}.eyebrow{font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8a6232;margin-top:4px}
-h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6d2230;font-weight:600}.khead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}.khead h2{margin:0}.khead .jump{margin:0;white-space:nowrap}
+h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6d2230;font-weight:600}.khead,#lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 8px}.khead h2,#lhead h2{margin:0}.khead .jump{margin:0;white-space:nowrap}#lhead[hidden]{display:none}#rerolland{margin:0;min-height:44px;white-space:nowrap}#rerolland:disabled{opacity:.45;cursor:default}
 details{background:rgba(255,250,240,.72);border:1px solid #d8c4a0;border-radius:4px;margin:0 0 8px;padding:10px 12px 11px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}summary{cursor:pointer;font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-weight:700;color:#6d2230;min-height:44px;font-size:14px}#setsum,#optsum{font-weight:500;margin-top:5px;color:#4e3d2e;font-size:13.5px;line-height:1.4}
 label{display:inline-block;margin:4px 12px 4px 0;font-size:1em;color:#2c2118}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #e0ccaa}#sets input,.opt input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#6d2230}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:3px;border:1px solid #d3be9c;font-family:"Source Sans 3","Source Sans Pro",sans-serif}
 input[type=number],input[type=text],select{background:#fffaf1;color:#2c2118}
@@ -24,7 +25,23 @@ button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 
 .card b{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:20px;line-height:1.05;color:#2a1c16;display:block}.set{font-size:12.5px;color:#5e4c3a;font-weight:500;margin-top:6px;display:flex;align-items:center}.ty{font-size:12px;color:#6a5644;margin:3px 0}
 .tags{font-size:12px;color:#7a2433;margin:4px 0;min-height:1em;line-height:1.35;font-weight:600}.pile{font-size:12px;color:#4a3b2e;margin:4px 0;line-height:1.35;font-weight:500}.old{font-size:.82em;color:#6a5644;font-weight:normal}#warn{margin:8px 0;font-size:.95em;color:#6d2230;font-weight:600}.cost{flex-shrink:0;background:#f3e6cc;color:#6d2230;border:1px solid #d8c4a0;border-radius:50%;min-width:28px;height:28px;line-height:26px;text-align:center;font-weight:700;font-size:.8em;padding:0 3px}
 .ic{width:18px;height:18px;object-fit:contain;vertical-align:middle;background:transparent;padding:0}.set .ic{width:18px;height:18px;margin-right:5px}.acts{display:flex;flex-wrap:nowrap;gap:5px;margin-top:auto;padding-top:10px;align-items:stretch}.acts button.s,.acts button.wk{margin:0;flex:1;min-width:0;min-height:40px;padding:6px 2px;font-size:13px;font-weight:650;justify-content:center}button.wk{background:#6d2230;color:#fbf4e6;border:1px solid #6d2230;border-radius:3px;display:inline-flex;align-items:center}button.wk:hover{background:#7a2433}.menu{display:contents}.menu .pop{display:none}.menu.open .pop{display:flex;flex-wrap:wrap;gap:6px;width:100%}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}.opt{background:#fffaf1;border:1px solid #e0ccaa;border-radius:4px;padding:10px}.opt>b{display:block;color:#6d2230;margin-bottom:6px}.opt select,.opt input[type=text],.opt input[type=number],.opt button{width:100%;min-height:44px}#replayseed{margin-top:8px}.hint{font-size:.92em;color:#4e3d2e;margin-top:6px;line-height:1.45}.opt label{display:flex;align-items:center;gap:8px;margin:8px 0 0;min-height:44px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:#fffaf1;border:1px solid #e0ccaa;border-radius:14px;padding:4px 10px;font-size:.8em;color:#2c2118}.chip b{color:#6d2230}#guide ol,#guide ul{margin:6px 0;padding-left:20px;font-size:.9em;line-height:1.5;color:#2c2118}#guide h3{font-family:Cinzel,serif;color:#6d2230;font-size:.95em;margin:12px 0 2px}.cost.ci{background:none;border:0;min-width:0;height:auto;line-height:0;border-radius:0;padding:0;display:flex;gap:2px}.co{width:28px;height:28px;object-fit:contain}#notes h3{font-family:Cinzel,serif;color:#6d2230;font-size:.95em;margin:14px 0 4px}#notes ul{margin:4px 0;padding-left:20px;font-size:.9em;line-height:1.5}
-.card.lock{outline:2px solid #6d2230}#info,#notes,#err{margin:8px 0;font-size:.95em;color:#5c4a38}#info{font-weight:500}#err{color:#8a1f2d;font-weight:700}
+.card.lock{outline:2px solid #6d2230}
+#grid,#land{perspective:900px}
+.card.deal{animation:deal .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0) * 55ms);transform-origin:center}
+.card.flipin{animation:flipin .42s ease both;transform-origin:center}
+@keyframes deal{from{opacity:0;transform:translateY(28px) rotateY(88deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes flipin{0%{transform:rotateY(90deg);opacity:.35}100%{transform:none;opacity:1}}
+@keyframes tumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(110deg) translateY(-3px)}55%{transform:rotate(240deg) translateY(2px)}80%{transform:rotate(320deg)}100%{transform:rotate(360deg)}}
+#dice.tumble svg{animation:tumble .7s ease}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+::view-transition-group(*){animation-duration:.38s}
+::view-transition-old(reroll),::view-transition-old(reroll0),::view-transition-old(reroll1),::view-transition-old(reroll2),::view-transition-old(reroll3),::view-transition-old(reroll4),::view-transition-old(reroll5),::view-transition-old(reroll6),::view-transition-old(reroll7){animation:flipout .32s ease both}
+::view-transition-new(reroll),::view-transition-new(reroll0),::view-transition-new(reroll1),::view-transition-new(reroll2),::view-transition-new(reroll3),::view-transition-new(reroll4),::view-transition-new(reroll5),::view-transition-new(reroll6),::view-transition-new(reroll7){animation:flipin .32s ease both}
+@keyframes flipout{to{transform:rotateY(-80deg);opacity:.2}}
+@media (prefers-reduced-motion: reduce){
+.card.deal,.card.flipin,#dice.tumble svg{animation:none!important}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}#info,#notes,#err{margin:8px 0;font-size:.95em;color:#5c4a38}#info{font-weight:500}#err{color:#8a1f2d;font-weight:700}
 #notes{scroll-margin-top:12px;scroll-margin-bottom:88px}#notes li{margin:3px 0}#hist button,#saved .open{display:block;width:100%;text-align:left;background:#fffaf1;color:#2c2118;border:1px solid #e0ccaa;margin:6px 0;font-weight:normal;padding:10px 12px}#hist button.now,#saved .open.now{outline:2px solid #6d2230}#hist .htop,#saved .htop{font-weight:700;line-height:1.35;color:#2a1c16}#hist .hseed,#saved .hseed{font-size:.82em;color:#5e4c3a;margin-top:4px}#hist .hcards,#saved .hcards{font-size:.82em;color:#4e3d2e;margin-top:2px;line-height:1.35}#hist .nowlab,#saved .nowlab{color:#6d2230}#saved .saveitem{margin:8px 0}#saved .saverow,#savename{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#saved .saverow button,#savename button{flex:1;min-height:44px}#savename{margin:8px 0}#savename input,#saved .renamein{flex:1;min-width:140px;min-height:44px;font-size:16px;padding:10px;border-radius:3px;border:1px solid #d3be9c;background:#fffaf1;color:#2c2118}#savename[hidden],#saved .renamebox[hidden]{display:none}
 #dock{position:fixed;left:0;right:0;bottom:0;background:rgba(243,230,204,.94);border-top:1px solid #d2bb96;padding:10px 12px calc(12px + env(safe-area-inset-bottom));z-index:5}#dock .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;align-items:center}#dock .big{margin:0;flex:1;width:auto;font-size:16px;min-height:48px;padding:8px 10px;background:#6d2230;color:#fbf4e6;border:1px solid #6d2230;border-radius:3px;font-weight:700}
 #dice{flex:none;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#fffaf1;color:#6d2230;border:1px solid #6d2230;border-radius:3px}
@@ -103,10 +120,10 @@ button.wk:hover{background:#a33a4e}
 }
 </style></head><body><header class="hero"><div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div><h1>Dominion Randomizer</h1><div class="eyebrow">A kingdom for the table</div></header><div id="err"></div>
 <details><summary>&#10067; Guide: what everything means</summary><div id="guide">
-<h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom. Each press uses a new random seed unless you typed a seed in Options.</li><li>Don't like something? Use the buttons on that card.</li><li>Or tap the dice button beside Generate Kingdom. In the pop-up, choose players and how many expansions, then press Just Play. It randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions, then builds the kingdom and closes the pop-up.</li><li>Random sets, in Expansions, changes only the ticked expansions, choosing from every set.</li><li>Open Standard sets, at the bottom of the page, to browse the recommended kingdoms from the rulebooks. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and setup details.</li></ol>
-<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another that fits your genre</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open that card's current official rules, FAQ, and errata. The Sources line links to the wiki and the rulebook</span></div>
+<h3>How to use it</h3><ol><li>Tick the expansions you want to play with.</li><li>Pick a genre and any options.</li><li>Press Generate Kingdom. Each press uses a new random seed unless you typed a seed in Options.</li><li>Don't like something? Use the buttons on that card. Reroll and Ban pick a replacement with the same genre, expansions, and options as Generate.</li><li>Or tap the dice button beside Generate Kingdom. In the pop-up, choose players and how many expansions, then press Just Play. The dice tumbles, then it randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom.</li><li>Random sets, in Expansions, changes only the ticked expansions, choosing from every set.</li><li>Open Standard sets, at the bottom of the page, to browse the recommended kingdoms from the rulebooks. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and setup details.</li></ol>
+<h3>Card buttons</h3><div class="chips"><span class="chip"><b>Reroll</b> swap this card for another from the same expansions that fits the current genre and options. Ban uses that same replacement</span><span class="chip"><b>More</b> Lock keeps this card when you generate again. Ban hides it, and Undo brings it back</span><span class="chip"><b>&#128214; Rules</b> open that card's current official rules, FAQ, and errata. The Sources line links to the wiki and the rulebook</span></div>
 <h3>Card tags</h3><div class="chips" id="legend"></div>
-<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Quick Setup favors cards that need no extra piles, tokens, or mats. Beginner Friendly uses simple cards and avoids harsh Attacks. Treasure Hunt features special Treasures and cards that care about Treasures. Pile Race favors cheap cards, +Buy, and gainers. Long Game favors Duration cards, Projects, and later payoffs, with money and draw. Engine usually builds with Villages and draw, and some Engine kingdoms also include one Attack. Attack-heavy aims for about 4 or 5 Attacks, plus a trasher or defense card. Except for Any (pure random), genres favor at least two cheap opening cards that do not need a Potion. Surprise Me picks a genre the selected expansions can support and shows which one it chose.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count. Jump to setup checklist only scrolls there. It does not generate a kingdom or change the seed.</li><li>Generate Kingdom uses a new random seed each time, unless you type a seed in Options. Replay this seed puts the current seed in that box so the next Generate can rebuild the same kingdom with the current settings. History restores a previous kingdom exactly.</li><li>History keeps the last 10 kingdoms. Each entry shows the game number, date and time when known, genre, expansions used, and players. The seed is on a smaller second line, then a short card preview. The current kingdom is marked. Older entries without a saved time keep no date. Rerolling a card or landscape, or banning a card, updates the matching History entry and marks it Rerolled. If the current kingdom is not in History, the reroll adds an entry and later rerolls keep updating that same entry. Restoring it brings back the final version.</li><li>Save stores the current kingdom, including rerolls, in Saved. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. You can name a save and rename it later. Changing the current kingdom does not change a saved copy.</li><li>Just Play and Random sets always choose from every expansion. Manual expansion ticks still control a normal Generate. Just Play adds 0 to 2 landscape cards from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.</li><li>Standard sets are the recommended kingdoms printed in the current rulebooks, including first games. The panel starts collapsed. Pick an expansion to browse its sets, then tap one to load it. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match the rulebook. Your player count stays as it is. Farm is used wherever a rulebook still prints Harem. Sets that need cards removed from the current editions are left out.</li></ul>
+<h3>Reading the screen</h3><ul><li>The colored stripe on top of a card matches the organizer divider for that pile. Yellow is Treasure. Green is Victory, including Landmarks. Purple is Traits. Orange is Duration, including Projects. Blue is Reaction, including Ways and Prophecies. White is Action, Night, Events, and other piles. Ally cards use the yellow Treasure divider, because that is where those dividers are filed. The small icon and set name still show the expansion.</li><li>The cost badge shows coins, Potions or Debt. A + means you may overpay. A * means the cost can change during the game.</li><li>Split piles show the cards inside them. A split pile counts as an Attack if any card in it is an Attack, so No Attacks leaves those piles out.</li><li>Farm is the current name of the Intrigue card formerly called Harem.</li><li>If a genre or option cannot be satisfied with the selected expansions, the kingdom is still generated as well as the pool allows, and a warning explains what is missing.</li><li>Quick Setup favors cards that need no extra piles, tokens, or mats. Beginner Friendly uses simple cards and avoids harsh Attacks. Treasure Hunt features special Treasures and cards that care about Treasures. Pile Race favors cheap cards, +Buy, and gainers. Long Game favors Duration cards, Projects, and later payoffs, with money and draw. Engine usually builds with Villages and draw, and some Engine kingdoms also include one Attack. Attack-heavy aims for about 4 or 5 Attacks, plus a trasher or defense card. Except for Any (pure random), genres favor at least two cheap opening cards that do not need a Potion. Surprise Me picks a genre the selected expansions can support and shows which one it chose.</li><li>Landscape cards (Events, Landmarks, Projects, Ways, Allies, Prophecies, Traits) sit apart under Landscapes. Reroll all landscapes replaces every landscape at once from the ticked expansions, using the same landscape rules as Generate. It keeps the current number of Events, Landmarks, Projects, and Ways, and it keeps a Prophecy, Ally, or Trait only when the kingdom still needs one.</li><li>The line under the Generate button counts villages, draw, trashers, attacks and +Buy in your kingdom.</li><li>The Setup checklist lists the piles, tokens, mats and special rules your cards need, scaled to your player count. Jump to setup checklist only scrolls there. It does not generate a kingdom or change the seed.</li><li>Generate Kingdom uses a new random seed each time, unless you type a seed in Options. Replay this seed puts the current seed in that box so the next Generate can rebuild the same kingdom with the current settings. History restores a previous kingdom exactly.</li><li>History keeps the last 10 kingdoms. Each entry shows the game number, date and time when known, genre, expansions used, and players. The seed is on a smaller second line, then a short card preview. The current kingdom is marked. Older entries without a saved time keep no date. Rerolling a card or landscape, or banning a card, updates the matching History entry and marks it Rerolled. If the current kingdom is not in History, the reroll adds an entry and later rerolls keep updating that same entry. Restoring it brings back the final version.</li><li>Save stores the current kingdom, including rerolls, in Saved. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. You can name a save and rename it later. Changing the current kingdom does not change a saved copy.</li><li>Just Play and Random sets always choose from every expansion. Manual expansion ticks still control a normal Generate. Just Play adds 0 to 2 landscape cards from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.</li><li>Standard sets are the recommended kingdoms printed in the current rulebooks, including first games. The panel starts collapsed. Pick an expansion to browse its sets, then tap one to load it. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match the rulebook. Your player count stays as it is. Farm is used wherever a rulebook still prints Harem. Sets that need cards removed from the current editions are left out.</li></ul>
 </div></details>
 <details><summary>Expansions<div id="setsum" class="hint"></div></summary><div class="randrow"><label>Pick<select id="rcount"></select></label><button class="s" id="randsets" type="button">Random sets</button></div><div id="randnote" class="hint"></div><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
@@ -126,8 +143,9 @@ button.wk:hover{background:#a33a4e}
 </div></details>
 <div id="info"></div><div id="warn"></div>
 <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban">Undo ban</button></div>
-<div class="khead"><h2>Kingdom</h2><a class="jump" id="jumpnotes" href="#notes">Jump to setup checklist</a></div><div id="grid"></div><h2 id="lh">Landscapes</h2><div id="land"></div>
-<div><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button> <button class="s" id="savek" type="button"><span class="ico">&#10697;</span> Save</button></div>
+<div class="khead"><h2>Kingdom</h2><a class="jump" id="jumpnotes" href="#notes">Jump to setup checklist</a></div><div id="grid"></div><div class="khead" id="lhead" hidden><h2 id="lh">Landscapes</h2><button class="s" id="rerolland" type="button">Reroll all landscapes</button></div><div id="land"></div>
+<div><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button> <button class="s" id="sharesheet" type="button"><span class="ico">&#10697;</span> Share</button> <button class="s" id="savek" type="button"><span class="ico">&#10697;</span> Save</button></div>
+<canvas id="confetti" hidden></canvas>
 <div id="savename" hidden><input type="text" id="savetitle" placeholder="Name this kingdom" maxlength="40"><button class="s" id="saveok" type="button">Save</button><button class="s" id="savecancel" type="button">Cancel</button></div>
 <div id="toastmsg" role="status" aria-live="polite"></div>
 <h2>Banned cards</h2><div id="bans" class="hint">No banned cards.</div>
@@ -320,7 +338,7 @@ function gen(seedStr){
  for(var r=0;r<8;r++){var k=keep.concat(sample(rest,m)),sc=score(k);
   for(var it=0;it<400&&m>0;it++){var i=keep.length+Math.floor(rnd()*m),c=rest[Math.floor(rnd()*rest.length)];if(k.indexOf(c)>=0)continue;var k2=k.slice();k2[i]=c;var s2=score(k2);if(s2>=sc){k=k2;sc=s2}}
   if(sc>bs){bs=sc;best=k}}
- K=best;pickLand();setup();render();hist();
+ K=best;pickLand();setup();dealNext=true;render();hist();
  var warn=issues(K);if(dropped.length)warn.unshift('Unlocked '+dropped.join(', ')+' because '+(dropped.length==1?'it is':'they are')+' not in the current card pool.');
  $('warn').textContent=warn.join(' ');$('seed').value='';seedPinned=false;showOpts();save();showH();return true}
 function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]});
@@ -334,6 +352,34 @@ function pickLand(){var s=sel(),n=$('lcount').value*1,lp=lands.filter(function(l
  if(K.some(function(c){return LIAISON.indexOf(c.name)>=0})){var al=lp.filter(function(l){return l.kind=='Ally'});if(al.length)LS.unshift(sample(al,1)[0])}
  if(s.indexOf('Plunder')>=0&&n>0&&rnd()<.4){var tr=lp.filter(function(l){return l.kind=='Trait'}),t=sample(tr,1)[0],tgt=sample(K.filter(function(c){return c.types.indexOf('A')>=0}),1)[0];if(t&&tgt){t=Object.assign({},t);t.note='on '+tgt.name;LS.push(t)}}
  LS=LS.filter(Boolean)}
+function landPool(){var s=sel();return lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]})}
+function traitTarget(except){var acts=K.filter(function(c){return c.types.indexOf('A')>=0&&c.name!==except});return acts.length?sample(acts,1)[0]:null}
+function syncLand(){var s=sel(),lp=landPool(),used=LS.map(function(l){return l.name});
+ var hasOmen=K.some(function(c){return OMEN.indexOf(c.name)>=0});
+ if(hasOmen&&s.indexOf('Rising Sun')>=0){if(!LS.some(function(l){return l.kind=='Prophecy'})){var pr=sample(lp.filter(function(l){return l.kind=='Prophecy'&&used.indexOf(l.name)<0}),1)[0];if(pr){LS.unshift(pr);used.push(pr.name)}}}
+ else LS=LS.filter(function(l){return l.kind!='Prophecy'});
+ var hasLiaison=K.some(function(c){return LIAISON.indexOf(c.name)>=0});
+ if(hasLiaison){if(!LS.some(function(l){return l.kind=='Ally'})){var al=sample(lp.filter(function(l){return l.kind=='Ally'&&used.indexOf(l.name)<0}),1)[0];if(al)LS.unshift(al)}}
+ else LS=LS.filter(function(l){return l.kind!='Ally'});
+ LS=LS.map(function(l){if(l.kind!='Trait')return l;var target=(l.note||'').replace(/^on /,'');if(target&&K.some(function(c){return c.name==target&&c.types.indexOf('A')>=0}))return l;var tgt=traitTarget();if(!tgt)return null;var copy=Object.assign({},l);copy.note='on '+tgt.name;return copy}).filter(Boolean)}
+function optionalLand(){return LS.filter(function(l){return l.kind!='Prophecy'&&l.kind!='Trait'&&l.kind!='Ally'})}
+function takeLand(list,n,avoid){if(n<=0||!list.length)return [];var fresh=list.filter(function(l){return avoid.indexOf(l.name)<0}),picked=sample(fresh,Math.min(n,fresh.length));
+ if(picked.length<n){var rest=list.filter(function(l){return picked.every(function(x){return x.name!=l.name})&&fresh.every(function(x){return x.name!=l.name})});picked=picked.concat(sample(rest,n-picked.length))}
+ return picked}
+function canRerollAllLand(){if(!K.length||!LS.length)return false;var used=LS.map(function(l){return l.name});return landPool().some(function(l){return used.indexOf(l.name)<0})}
+function showLandBtn(){var on=LS.length>0;$('lhead').hidden=!on;if(!on)return;var btn=$('rerolland');btn.disabled=!canRerollAllLand();btn.title=btn.disabled?'No other landscape in the selected expansions can replace these.':''}
+function buildLand(n,avoid,keepTrait){var s=sel(),lp=landPool(),g=activeGenre(),kinds=lp.filter(function(l){return l.kind!='Prophecy'&&l.kind!='Trait'&&l.kind!='Ally'}),next=[];
+ if(g==='Quick Setup'){next=takeLand(kinds.filter(function(l){return l.kind==='Way'}),n,avoid);if(next.length<n){var rest=kinds.filter(function(l){return next.every(function(x){return x.name!=l.name})});next=next.concat(takeLand(rest,n-next.length,avoid))}}
+ else if(g==='Long Game'){var proj=kinds.filter(function(l){return l.kind==='Project'});if(n>0&&proj.length){next=takeLand(proj,1,avoid).concat(takeLand(kinds.filter(function(l){return l.kind!=='Project'}),n-1,avoid))}else next=takeLand(kinds,n,avoid)}
+ else next=takeLand(kinds,n,avoid);
+ var used=next.map(function(l){return l.name});
+ if(K.some(function(c){return OMEN.indexOf(c.name)>=0})&&s.indexOf('Rising Sun')>=0){var pr=takeLand(lp.filter(function(l){return l.kind=='Prophecy'&&used.indexOf(l.name)<0}),1,avoid)[0];if(pr){next.unshift(pr);used.push(pr.name)}}
+ if(K.some(function(c){return LIAISON.indexOf(c.name)>=0})){var al=takeLand(lp.filter(function(l){return l.kind=='Ally'&&used.indexOf(l.name)<0}),1,avoid)[0];if(al)next.unshift(al)}
+ if(keepTrait&&s.indexOf('Plunder')>=0){var t=takeLand(lp.filter(function(l){return l.kind=='Trait'}),1,avoid)[0],tgt=traitTarget();if(t&&tgt){t=Object.assign({},t);t.note='on '+tgt.name;next.push(t)}}
+ return next.filter(Boolean)}
+function bestReplacement(i){var p=pool().filter(function(c){return K.indexOf(c)<0});if(!p.length)return null;var best=-1e9,ties=[];
+ p.forEach(function(c){var k=K.slice();k[i]=c;var sc=score(k);if(sc>best+1e-9){best=sc;ties=[c]}else if(Math.abs(sc-best)<=1e-9)ties.push(c)});
+ return sample(ties,1)[0]}
 var ALS={Townsfolk:'Town Crier, Blacksmith, Miller, Elder',Augurs:'Herb Gatherer, Acolyte, Sorceress, Sibyl',Clashes:'Battle Plan, Archer, Warlord, Territory',Forts:'Tent, Garrison, Hill Fort, Stronghold',Odysseys:'Old Map, Voyage, Sunken Treasure, Distant Shore',Wizards:'Student, Conjurer, Sorcerer, Lich'};
 var SPLIT={'Townsfolk (split)':{atk:0,txt:ALS.Townsfolk},'Augurs (split)':{atk:1,txt:ALS.Augurs},'Clashes (split)':{atk:1,txt:ALS.Clashes},'Forts (split)':{atk:0,txt:ALS.Forts},'Odysseys (split)':{atk:0,txt:ALS.Odysseys},'Wizards (split)':{atk:1,txt:ALS.Wizards},'Sauna/Avanto':{atk:0,txt:'Sauna, then Avanto'},'Catapult/Rocks':{atk:1,txt:'Catapult, then Rocks'},'Encampment/Plunder':{atk:0,txt:'Encampment, then Plunder'},'Gladiator/Fortune':{atk:0,txt:'Gladiator, then Fortune'},'Patrician/Emporium':{atk:0,txt:'Patrician, then Emporium'},'Settlers/Bustling Village':{atk:0,txt:'Settlers, then Bustling Village'},'Castles':{atk:0,txt:'Humble Castle through King\'s Castle'},'Knights':{atk:1,txt:'10 different Knights'}};
 var HL={'Cemetery':'Haunted Mirror','Secret Cave':'Magic Lamp','Pooka':'Cursed Gold','Pixie':'Goat','Shepherd':'Pasture','Tracker':'Pouch','Fool':'Lucky Coin'};
@@ -432,11 +478,17 @@ function cardHtml(c,i,isL){var tg=[c.note||'',c.tags.split('').map(function(t){r
  var ty=isL?c.kind:tyStr(c.types);if(!isL&&LIAISON.indexOf(c.name)>=0)ty+=(ty?' - ':'')+'Liaison';if(!isL&&isAtk(c)&&c.types.indexOf('K')<0)ty+=(ty?' - ':'')+'Attack pile';
  var title=c.name.replace(/\//g,'/<wbr>')+(c.name==='Farm'?' <span class="old">formerly Harem</span>':'');
  var pile=SPLIT[c.name]?'<div class="pile">'+SPLIT[c.name].txt+'</div>':'';
- var bar=barColor(c,isL);return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+(bar==='#f3efe6'?' bar-white':'')+'" style="border-top-color:'+bar+'"><div class="hd"><b>'+title+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div>'+pile+'<div class="tags">'+tg+'</div><div class="acts">'+
+ var bar=barColor(c,isL);return '<div class="card'+(isL?' land':'')+(locked[c.name]?' lock':'')+(bar==='#f3efe6'?' bar-white':'')+'" data-name="'+esc(c.name)+'" style="border-top-color:'+bar+(dealNext?';--n:'+(dealSeq++):'')+'"><div class="hd"><b>'+title+'</b>'+(c.cost!==''?(function(){var k=ci(c.cost);return '<span class="cost'+(k?' ci':'')+'" data-c="'+fmt(c.cost)+'">'+(k||fmt(c.cost))+'</span>'})():'')+'</div><div class="set">'+gi(c.set)+' '+c.set+'</div><div class="ty">'+ty+'</div>'+pile+'<div class="tags">'+tg+'</div><div class="acts">'+
  '<button class="s" data-a="re" data-i="'+i+'" data-l="'+(isL?1:0)+'">Reroll</button>'+wk(c.name)+'<div class="menu"><button class="s" data-a="more" data-i="'+i+'" data-l="'+(isL?1:0)+'">More</button><div class="pop">'+(isL?'':'<button class="s" data-a="lock" data-i="'+i+'">'+(locked[c.name]?'Unlock':'Lock')+'</button>')+'<button class="s" data-a="ban" data-i="'+i+'" data-l="'+(isL?1:0)+'">Ban</button></div></div></div></div>'}
+var dealNext=false,dealSeq=0,flipName='',flipNames=[];
+function reducedMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.localeCompare(b.name)});
+ dealSeq=0;
  $('grid').innerHTML=K.map(function(c,i){return cardHtml(c,i,0)}).join('');
- $('land').innerHTML=LS.map(function(c,i){return cardHtml(c,i,1)}).join('');$('lh').style.display=LS.length?'':'none';
+ $('land').innerHTML=LS.map(function(c,i){return cardHtml(c,i,1)}).join('');showLandBtn();
+ if(dealNext&&!reducedMotion()){[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){el.classList.add('deal')})}
+ if(!reducedMotion()&&!document.startViewTransition){(flipNames.length?flipNames:(flipName?[flipName]:[])).forEach(function(nm){var flipped=document.querySelector('.card[data-name="'+String(nm).replace(/"/g,'')+'"]');if(flipped)flipped.classList.add('flipin')})}
+ dealNext=false;flipName='';flipNames=[];
  var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||2)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
  $('info').textContent=K.length?((setName?'Standard set: '+setName+(setChanged?' (changed)':'')+' · ':'Seed '+cur+' · ')+(picked?picked+' · ':'')+'Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length):'';
  showBans();save()}
@@ -449,7 +501,7 @@ function loadStd(i){var s=STDSETS[i];if(!s)return;clearJp();setChecks(s.e);$('si
  LS=(s.l||[]).map(function(n){var l=lands.filter(function(c){return c.name===n})[0];if(!l)return null;l=Object.assign({},l);var tr=(s.t||[]).filter(function(x){return x.trait===n})[0];if(tr)l.note='on '+tr.on;return l}).filter(Boolean);
  locked={};setName=s.n;setChanged=0;setPin=s.u||null;cur='rulebook';picked='';$('seed').value='';seedPinned=false;
  if(typeof rnd!=='function')rnd=mk(hash(cur));
- setup();render();$('warn').textContent='';hist();showOpts();showH();showS();save();
+ setup();dealNext=true;render();$('warn').textContent='';hist();showOpts();showH();showS();save();
  $('info').scrollIntoView({block:'start'})}
 function showSets(){var s=alphaSets(sel());$('setsum').textContent=s.length?('Selected: '+s.join(', ')):'No expansions selected.'}
 function setChecks(list){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=list.indexOf(c.value)>=0});showSets()}
@@ -483,12 +535,34 @@ function restore(snap){if(!snap||!snap.K||!snap.K.map)return false;applySettings
  LS=(snap.LS||[]).map(function(x){var l=lands.filter(function(c){return c.name==x.name})[0];if(!l)return null;l=Object.assign({},l);if(x.note)l.note=x.note;return l}).filter(Boolean);
  locked={};(snap.locked||[]).forEach(function(n){locked[canon(n)]=1});setName=snap.setName||'';setChanged=!!snap.setChanged;setPin=snap.setPin||null;if(snap.notes&&snap.notes.map)notes=snap.notes;else setup();render();$('warn').textContent=snap.warn||'';showOpts();showH();showS();return K.length>0}
 function shareHash(){try{return 'k='+encodeURIComponent(JSON.stringify(snapshot()))}catch(e){return cur}}
+function showSwap(name){flipName=name||'';setup();render();$('warn').textContent=issues(K).join(' ')}
+function vtName(name){return 'n'+hash(String(name||'')).toString(36)}
+function nameCards(){[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){el.style.viewTransitionName=vtName(el.getAttribute('data-name'))})}
+function animateSwap(name,apply){
+ var names=!name?[]:(name.map?name:[name]);
+ if(reducedMotion()){apply();return}
+ if(document.startViewTransition){
+  nameCards();
+  document.startViewTransition(function(){apply();nameCards();names.forEach(function(nm,idx){var el=document.querySelector('.card[data-name="'+String(nm).replace(/"/g,'')+'"]');if(el)el.style.viewTransitionName=names.length>1?('reroll'+idx):'reroll'})});
+  return}
+ var before={};[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){before[el.getAttribute('data-name')]=el.getBoundingClientRect()});
+ apply();
+ [].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){var prev=before[el.getAttribute('data-name')],now=el.getBoundingClientRect();if(!prev)return;var dx=prev.left-now.left,dy=prev.top-now.top;if(dx||dy)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:320,easing:'ease'})})}
 function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
- if(isL){var s=sel(),used=LS.map(function(l){return l.name}),lp=lands.filter(function(l){return s.indexOf(l.set)>=0&&!banned[l.name]&&used.indexOf(l.name)<0&&l.kind==LS[i].kind});if(lp.length){var prevL=currentKey();LS[i]=sample(lp,1)[0];if(setName)setChanged=1;setup();render();touchHist(prevL)}return}
- var p=pool().filter(function(c){return K.indexOf(c)<0}),b=null,bs=-1e9;
- sample(p,80).forEach(function(c){var k=K.slice();k[i]=c;var sc=score(k)+rnd();if(sc>bs){bs=sc;b=c}});
- if(b){var prevK=currentKey();delete locked[K[i].name];K[i]=b;if(setName)setChanged=1;setup();render();$('warn').textContent=issues(K).join(' ');touchHist(prevK)}
+ if(isL){if(!LS[i])return;var used=LS.map(function(l){return l.name}),lp=landPool().filter(function(l){return used.indexOf(l.name)<0&&l.kind==LS[i].kind});
+  if(activeGenre()==='Quick Setup'&&LS[i].kind!='Way'&&LS[i].kind!='Ally'&&LS[i].kind!='Prophecy'&&LS[i].kind!='Trait'){var ways=landPool().filter(function(l){return l.kind=='Way'&&used.indexOf(l.name)<0});if(ways.length)lp=ways}
+  if(activeGenre()==='Long Game'&&$('lcount').value*1>0&&sel().indexOf('Renaissance')>=0&&LS[i].kind!='Project'&&!LS.some(function(l,n){return n!=i&&l.kind=='Project'})){var proj=landPool().filter(function(l){return l.kind=='Project'&&used.indexOf(l.name)<0});if(proj.length)lp=proj}
+  if(lp.length){var prevL=currentKey(),next=sample(lp,1)[0];if(next.kind=='Trait'){next=Object.assign({},next);var tgt=traitTarget();if(tgt)next.note='on '+tgt.name}LS[i]=next;if(setName)setChanged=1;animateSwap(next.name,function(){showSwap(next.name);touchHist(prevL)})}return}
+ var b=bestReplacement(i);
+ if(b){var prevK=currentKey();delete locked[K[i].name];K[i]=b;syncLand();if(setName)setChanged=1;animateSwap(b.name,function(){showSwap(b.name);touchHist(prevK)})}
  else $('warn').textContent='No other card in the current pool can replace this one.'}
+function rerollAllLand(){if(!canRerollAllLand()){$('warn').textContent=LS.length?'No other landscape in the selected expansions can replace these.':'';return}
+ rnd=mk(hash(cur+Math.random()));
+ var avoid=LS.map(function(l){return l.name}),next=buildLand(optionalLand().length,avoid,LS.some(function(l){return l.kind=='Trait'}));
+ var before=avoid.slice().sort().join('|'),after=next.map(function(l){return l.name}).sort().join('|');
+ if(!next.length||before===after){$('warn').textContent='No other landscape in the selected expansions can replace these.';return}
+ var prev=currentKey();LS=next;if(setName)setChanged=1;flipNames=next.map(function(l){return l.name});
+ animateSwap(flipNames,function(){showSwap('');touchHist(prev)})}
 var lastBan=null;
 var RULE_GROUPS={
 'Townsfolk (split)':['Town Crier','Blacksmith','Miller','Elder'],
@@ -600,6 +674,7 @@ function openHash(){var h=hashValue();if(!h)return false;if(h==='notes'){scrollN
  if(h.indexOf('k=')==0){try{var ok=restore(JSON.parse(h.slice(2)));var hit=ok?matchHist():null;activeHist=hit?hit.id:null;showH();return ok}catch(e){return false}}
  gen(h);return true}
 $('go').addEventListener('click',function(){clearJp();gen()});
+$('rerolland').addEventListener('click',rerollAllLand);
 $('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true});clearJp();showSets();save()});
 $('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false});clearJp();showSets();save()});
 $('jpplayers').addEventListener('change',function(){$('players').value=$('jpplayers').value;showOpts();save()});
@@ -607,10 +682,14 @@ $('players').addEventListener('change',function(){$('jpplayers').value=$('player
 $('jpcount').addEventListener('change',save);
 $('rcount').addEventListener('change',save);
 $('randsets').addEventListener('click',function(){var pick=applyRandomSets($('rcount').value*1,'randnote');if(!pick)return;save();$('randnote').textContent='Random sets: '+alphaSets(pick).join(', ')+'. Other settings were left unchanged.'});
+function tumbleDice(done){var d=$('dice');if(reducedMotion()){done();return}d.classList.remove('tumble');void d.offsetWidth;d.classList.add('tumble');setTimeout(function(){d.classList.remove('tumble');done()},700)}
 $('just').addEventListener('click',function(){
+ if($('just').disabled)return;$('just').disabled=true;closeJust();
+ tumbleDice(function(){$('just').disabled=false;runJust()})});
+function runJust(){
  var prev={settings:settings(),sets:sel(),seed:$('seed').value,snap:K.length?snapshot():null,locked:Object.assign({},locked),warn:$('warn').textContent};
  $('players').value=$('jpplayers').value;
- var pick=applyRandomSets($('jpcount').value*1,'jpnote');if(!pick)return;
+ var pick=applyRandomSets($('jpcount').value*1,'jpnote');if(!pick){openJust();return}
  var size=$('size').value*1,oldMin=$('minsets').value,oldLand=$('lcount').value;
  $('minsets').value=String(Math.min(pick.length,size));
  var genres=Object.keys(G).filter(function(g){return g!=='Any (pure random)'&&canSupport(g)});
@@ -628,9 +707,9 @@ $('just').addEventListener('click',function(){
   $('seed').value=prev.seed;seedPinned=!!String(prev.seed||'').trim();showOpts();
   $('warn').textContent=prev.warn;
   $('jpnote').textContent='Just Play could not build a kingdom from '+alphaSets(pick).join(', ')+'. Previous settings were restored.';
-  save();return}
+  save();openJust();return}
  $('jpnote').textContent='Just Play chose '+alphaSets(pick).join(', ')+' · '+$('genre').value+' · '+LS.length+(LS.length===1?' landscape':' landscapes')+' · '+$('players').value+' players. Kingdom uses '+alphaSets(Object.keys(used)).join(', ')+'.';
- closeJust();save()});
+ save();$('info').scrollIntoView({block:'start'})}
 function openJust(){$('jmodal').hidden=false;$('jclose').focus()}
 function closeJust(){$('jmodal').hidden=true;$('dice').focus()}
 $('dice').addEventListener('click',openJust);
@@ -639,11 +718,18 @@ $('jmodal').addEventListener('click',function(e){if(e.target===$('jmodal'))close
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('jmodal').hidden)closeJust()});
 $('copy').addEventListener('click',function(){copy(txt(),'Copied.',$('copy'))});
 $('share').addEventListener('click',function(){var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}copy(link,'Link copied.',$('share'))});
+$('sharesheet').addEventListener('click',function(){if(!K.length)return;var link=location.href.split('#')[0]+'#'+shareHash();try{history.replaceState(null,'',link)}catch(e){}
+ var payload={title:'Dominion kingdom',text:txt(),url:link};
+ if(navigator.share){navigator.share(payload).then(function(){flashCopy($('sharesheet'),'Shared.')},function(err){if(err&&err.name==='AbortError')return;copy(txt()+'\n'+link,'Copied.',$('sharesheet'))});return}
+ copy(txt()+'\n'+link,'Copied.',$('sharesheet'))});
 $('clearhist').addEventListener('click',function(){H=[];activeHist=null;save();showH()});
 $('hist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-hist]'):null;if(!b)return;clearJp();var h=H[+b.getAttribute('data-hist')];if(h&&h.snap){activeHist=h.id;restore(h.snap)}else if(h&&h.s)gen(h.s)});
 $('savek').addEventListener('click',function(){if(!K.length)return;$('savename').hidden=false;$('savetitle').value=setName||'';$('savetitle').focus()});
 $('savecancel').addEventListener('click',function(){$('savename').hidden=true});
-$('saveok').addEventListener('click',function(){if(!K.length)return;var name=($('savetitle').value||'').trim()||('Saved '+saveSeq);saveSeq++;S.unshift({id:newId(),name:name,s:cur,t:K.map(function(c){return c.name}).join(', '),snap:cloneSnap(snapshot()),time:Date.now()});$('savename').hidden=true;if(!save()){S.shift();showS();return}showS();flashCopy($('savek'),'Saved.')});
+function burstConfetti(){if(reducedMotion())return;var cv=$('confetti');if(!cv||!cv.getContext)return;var ctx=cv.getContext('2d'),w=cv.width=window.innerWidth,h=cv.height=window.innerHeight,colors=['#6d2230','#c4a27a','#f3e6cc','#8a6232','#e8a0ad','#fffaf1'],bits=[],i;cv.hidden=false;
+ for(i=0;i<70;i++)bits.push({x:w/2+(Math.random()-.5)*80,y:h*.28,vx:(Math.random()-.5)*9,vy:-6-Math.random()*7,g:.18+Math.random()*.08,s:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:colors[i%colors.length],a:1});
+ var start=Date.now();(function tick(){var t=Date.now()-start;ctx.clearRect(0,0,w,h);bits.forEach(function(b){b.vy+=b.g;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.a=Math.max(0,1-t/1100);ctx.save();ctx.globalAlpha=b.a;ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle=b.c;ctx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.6);ctx.restore()});if(t<1100)requestAnimationFrame(tick);else{ctx.clearRect(0,0,w,h);cv.hidden=true}})()}
+$('saveok').addEventListener('click',function(){if(!K.length)return;var name=($('savetitle').value||'').trim()||('Saved '+saveSeq);saveSeq++;S.unshift({id:newId(),name:name,s:cur,t:K.map(function(c){return c.name}).join(', '),snap:cloneSnap(snapshot()),time:Date.now()});$('savename').hidden=true;if(!save()){S.shift();showS();return}showS();flashCopy($('savek'),'Saved.');burstConfetti()});
 $('saved').addEventListener('click',function(e){var t=e.target.closest?e.target.closest('button'):null;if(!t)return;clearJp();
  if(t.getAttribute('data-loadsave')!=null){var s=S[+t.getAttribute('data-loadsave')];if(s&&s.snap){restore(s.snap);var hit=matchHist();activeHist=hit?hit.id:null;showH()}return}
  if(t.getAttribute('data-rename')!=null){var box=t.parentNode.parentNode.querySelector('.renamebox');if(box){box.hidden=false;var inp=box.querySelector('.renamein');if(inp)inp.focus()}return}
@@ -656,6 +742,11 @@ $('jumpnotes').addEventListener('click',function(e){e.preventDefault();scrollNot
 $('genre').addEventListener('change',function(){picked='';showG();showOpts()});
 window.addEventListener('hashchange',openHash);
 $('stdset').innerHTML=stdExpansions().map(function(s){return '<option>'+s+'</option>'}).join('');showStd();$('stdset').addEventListener('change',showStd);$('stdlist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-std]'):null;if(b)loadStd(+b.getAttribute('data-std'))});
+var wakeLock=null;
+function keepAwake(){if(!navigator.wakeLock||document.visibilityState!='visible')return;navigator.wakeLock.request('screen').then(function(lock){wakeLock=lock;lock.addEventListener('release',function(){if(wakeLock===lock)wakeLock=null})},function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')keepAwake()});
+keepAwake();
+if('serviceWorker' in navigator){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(function(reg){reg.update()}).catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW){hadSW=true;return}location.reload()})}
 var saved=load();showG();showSets();showOpts();showBans();
 try{if(!openHash()){if(saved&&saved.kingdom)restore(saved.kingdom)}if(hashValue().indexOf('k=')!=0&&(!activeHist||!findHist(activeHist))){var hit=matchHist();activeHist=hit?hit.id:null}if(hashValue()==='notes')scrollNotes();save();showH();showS()}catch(e){$('err').textContent='Error: '+e.message}
 })();

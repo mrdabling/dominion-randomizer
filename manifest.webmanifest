@@ -1,0 +1,18 @@
+{
+  "name": "Dominion Randomizer",
+  "short_name": "Dominion",
+  "description": "Build a Dominion kingdom from the expansions you choose.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3e6cc",
+  "theme_color": "#f3e6cc",
+  "icons": [
+    {
+      "src": "Icons/162px-Icon.png",
+      "sizes": "162x162",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
