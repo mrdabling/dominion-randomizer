@@ -1,4 +1,4 @@
-const VERSION='dominion-iphone-1';
+const VERSION='dominion-iphone-2';
 const PRECACHE=[
   "./",
   "./index.html",
@@ -88,7 +88,27 @@ const PRECACHE=[
   "./Icons/Debt6.png",
   "./Icons/Debt8.png",
   "./Icons/DebtX.png",
-  "./Icons/Sun.png"
+  "./Icons/Sun.png",
+  "./Icons/apple-touch-icon.png",
+  "./Icons/icon-192.png",
+  "./Icons/icon-512.png",
+  "./Icons/icon-maskable-512.png",
+  "./splash/dark-1125x2436.png",
+  "./splash/dark-1170x2532.png",
+  "./splash/dark-1179x2556.png",
+  "./splash/dark-1206x2622.png",
+  "./splash/dark-1290x2796.png",
+  "./splash/dark-1320x2868.png",
+  "./splash/dark-750x1334.png",
+  "./splash/dark-828x1792.png",
+  "./splash/light-1125x2436.png",
+  "./splash/light-1170x2532.png",
+  "./splash/light-1179x2556.png",
+  "./splash/light-1206x2622.png",
+  "./splash/light-1290x2796.png",
+  "./splash/light-1320x2868.png",
+  "./splash/light-750x1334.png",
+  "./splash/light-828x1792.png"
 ];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(cache){return cache.addAll(PRECACHE)}).then(function(){return self.skipWaiting()}));
