@@ -36,7 +36,7 @@ Card buttons:
 
 ## Options
 
-- **Players** sets setup counts such as Curses, Ruins, VP tokens, and Sun tokens.
+- **Players** sets setup counts such as Victory piles, Curses, Ruins, Colony, Castles, VP tokens, and Sun tokens. New users start at 4 players. A player count already saved in the browser is kept. Changing the player count updates the current kingdom's setup checklist, copy text, and share link immediately. The cards, landscapes, and seed stay the same. A saved kingdom stores the player count it was saved with, so opening it later restores that same setup. Changing the player count afterward updates the current kingdom and its History entry, and leaves the named saved copy unchanged until you save again.
 - **Kingdom size** is 10 to 14 piles. 10 is the standard game.
 - **Landscapes** adds 0 to 4 Events, Landmarks, Projects, or Ways. An Ally or Prophecy is added when the kingdom needs one. A Trait sometimes appears if Plunder is selected.
 - **Min. expansions** requires the kingdom to use at least that many selected sets.
@@ -92,13 +92,13 @@ The browser remembers the selected expansions, options, bans, history, and the c
 
 **Copy text** copies the kingdom and setup notes. **Copy share link** copies a link that opens the same settings and the same kingdom. **Share** opens the phone share sheet with the kingdom text and that link. If sharing is not available, Share copies the text and link instead. A successful copy briefly marks the button and shows a short message that fades away. If copying fails, the app asks you to copy the text yourself. Older links that contain only a seed still generate from that seed and the opener's current settings.
 
-History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time, genre, expansions used, and player count. The seed is on a smaller second line, followed by a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again. Rerolling a card or landscape, or banning a card, updates the matching History entry and marks it Rerolled. If the current kingdom came from Saved, a share link, or after History was cleared, the reroll adds a History entry and later rerolls keep updating that same entry. Undo ban updates the entry too. Restoring the entry brings back the final version. A named saved kingdom stays unchanged.
+History keeps the last 10 kingdoms. Each entry shows a numbered game with the date and time, genre, expansions used, and player count. The seed is on a smaller second line, followed by a short preview of the cards. The current kingdom is marked. Tap an entry to restore that kingdom exactly. Older entries without a saved time are shown without a date. Exact duplicate entries are not saved again. Rerolling a card or landscape, using Reroll all landscapes, or banning a card, updates the matching History entry and marks it Rerolled. A toast then offers Undo for a few seconds. Undo restores the kingdom, bans, and History to the state before that change. If the current kingdom came from Saved, a share link, or after History was cleared, the reroll adds a History entry and later rerolls keep updating that same entry. Undo ban updates the entry too. Restoring the entry brings back the final version. A named saved kingdom stays unchanged.
 
 **Save** stores the current kingdom, including rerolls, in Saved, briefly confirms the save, and shows a short confetti burst. If the browser cannot store it, the page shows an error. You can name the save and rename it later. Saved kingdoms stay until you delete them, even if History is cleared or rolls past 10 entries. Changing the current kingdom does not change a saved copy. Tap a saved kingdom to restore it.
 
 ## Home Screen and offline use
 
-On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The Home Screen icon opens the randomizer without the Safari toolbar. After the first visit, the page, rules, fonts, and icons are stored so a kingdom can still be opened offline. When you are online, the app checks for a newer page and rules file, so an update is not stuck behind an old copy.
+On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The Home Screen icon opens the randomizer without the Safari toolbar, using the notch, Dynamic Island, and home indicator safe areas. After the first visit, the page, rules, fonts, icons, and splash screens are stored so a kingdom can still be opened offline. When you are online, the app checks for a newer page and rules file, so an update is not stuck behind an old copy. Rules load after the page, so the first screen can appear before the rules file finishes. The rules popup and Just Play panel slide up from the bottom and can be dragged down to dismiss.
 
 ## Setup checklist
 
@@ -106,7 +106,7 @@ The setup checklist sits below the banned-card list, with a shortcut near the ki
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons` and `fonts` folders next to `index.html` so the rules pop-up, expansion icons, typefaces, and offline cache load. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer, without offline caching.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons`, `fonts`, and `splash` folders next to `index.html` so the rules pop-up, expansion icons, typefaces, splash screens, and offline cache load. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer, without offline caching.
 
 ## Rules pop-up
 

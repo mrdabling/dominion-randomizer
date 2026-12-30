@@ -1,22 +1,37 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Dominion"><meta name="theme-color" content="#f3e6cc" id="themecolor">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="Icons/162px-Icon.png"><link rel="icon" href="Icons/162px-Icon.png">
-<script>
-(function(){var m=document.getElementById('themecolor'),q=window.matchMedia('(prefers-color-scheme: dark)');function a(){m.setAttribute('content',q.matches?'#231a14':'#f3e6cc')}a();if(q.addEventListener)q.addEventListener('change',a);else if(q.addListener)q.addListener(a)})();
-</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dominion">
+<meta name="theme-color" content="#f3e6cc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#231a14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="Icons/apple-touch-icon.png"><link rel="icon" href="Icons/icon-192.png">
+<link rel="preload" href="fonts/Cinzel.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="fonts/SourceSans3.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="fonts/CormorantGaramond.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="apple-touch-startup-image" href="splash/light-1320x2868.png" media="(prefers-color-scheme: light) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1320x2868.png" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-1206x2622.png" media="(prefers-color-scheme: light) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1206x2622.png" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-1290x2796.png" media="(prefers-color-scheme: light) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1290x2796.png" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-1179x2556.png" media="(prefers-color-scheme: light) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1179x2556.png" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-1170x2532.png" media="(prefers-color-scheme: light) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1170x2532.png" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-1125x2436.png" media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/dark-1125x2436.png" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash/light-828x1792.png" media="(prefers-color-scheme: light) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash/dark-828x1792.png" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash/light-750x1334.png" media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash/dark-750x1334.png" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
 <title>Dominion Randomizer</title><style>
 @font-face{font-family:Cinzel;src:url("fonts/Cinzel.ttf") format("truetype");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/CormorantGaramond.ttf") format("truetype");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3.ttf") format("truetype");font-weight:400 700;font-display:swap}
-*{box-sizing:border-box}html{color-scheme:light dark;background:#f3e6cc}html,body{overflow-x:hidden}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:18px 14px 108px;max-width:1000px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{color-scheme:light dark;background:#f3e6cc;font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hidden;overscroll-behavior-y:none}body{font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-size:1rem;background:radial-gradient(120% 80% at 50% -10%,#fbf6ea 0%,transparent 55%),radial-gradient(80% 50% at 100% 100%,#e7d3b0 0%,transparent 50%),#f3e6cc;color:#2c2118;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));max-width:1000px}
 .hero{text-align:center;margin:2px 0 14px}.crest{display:flex;align-items:center;justify-content:center;gap:10px;color:#7a2433;margin-bottom:2px}.crest .line{height:1px;width:54px;background:linear-gradient(90deg,transparent,#7a2433)}.crest .line.r{background:linear-gradient(90deg,#7a2433,transparent)}.dia{width:7px;height:7px;background:#7a2433;transform:rotate(45deg)}
-h1{margin:0;font-family:Cinzel,serif;font-weight:600;font-size:25px;letter-spacing:.04em;color:#6d2230;line-height:1.15}.eyebrow{font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8a6232;margin-top:4px}
+h1{margin:0;font-family:Cinzel,serif;font-weight:600;font-size:25px;letter-spacing:.04em;color:#6d2230;line-height:1.15}.eyebrow{font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#6f4e28;margin-top:4px}
 h2{margin:14px 0 8px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6d2230;font-weight:600}.khead,#lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 2px 8px}.khead h2,#lhead h2{margin:0}.khead .jump{margin:0;white-space:nowrap}#lhead[hidden]{display:none}#rerolland{margin:0;min-height:44px;white-space:nowrap}#rerolland:disabled{opacity:.45;cursor:default}
 details{background:rgba(255,250,240,.72);border:1px solid #d8c4a0;border-radius:4px;margin:0 0 8px;padding:10px 12px 11px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}summary{cursor:pointer;font-family:"Source Sans 3","Source Sans Pro",sans-serif;font-weight:700;color:#6d2230;min-height:44px;font-size:14px}#setsum,#optsum{font-weight:500;margin-top:5px;color:#4e3d2e;font-size:13.5px;line-height:1.4}
 label{display:inline-block;margin:4px 12px 4px 0;font-size:1em;color:#2c2118}#sets label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 8px;min-height:44px;border-bottom:1px solid #e0ccaa}#sets input,.opt input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#6d2230}select,input[type=number],input[type=text],button{font-size:16px;padding:10px 14px;border-radius:3px;border:1px solid #d3be9c;font-family:"Source Sans 3","Source Sans Pro",sans-serif}
 input[type=number],input[type=text],select{background:#fffaf1;color:#2c2118}
-button{background:#6d2230;color:#fbf4e6;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
+button,a,summary,select,input,label{touch-action:manipulation}button{background:#6d2230;color:#fbf4e6;font-weight:700;cursor:pointer;-webkit-appearance:none;touch-action:manipulation;transition:transform .18s cubic-bezier(.2,.9,.2,1.2),background .2s ease}button:active,.card:active{transform:scale(.97)}
 button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 12px;font-size:15px;margin:2px 2px 0 0;min-height:44px;font-weight:650;transition:background .35s ease,color .35s ease}button.big{width:100%;margin:8px 0;font-size:18px;min-height:48px}
 #grid,#land{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (max-width:340px){#grid,#land{grid-template-columns:1fr}}
@@ -38,18 +53,40 @@ button.s{background:#fffaf1;color:#5a4332;border:1px solid #d3be9c;padding:10px 
 ::view-transition-old(reroll),::view-transition-old(reroll0),::view-transition-old(reroll1),::view-transition-old(reroll2),::view-transition-old(reroll3),::view-transition-old(reroll4),::view-transition-old(reroll5),::view-transition-old(reroll6),::view-transition-old(reroll7){animation:flipout .32s ease both}
 ::view-transition-new(reroll),::view-transition-new(reroll0),::view-transition-new(reroll1),::view-transition-new(reroll2),::view-transition-new(reroll3),::view-transition-new(reroll4),::view-transition-new(reroll5),::view-transition-new(reroll6),::view-transition-new(reroll7){animation:flipin .32s ease both}
 @keyframes flipout{to{transform:rotateY(-80deg);opacity:.2}}
+header.hero{position:sticky;top:0;z-index:4;margin:0 -2px 10px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:rgba(243,230,204,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+header.hero.compact .crest,header.hero.compact .eyebrow{display:none}
+header.hero.compact h1{font-size:1.05rem}
+header.hero.compact{padding-bottom:6px}
+@supports (animation-timeline: scroll()){
+header.hero{animation:compactHead linear both;animation-timeline:scroll();animation-range:0 72px}
+@keyframes compactHead{to{padding-bottom:6px}}
+header.hero h1{animation:compactTitle linear both;animation-timeline:scroll();animation-range:0 72px}
+@keyframes compactTitle{to{font-size:1.05rem}}
+header.hero .crest,header.hero .eyebrow{animation:compactFade linear both;animation-timeline:scroll();animation-range:0 48px}
+@keyframes compactFade{to{opacity:0;height:0;margin:0;overflow:hidden}}
+}
+input[switch]{appearance:auto;width:51px;height:31px}
+input[type=checkbox].sw{appearance:none;width:51px;height:31px;border-radius:16px;background:#d8c4a0;border:0;position:relative;flex:none}
+input[type=checkbox].sw:checked{background:#6d2230}
+input[type=checkbox].sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fffaf1;transition:transform .18s ease}
+input[type=checkbox].sw:checked:after{transform:translateX(20px)}
+#toastmsg{display:flex;gap:8px;align-items:center;justify-content:center}
+#toastmsg button{min-height:36px;padding:6px 10px}
 @media (prefers-reduced-motion: reduce){
-.card.deal,.card.flipin,#dice.tumble svg{animation:none!important}
+.card.deal,.card.flipin,#dice.tumble svg,button,.card,#jmodal .sheet,#rmodal .sheet,header.hero,header.hero h1,header.hero .crest,header.hero .eyebrow{animation:none!important;transition:none!important}
+button:active,.card:active{transform:none}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }#info,#notes,#err{margin:8px 0;font-size:.95em;color:#5c4a38}#info{font-weight:500}#err{color:#8a1f2d;font-weight:700}
 #notes{scroll-margin-top:12px;scroll-margin-bottom:88px}#notes li{margin:3px 0}#hist button,#saved .open{display:block;width:100%;text-align:left;background:#fffaf1;color:#2c2118;border:1px solid #e0ccaa;margin:6px 0;font-weight:normal;padding:10px 12px}#hist button.now,#saved .open.now{outline:2px solid #6d2230}#hist .htop,#saved .htop{font-weight:700;line-height:1.35;color:#2a1c16}#hist .hseed,#saved .hseed{font-size:.82em;color:#5e4c3a;margin-top:4px}#hist .hcards,#saved .hcards{font-size:.82em;color:#4e3d2e;margin-top:2px;line-height:1.35}#hist .nowlab,#saved .nowlab{color:#6d2230}#saved .saveitem{margin:8px 0}#saved .saverow,#savename{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#saved .saverow button,#savename button{flex:1;min-height:44px}#savename{margin:8px 0}#savename input,#saved .renamein{flex:1;min-width:140px;min-height:44px;font-size:16px;padding:10px;border-radius:3px;border:1px solid #d3be9c;background:#fffaf1;color:#2c2118}#savename[hidden],#saved .renamebox[hidden]{display:none}
-#dock{position:fixed;left:0;right:0;bottom:0;background:rgba(243,230,204,.94);border-top:1px solid #d2bb96;padding:10px 12px calc(12px + env(safe-area-inset-bottom));z-index:5}#dock .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;align-items:center}#dock .big{margin:0;flex:1;width:auto;font-size:16px;min-height:48px;padding:8px 10px;background:#6d2230;color:#fbf4e6;border:1px solid #6d2230;border-radius:3px;font-weight:700}
+#dock{position:fixed;left:0;right:0;bottom:0;background:rgba(243,230,204,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-top:1px solid #d2bb96;padding:10px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));z-index:5}#dock .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;align-items:center}#dock .big{margin:0;flex:1;width:auto;font-size:16px;min-height:48px;padding:8px 10px;background:#6d2230;color:#fbf4e6;border:1px solid #6d2230;border-radius:3px;font-weight:700}
 #dice{flex:none;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#fffaf1;color:#6d2230;border:1px solid #6d2230;border-radius:3px}
-#jmodal{position:fixed;inset:0;background:#2c211899;z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:12px}#jmodal[hidden]{display:none}
-#jmodal .sheet{width:100%;max-width:420px;background:#fffaf1;border:1px solid #d8c4a0;border-radius:4px;padding:12px;margin-bottom:64px;color:#2c2118}
+#jmodal{position:fixed;inset:0;background:#2c211899;z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:0}#jmodal[hidden]{display:none}
+#jmodal .sheet{width:100%;max-width:420px;background:#fffaf1;border:1px solid #d8c4a0;border-radius:16px 16px 0 0;padding:8px 12px calc(16px + env(safe-area-inset-bottom));color:#2c2118;transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #jmodal .top,#rmodal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#jmodal .top b,#rmodal .top b{font-family:Cinzel,serif;color:#6d2230}#jclose,#rclose{min-height:44px;min-width:44px}
-#rmodal{position:fixed;inset:0;background:#2c211899;z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}#rmodal[hidden]{display:none}
-#rmodal .sheet{width:100%;max-width:560px;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));background:#fffaf1;border:1px solid #d8c4a0;border-radius:4px;padding:12px;color:#2c2118;display:flex;flex-direction:column;min-height:0}
+#rmodal{position:fixed;inset:0;background:#2c211899;z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:0}#rmodal[hidden]{display:none}
+#rmodal .sheet{width:100%;max-width:560px;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);background:#fffaf1;border:1px solid #d8c4a0;border-radius:16px 16px 0 0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));color:#2c2118;display:flex;flex-direction:column;min-height:0;transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.grab{width:42px;height:5px;border-radius:99px;background:#c4a27a;margin:4px auto 8px;flex:none}
+#jmodal.dragging .sheet,#rmodal.dragging .sheet{transition:none}
 #rmodal .top{flex:none;padding-bottom:8px;border-bottom:1px solid #e0ccaa}
 #rbody{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 2px 4px;min-height:0}
 #rbody h3{font-family:Cinzel,serif;color:#6d2230;font-size:.95em;margin:14px 0 4px}
@@ -102,7 +139,11 @@ button.wk:hover{background:#a33a4e}
 .card.lock,#hist button.now,#saved .open.now{outline-color:#e8a0ad}
 #err{color:#f0b4be}
 #savename input,#saved .renamein{border-color:#6a5340}
-#dock{background:rgba(35,26,20,.94);border-top-color:#5a4536}
+#dock,header.hero{background:rgba(35,26,20,.72)}
+#dock{border-top-color:#5a4536}
+input[type=checkbox].sw{background:#5a4536}
+input[type=checkbox].sw:checked{background:#8f3042}
+.grab{background:#8a6a48}
 #dice{background:#3a2c24;color:#e8a0ad;border-color:#e8a0ad}
 #jmodal,#rmodal{background:#120c09cc}
 #jmodal .sheet,#rmodal .sheet{background:#362820;border-color:#5a4536;color:#f3e6d0}
@@ -128,7 +169,7 @@ button.wk:hover{background:#a33a4e}
 <details><summary>Expansions<div id="setsum" class="hint"></div></summary><div class="randrow"><label>Pick<select id="rcount"></select></label><button class="s" id="randsets" type="button">Random sets</button></div><div id="randnote" class="hint"></div><div id="sets"></div>
 <button class="s" id="all">All</button><button class="s" id="none">None</button></details>
 <details><summary>&#9881; Options<div id="optsum" class="hint"></div></summary><div class="opts">
-<div class="opt"><b>&#128101; Players</b><select id="players"><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option></select><div class="hint">Used to work out setup counts in the checklist at the bottom, such as Curses, Ruins, VP tokens and Sun tokens.</div></div>
+<div class="opt"><b>&#128101; Players</b><select id="players"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option><option value="5">5 players</option><option value="6">6 players</option></select><div class="hint">Used to work out setup counts in the checklist at the bottom, such as Curses, Ruins, VP tokens and Sun tokens.</div></div>
 <div class="opt"><b>&#127917; Genre</b><select id="genre"></select><div class="hint" id="gdesc"></div></div>
 <div class="opt"><b>&#127183; Kingdom size</b><select id="size"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><div class="hint">How many Kingdom piles go in the Supply. 10 is the standard game.</div></div>
 <div class="opt"><b>&#127748; Landscapes</b><select id="lcount"><option value="0">0 (none)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select><div class="hint">How many Events, Landmarks, Projects and Ways to add (0 = none). Allies and Prophecies are added automatically when your kingdom needs one, and a Trait sometimes shows up if Plunder is on.</div></div>
@@ -136,27 +177,27 @@ button.wk:hover{background:#a33a4e}
 <div class="opt"><b>&#128142; Platinum &amp; Colony</b><select id="plat"><option value="auto">Auto (by Prosperity share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Auto: the more Prosperity cards in the kingdom, the likelier you play with them. Always / Never skips the dice roll. Needs Prosperity ticked.</div></div>
 <div class="opt"><b>&#127962; Shelters</b><select id="shel"><option value="auto">Auto (by Dark Ages share)</option><option value="on">Always use</option><option value="off">Never use</option></select><div class="hint">Shelters replace the starting Estates. Auto works like Platinum &amp; Colony, based on how many Dark Ages cards you drew. Needs Dark Ages ticked.</div></div>
 <div class="opt"><b>&#128295; Filters</b>
-<label><input type="checkbox" id="evenmix"> Spread across expansions</label><div class="hint">Prefers kingdoms that mix as many of your ticked sets as possible.</div>
-<label><input type="checkbox" id="noattack"> No Attacks</label><div class="hint">Removes every Attack card. Good for gentler games or new players.</div>
-<label><input type="checkbox" id="cheap"> Need 2+ cheap cards</label><div class="hint">Makes sure at least two cards cost $2-$3, so openings aren't awkward.</div></div>
+<label><input type="checkbox" switch class="sw" id="evenmix"> Spread across expansions</label><div class="hint">Prefers kingdoms that mix as many of your ticked sets as possible.</div>
+<label><input type="checkbox" switch class="sw" id="noattack"> No Attacks</label><div class="hint">Removes every Attack card. Good for gentler games or new players.</div>
+<label><input type="checkbox" switch class="sw" id="cheap"> Need 2+ cheap cards</label><div class="hint">Makes sure at least two cards cost $2-$3, so openings aren't awkward.</div></div>
 <div class="opt"><b>&#127793; Seed</b><input type="text" id="seed" placeholder="random" style="font-size:16px;padding:10px;border-radius:8px;border:0"><button class="s" id="replayseed" type="button">Replay this seed</button><div class="hint">Generate Kingdom picks a new random seed each time. Type a seed here to replay that kingdom with the current settings. Replay this seed fills in the current kingdom's seed. The seed in use is shown above the kingdom. Copy share link lets friends open the same kingdom.</div></div>
 </div></details>
-<div id="info"></div><div id="warn"></div>
+<div id="info" aria-live="polite"></div><div id="warn" role="status" aria-live="polite"></div>
 <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban">Undo ban</button></div>
 <div class="khead"><h2>Kingdom</h2><a class="jump" id="jumpnotes" href="#notes">Jump to setup checklist</a></div><div id="grid"></div><div class="khead" id="lhead" hidden><h2 id="lh">Landscapes</h2><button class="s" id="rerolland" type="button">Reroll all landscapes</button></div><div id="land"></div>
 <div><button class="s" id="copy"><span class="ico">&#10697;</span> Copy text</button> <button class="s" id="share"><span class="ico">&#10697;</span> Copy share link</button> <button class="s" id="sharesheet" type="button"><span class="ico">&#10697;</span> Share</button> <button class="s" id="savek" type="button"><span class="ico">&#10697;</span> Save</button></div>
 <canvas id="confetti" hidden></canvas>
 <div id="savename" hidden><input type="text" id="savetitle" placeholder="Name this kingdom" maxlength="40"><button class="s" id="saveok" type="button">Save</button><button class="s" id="savecancel" type="button">Cancel</button></div>
-<div id="toastmsg" role="status" aria-live="polite"></div>
+<div id="toastmsg" role="status" aria-live="polite"><span id="toasttext"></span><button class="s" id="toastundo" type="button" hidden>Undo</button></div>
 <h2>Banned cards</h2><div id="bans" class="hint">No banned cards.</div>
-<h2>&#128203; Setup checklist</h2><div id="notes"></div>
+<h2>&#128203; Setup checklist</h2><div id="notes" aria-live="polite"></div>
 <details><summary>History (last 10)</summary><div id="hist"></div><button class="s" id="clearhist">Clear history</button></details>
 <details><summary>Saved</summary><div id="saved"></div></details>
 <details id="stdbox"><summary>Standard sets<div id="stdsum" class="hint">Rulebook kingdoms</div></summary><div class="hint">Recommended kingdoms from the current rulebooks. Loading a set selects the expansions it uses. Your player count stays the same.</div><label id="stdpick">Expansion<select id="stdset"></select></label><div id="stdlist"></div></details>
-<div id="rmodal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="top"><b id="rtitle">Rules</b><button class="s" id="rclose" type="button" aria-label="Close">Close</button></div><div id="rbody"></div></div></div>
-<div id="jmodal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jtitle"><div class="top"><b id="jtitle">Just Play</b><button class="s" id="jclose" type="button" aria-label="Close">Close</button></div><div id="justplay"><div class="hint">Just Play randomly picks the chosen number of expansions, a genre, and 0 to 2 landscape cards from those expansions.</div><div class="row"><label>Players<select id="jpplayers"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label><label>Expansions<select id="jpcount"></select></label><button id="just" type="button">Just Play</button></div><div id="jpnote" class="hint"></div></div></div></div>
+<div id="rmodal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="grab" aria-hidden="true"></div><div class="top"><b id="rtitle">Rules</b><button class="s" id="rclose" type="button" aria-label="Close rules">Close</button></div><div id="rbody"></div></div></div>
+<div id="jmodal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jtitle"><div class="grab" aria-hidden="true"></div><div class="top"><b id="jtitle">Just Play</b><button class="s" id="jclose" type="button" aria-label="Close Just Play">Close</button></div><div id="justplay"><div class="hint">Just Play randomly picks the chosen number of expansions, a genre, and 0 to 2 landscape cards from those expansions.</div><div class="row"><label>Players<select id="jpplayers"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option></select></label><label>Expansions<select id="jpcount"></select></label><button id="just" type="button">Just Play</button></div><div id="jpnote" class="hint"></div></div></div></div>
 <div id="dock"><div class="in"><button class="big" id="go">Generate Kingdom</button><button id="dice" type="button" aria-label="Just Play" title="Just Play"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.25" fill="currentColor" stroke="none"/></svg></button></div></div>
-<script src="rules.js"></script>
+<script src="rules.js" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
@@ -383,7 +424,9 @@ function bestReplacement(i){var p=pool().filter(function(c){return K.indexOf(c)<
 var ALS={Townsfolk:'Town Crier, Blacksmith, Miller, Elder',Augurs:'Herb Gatherer, Acolyte, Sorceress, Sibyl',Clashes:'Battle Plan, Archer, Warlord, Territory',Forts:'Tent, Garrison, Hill Fort, Stronghold',Odysseys:'Old Map, Voyage, Sunken Treasure, Distant Shore',Wizards:'Student, Conjurer, Sorcerer, Lich'};
 var SPLIT={'Townsfolk (split)':{atk:0,txt:ALS.Townsfolk},'Augurs (split)':{atk:1,txt:ALS.Augurs},'Clashes (split)':{atk:1,txt:ALS.Clashes},'Forts (split)':{atk:0,txt:ALS.Forts},'Odysseys (split)':{atk:0,txt:ALS.Odysseys},'Wizards (split)':{atk:1,txt:ALS.Wizards},'Sauna/Avanto':{atk:0,txt:'Sauna, then Avanto'},'Catapult/Rocks':{atk:1,txt:'Catapult, then Rocks'},'Encampment/Plunder':{atk:0,txt:'Encampment, then Plunder'},'Gladiator/Fortune':{atk:0,txt:'Gladiator, then Fortune'},'Patrician/Emporium':{atk:0,txt:'Patrician, then Emporium'},'Settlers/Bustling Village':{atk:0,txt:'Settlers, then Bustling Village'},'Castles':{atk:0,txt:'Humble Castle through King\'s Castle'},'Knights':{atk:1,txt:'10 different Knights'}};
 var HL={'Cemetery':'Haunted Mirror','Secret Cave':'Magic Lamp','Pooka':'Cursed Gold','Pixie':'Goat','Shepherd':'Pasture','Tracker':'Pouch','Fool':'Lucky Coin'};
-function setup(){if(typeof rnd!='function')rnd=mk(hash(cur||'setup'));notes=[];var n=K.length,s=sel(),pl=$('players').value*1||2,c=function(x){return K.filter(function(y){return y.set==x}).length};
+var setupMemo={key:''};
+function setupKey(){return cur+'|'+K.map(function(c){return c.name}).join(',')+'|'+LS.map(function(l){return l.name+(l.note||'')}).join(',')+'|'+$('plat').value+'|'+$('shel').value+'|'+sel().join(',')}
+function setup(){if(typeof rnd!='function')rnd=mk(hash(cur||'setup'));notes=[];var n=K.length,s=sel(),pl=$('players').value*1||4,c=function(x){return K.filter(function(y){return y.set==x}).length};var memoKey=setupKey(),reuse=setupMemo.key===memoKey;
  function add(k,t){notes.push({c:k,t:t})}
  function inK(x){return K.some(function(k){return k.name==x})}
  function inL(x){return LS.some(function(l){return l.name==x})}
@@ -394,13 +437,16 @@ function setup(){if(typeof rnd!='function')rnd=mk(hash(cur||'setup'));notes=[];v
  var cg=nm(K.filter(function(x){return x.tags.indexOf('c')>=0}));
  aL(['Circle of Witches']).forEach(function(x){cg.push(x+' (Ally)')});if(inL('Cursed'))cg.push('Cursed (Trait)');
  add('p','<b>Curses:</b> '+10*(pl-1)+' in the Supply (10 per player beyond the first).'+(cg.length?' Curse-givers in this game: '+jn(cg)+'.':''));
+ var vp=pl==2?8:12,kv=nm(K.filter(function(x){return x.types.indexOf('V')>=0}));
+ add('p','<b>Victory piles:</b> '+vp+' Estate, '+vp+' Duchy, '+vp+' Province'+(kv.length?', and '+vp+' of each Kingdom Victory card: '+jn(kv):'')+'.');
+ add('s',pl>=5?'<b>Game end:</b> the game ends when the Province pile is empty or any 4 Supply piles are empty.':'<b>Game end:</b> the game ends when the Province pile is empty or any 3 Supply piles are empty.');
  var pc=nm(K.filter(function(x){return /P/.test(x.cost)}));
  if(pc.length)add('p','<b>Potions:</b> add the Potion pile (16) to the Supply. Cards that cost Potions: '+jn(pc)+'.');
  var pm=$('plat').value,useP=false;
- if(s.indexOf('Prosperity')>=0){if(pm=='on')useP=true;else if(pm=='auto'&&c('Prosperity')&&rnd()<c('Prosperity')/n)useP=true}
+ if(s.indexOf('Prosperity')>=0){if(pm=='on')useP=true;else if(pm=='auto'&&c('Prosperity'))useP=reuse?setupMemo.useP:rnd()<c('Prosperity')/n}
  if(useP)add('p','<b>Platinum &amp; Colony:</b> add Platinum (12) and Colony ('+(pl==2?8:12)+') to the Supply'+(pm=='on'?' (always-on setting).':' (rolled from your Prosperity share).'));
  var sm=$('shel').value,useS=false;
- if(s.indexOf('Dark Ages')>=0){if(sm=='on')useS=true;else if(sm=='auto'&&c('Dark Ages')&&rnd()<c('Dark Ages')/n)useS=true}
+ if(s.indexOf('Dark Ages')>=0){if(sm=='on')useS=true;else if(sm=='auto'&&c('Dark Ages'))useS=reuse?setupMemo.useS:rnd()<c('Dark Ages')/n}
  if(useS)add('s','<b>Shelters:</b> each player starts with Hovel, Necropolis and Overgrown Estate instead of 3 Estates'+(sm=='on'?' (always-on setting).':' (rolled from your Dark Ages share).'));
  var lo=nm(K.filter(function(x){return x.types.indexOf('L')>=0}));
  if(lo.length)add('p','<b>Ruins:</b> '+10*(pl-1)+' cards (10 per player beyond the first) drawn from Abandoned Mine, Ruined Library, Ruined Market, Ruined Village and Survivors, shuffled with the top card face up. Needed by '+jn(lo)+'.');
@@ -435,9 +481,10 @@ function setup(){if(typeof rnd!='function')rnd=mk(hash(cur||'setup'));notes=[];v
  if(inK('Necromancer'))add('s','<b>Zombies:</b> put Zombie Apprentice, Zombie Mason and Zombie Spy in the trash before the game, for Necromancer.');
  if(inK('Druid'))add('s','<b>Druid:</b> set aside 3 Boons face up'+(setPin&&setPin.boons?': '+setPin.boons.join(', '):'')+'.');
  var hl=aK(Object.keys(HL));
- if(hl.length)add('s','<b>Heirlooms:</b> each player swaps one starting Copper for: '+hl.map(function(x){return HL[x]+' ('+x+')'}).join(', ')+'.');
+ if(hl.length)add('s','<b>Heirlooms:</b> each of the '+pl+' players swaps one starting Copper for: '+hl.map(function(x){return HL[x]+' ('+x+')'}).join(', ')+'.');
  if(inK('Black Market'))add('s','<b>Black Market:</b> build a deck from unused Kingdom cards, shuffled face down.');
- if(inK('Young Witch')){if(setPin&&setPin.bane)add('s','<b>Young Witch Bane:</b> '+setPin.bane+' (an extra Kingdom pile).');else{var b=cards.filter(function(x){var v=num(x.cost);return s.indexOf(x.set)>=0&&v>=2&&v<=3&&!/[PD+]/.test(x.cost)&&x.name.indexOf('(split)')<0&&x.name.indexOf('/')<0&&!K.some(function(k){return k.name==x.name})});if(b.length)add('s','<b>Young Witch Bane:</b> '+sample(b,1)[0].name+' (an extra Kingdom pile costing $2-$3).')}}
+ if(inK('Young Witch')){if(setPin&&setPin.bane)add('s','<b>Young Witch Bane:</b> '+setPin.bane+' (an extra Kingdom pile).');else{var b=cards.filter(function(x){var v=num(x.cost);return s.indexOf(x.set)>=0&&v>=2&&v<=3&&!/[PD+]/.test(x.cost)&&x.name.indexOf('(split)')<0&&x.name.indexOf('/')<0&&!K.some(function(k){return k.name==x.name})});var bane=reuse&&setupMemo.bane?setupMemo.bane:(b.length?sample(b,1)[0].name:'');if(bane)add('s','<b>Young Witch Bane:</b> '+bane+' (an extra Kingdom pile costing $2-$3).');setupMemo.bane=bane}}
+ setupMemo.key=memoKey;setupMemo.useP=useP;setupMemo.useS=useS;
  if(K.some(function(x){return x.types.indexOf('N')>=0}))add('s','<b>Night cards:</b> after your Buy phase you get a Night phase to play Night cards.');
  var cf=aK(['Candlestick Maker','Baker','Butcher','Footpad','Merchant Guild','Plaza','Ducat','Patron','Silk Merchant','Spices','Swashbuckler','Villain']).concat(aL(['Exploration','Pageant','Guildhall']));
  var vg=aK(['Lackeys','Acting Troupe','Patron','Silk Merchant','Recruiter','Sculptor']).concat(aL(['Exploration','Academy']));
@@ -489,7 +536,7 @@ function render(){K.sort(function(a,b){return num(a.cost)-num(b.cost)||a.name.lo
  if(dealNext&&!reducedMotion()){[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){el.classList.add('deal')})}
  if(!reducedMotion()&&!document.startViewTransition){(flipNames.length?flipNames:(flipName?[flipName]:[])).forEach(function(nm){var flipped=document.querySelector('.card[data-name="'+String(nm).replace(/"/g,'')+'"]');if(flipped)flipped.classList.add('flipin')})}
  dealNext=false;flipName='';flipNames=[];
- var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||2)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
+ var GN={p:'Piles to add',t:'Tokens, mats and player items',s:'Special setup and rules'};$('notes').innerHTML='<div class="hint">Scaled for '+($('players').value||4)+' players. Anything not listed here uses the standard Dominion setup.</div>'+['p','t','s'].map(function(k){var a=notes.filter(function(x){return x.c==k});return a.length?'<h3>'+GN[k]+'</h3><ul>'+a.map(function(x){return '<li>'+x.t+'</li>'}).join('')+'</ul>':''}).join('');
  $('info').textContent=K.length?((setName?'Standard set: '+setName+(setChanged?' (changed)':'')+' · ':'Seed '+cur+' · ')+(picked?picked+' · ':'')+'Villages '+cnt(K,'v')+' · Draw '+cnt(K,'d')+' · Trashers '+cnt(K,'t')+' · Attacks '+att(K)+' · +Buy '+cnt(K,'b')+' · Sets '+Object.keys(K.reduce(function(o,c){o[c.set]=1;return o},{})).length):'';
  showBans();save()}
 
@@ -514,7 +561,7 @@ function chooseSets(n){var pool=Object.keys(D),need=$('size').value*1,best=null,
 function applyRandomSets(n,noteId){var pick=chooseSets(n);if(!pick){$(noteId).textContent='Could not pick expansions.';return null}
  setChecks(pick);return pick}
 function clearJp(){$('jpnote').textContent=''}
-function showOpts(){var g=$('genre').value,bits=[($('players').value||2)+' players',g==='Surprise Me'&&picked?'Surprise Me: '+picked:g,$('size').value+' cards',$('lcount').value+($('lcount').value==='1'?' landscape':' landscapes')],extra=[];
+function showOpts(){var g=$('genre').value,bits=[($('players').value||4)+' players',g==='Surprise Me'&&picked?'Surprise Me: '+picked:g,$('size').value+' cards',$('lcount').value+($('lcount').value==='1'?' landscape':' landscapes')],extra=[];
  if($('minsets').value*1>1)extra.push('min '+$('minsets').value+' sets');
  if($('plat').value!=='auto')extra.push('Plat/Colony '+$('plat').value);
  if($('shel').value!=='auto')extra.push('Shelters '+$('shel').value);
@@ -548,21 +595,22 @@ function animateSwap(name,apply){
  var before={};[].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){before[el.getAttribute('data-name')]=el.getBoundingClientRect()});
  apply();
  [].forEach.call(document.querySelectorAll('#grid .card, #land .card'),function(el){var prev=before[el.getAttribute('data-name')],now=el.getBoundingClientRect();if(!prev)return;var dx=prev.left-now.left,dy=prev.top-now.top;if(dx||dy)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:320,easing:'ease'})})}
-function reroll(i,isL){rnd=mk(hash(cur+Math.random()));
+function reroll(i,isL){armUndo();rnd=mk(hash(cur+Math.random()));
  if(isL){if(!LS[i])return;var used=LS.map(function(l){return l.name}),lp=landPool().filter(function(l){return used.indexOf(l.name)<0&&l.kind==LS[i].kind});
   if(activeGenre()==='Quick Setup'&&LS[i].kind!='Way'&&LS[i].kind!='Ally'&&LS[i].kind!='Prophecy'&&LS[i].kind!='Trait'){var ways=landPool().filter(function(l){return l.kind=='Way'&&used.indexOf(l.name)<0});if(ways.length)lp=ways}
   if(activeGenre()==='Long Game'&&$('lcount').value*1>0&&sel().indexOf('Renaissance')>=0&&LS[i].kind!='Project'&&!LS.some(function(l,n){return n!=i&&l.kind=='Project'})){var proj=landPool().filter(function(l){return l.kind=='Project'&&used.indexOf(l.name)<0});if(proj.length)lp=proj}
-  if(lp.length){var prevL=currentKey(),next=sample(lp,1)[0];if(next.kind=='Trait'){next=Object.assign({},next);var tgt=traitTarget();if(tgt)next.note='on '+tgt.name}LS[i]=next;if(setName)setChanged=1;animateSwap(next.name,function(){showSwap(next.name);touchHist(prevL)})}return}
+  if(lp.length){var prevL=currentKey(),next=sample(lp,1)[0];if(next.kind=='Trait'){next=Object.assign({},next);var tgt=traitTarget();if(tgt)next.note='on '+tgt.name}LS[i]=next;if(setName)setChanged=1;animateSwap(next.name,function(){showSwap(next.name);touchHist(prevL);showUndo('Landscape rerolled.')})}return}
  var b=bestReplacement(i);
- if(b){var prevK=currentKey();delete locked[K[i].name];K[i]=b;syncLand();if(setName)setChanged=1;animateSwap(b.name,function(){showSwap(b.name);touchHist(prevK)})}
- else $('warn').textContent='No other card in the current pool can replace this one.'}
+ if(b){var prevK=currentKey();delete locked[K[i].name];K[i]=b;syncLand();if(setName)setChanged=1;animateSwap(b.name,function(){showSwap(b.name);touchHist(prevK);showUndo('Card rerolled.')})}
+ else {undoPack=null;$('warn').textContent='No other card in the current pool can replace this one.'}}
 function rerollAllLand(){if(!canRerollAllLand()){$('warn').textContent=LS.length?'No other landscape in the selected expansions can replace these.':'';return}
+ armUndo();
  rnd=mk(hash(cur+Math.random()));
  var avoid=LS.map(function(l){return l.name}),next=buildLand(optionalLand().length,avoid,LS.some(function(l){return l.kind=='Trait'}));
  var before=avoid.slice().sort().join('|'),after=next.map(function(l){return l.name}).sort().join('|');
  if(!next.length||before===after){$('warn').textContent='No other landscape in the selected expansions can replace these.';return}
  var prev=currentKey();LS=next;if(setName)setChanged=1;flipNames=next.map(function(l){return l.name});
- animateSwap(flipNames,function(){showSwap('');touchHist(prev)})}
+ animateSwap(flipNames,function(){showSwap('');touchHist(prev);showUndo('Landscapes rerolled.')})}
 var lastBan=null;
 var RULE_GROUPS={
 'Townsfolk (split)':['Town Crier','Blacksmith','Miller','Elder'],
@@ -614,15 +662,24 @@ function relatedFor(name){var out=(RULE_RELATED[name]||[]).slice();
  var entry=ruleEntry(name);if(entry&&/Loot/.test(entry.now||''))out=out.concat(LOOT);
  if(DOOM_CARDS.indexOf(name)>=0||name=='Fool'){}
  return out.filter(function(x,i){return out.indexOf(x)==i&&x!=name})}
-function openRules(name){var names=RULE_GROUPS[name]||[name.replace(/ \(split\)$/,'')];
+var sheetReturn=null;
+function openSheet(id){sheetReturn=document.activeElement;$(id).hidden=false;document.body.classList.add('rulock')}
+function trapSheet(e,id){if(e.key!=='Tab'||$(id).hidden)return;var nodes=[].slice.call($(id).querySelectorAll('button,select,a,input')).filter(function(el){return !el.disabled&&el.offsetParent!==null});if(!nodes.length)return;var first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+function bindSheet(id,close){var modal=$(id),sheet=modal.querySelector('.sheet'),start=0,dy=0;
+ modal.addEventListener('keydown',function(e){trapSheet(e,id)});
+ sheet.addEventListener('pointerdown',function(e){if(!e.target.classList.contains('grab')&&!(e.target.closest&&e.target.closest('.top')&&e.target.tagName!=='BUTTON'))return;start=e.clientY;dy=0;modal.classList.add('dragging');if(sheet.setPointerCapture)sheet.setPointerCapture(e.pointerId)});
+ sheet.addEventListener('pointermove',function(e){if(!modal.classList.contains('dragging'))return;dy=Math.max(0,e.clientY-start);sheet.style.transform='translateY('+dy+'px)'});
+ function endDrag(){if(!modal.classList.contains('dragging'))return;modal.classList.remove('dragging');sheet.style.transform='';if(dy>80)close();dy=0}
+ sheet.addEventListener('pointerup',endDrag);sheet.addEventListener('pointercancel',endDrag)}
+function openRules(name){if(!window.RULES){$('warn').textContent='Rules are still loading.';return}var names=RULE_GROUPS[name]||[name.replace(/ \(split\)$/,'')];
  rulesFocus=name;$('rtitle').textContent=names.length>1?name.replace(/ \(split\)$/,''):names[0];
  var html='<p class="src">Current rules are shown first. Earlier printings are noted only when the official rules changed. These notes summarize the official sources linked below.</p>';
  names.forEach(function(n){html+=ruleBlock(n)});
  var rel=[];names.forEach(function(n){relatedFor(n).forEach(function(r){if(rel.indexOf(r)<0)rel.push(r)})});
  if(RULE_GROUPS[name])relatedFor(name).forEach(function(r){if(rel.indexOf(r)<0)rel.push(r)});
  if(rel.length){html+='<h3>Related cards</h3><div class="rel">'+rel.map(function(r){return '<button class="s" type="button" data-rule="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div>'}
- $('rbody').innerHTML=html;$('rbody').scrollTop=0;$('rmodal').hidden=false;document.body.classList.add('rulock');$('rclose').focus()}
-function closeRules(){$('rmodal').hidden=true;document.body.classList.remove('rulock');rulesFocus=null}
+ $('rbody').innerHTML=html;$('rbody').scrollTop=0;openSheet('rmodal');$('rclose').focus()}
+function closeRules(){$('rmodal').hidden=true;document.body.classList.remove('rulock');rulesFocus=null;if(sheetReturn&&sheetReturn.focus)sheetReturn.focus();sheetReturn=null}
 $('rclose').addEventListener('click',closeRules);
 $('rmodal').addEventListener('click',function(e){if(e.target===$('rmodal'))closeRules();var b=e.target.closest?e.target.closest('[data-rule]'):null;if(b)openRules(b.getAttribute('data-rule'))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rmodal').hidden)closeRules()});
@@ -632,14 +689,19 @@ document.addEventListener('click',function(e){var t=e.target;if(t.getAttribute&&
  if(a=='rules'){openRules(t.getAttribute('data-n'));return}
  if(a=='more'){var m=t.parentNode;m.className=m.className.indexOf('open')>=0?'menu':'menu open';return}
  if(a=='re')reroll(i,l);else if(a=='lock'){var n=K[i].name;locked[n]?delete locked[n]:locked[n]=1;render()}
- else if(a=='ban'){var c=(l?LS:K)[i];lastBan={banned:Object.assign({},banned),snap:snapshot()};banned[c.name]=1;$('banmsg').textContent='Banned '+c.name+'.';$('banbar').className='on';save();reroll(i,l)}});
+ else if(a=='ban'){var c=(l?LS:K)[i];armUndo();undoHold=true;lastBan={banned:Object.assign({},banned),snap:snapshot()};banned[c.name]=1;$('banmsg').textContent='Banned '+c.name+'.';$('banbar').className='on';save();reroll(i,l);undoHold=false;showUndo('Banned '+c.name+'.')}});
 var NL=String.fromCharCode(10);
 function txt(){return 'Dominion kingdom ('+(setName?'standard set '+setName+(setChanged?', changed':''):'seed '+cur)+')'+NL+K.map(function(c){return '- '+c.name+' ($'+c.cost+', '+c.set+')'}).join(NL)+(LS.length?NL+'Landscapes:'+NL+LS.map(function(c){return '- '+c.name+' ['+c.kind+']'+(c.note?' '+c.note:'')}).join(NL):'')+NL+'Setup:'+NL+notes.map(function(x){return x.t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')}).join(NL)}
 var toastTimer=0;
-function flashCopy(btn,msg){var ico=btn.querySelector('.ico');btn.classList.add('copied');if(ico)ico.textContent='✓';
- clearTimeout(btn.copyTimer);btn.copyTimer=setTimeout(function(){btn.classList.remove('copied');if(ico)ico.innerHTML='&#10697;'},2000);
- var t=$('toastmsg');t.textContent=msg;t.classList.add('on');
- clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on')},2000)}
+function hideToast(){var t=$('toastmsg');t.classList.remove('on');t.style.pointerEvents='none';$('toastundo').hidden=true}
+function flashCopy(btn,msg){var ico=btn&&btn.querySelector('.ico');if(btn){btn.classList.add('copied');if(ico)ico.textContent='✓';
+ clearTimeout(btn.copyTimer);btn.copyTimer=setTimeout(function(){btn.classList.remove('copied');if(ico)ico.innerHTML='&#10697;'},2000)}
+ $('toasttext').textContent=msg;$('toastundo').hidden=true;var t=$('toastmsg');t.classList.add('on');t.style.pointerEvents='none';
+ clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,2000)}
+var undoPack=null,undoHold=false;
+function armUndo(){if(undoHold||!K.length)return;undoPack={snap:cloneSnap(snapshot()),banned:Object.assign({},banned),H:cloneSnap(H),activeHist:activeHist,lastBan:lastBan,banbar:$('banbar').className,banmsg:$('banmsg').textContent}}
+function showUndo(msg){if(!undoPack)return;$('toasttext').textContent=msg;$('toastundo').hidden=false;var t=$('toastmsg');t.classList.add('on');t.style.pointerEvents='auto';clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,6000)}
+function undoLast(){if(!undoPack)return;banned=undoPack.banned;H=undoPack.H;activeHist=undoPack.activeHist;lastBan=undoPack.lastBan;$('banbar').className=undoPack.banbar||'';$('banmsg').textContent=undoPack.banmsg||'';restore(undoPack.snap);undoPack=null;hideToast();save();showH();showBans();showS()}
 function copy(s,msg,btn){function ok(){flashCopy(btn,msg)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy:',s)})}else prompt('Copy:',s)}
 var H=[],S=[],activeHist=null,saveSeq=1;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -677,8 +739,10 @@ $('go').addEventListener('click',function(){clearJp();gen()});
 $('rerolland').addEventListener('click',rerollAllLand);
 $('all').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=true});clearJp();showSets();save()});
 $('none').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.sc'),function(c){c.checked=false});clearJp();showSets();save()});
-$('jpplayers').addEventListener('change',function(){$('players').value=$('jpplayers').value;showOpts();save()});
-$('players').addEventListener('change',function(){$('jpplayers').value=$('players').value;save()});
+function refreshPlayers(){$('jpplayers').value=$('players').value;showOpts();if(K.length){setup();render();var h=findHist(activeHist)||matchHist();if(h){h.snap=cloneSnap(snapshot());h.players=$('players').value;activeHist=h.id;showH()}}save()}
+$('jpplayers').addEventListener('change',function(){$('players').value=$('jpplayers').value;refreshPlayers()});
+$('players').addEventListener('change',refreshPlayers);
+$('toastundo').addEventListener('click',undoLast);
 $('jpcount').addEventListener('change',save);
 $('rcount').addEventListener('change',save);
 $('randsets').addEventListener('click',function(){var pick=applyRandomSets($('rcount').value*1,'randnote');if(!pick)return;save();$('randnote').textContent='Random sets: '+alphaSets(pick).join(', ')+'. Other settings were left unchanged.'});
@@ -710,8 +774,8 @@ function runJust(){
   save();openJust();return}
  $('jpnote').textContent='Just Play chose '+alphaSets(pick).join(', ')+' · '+$('genre').value+' · '+LS.length+(LS.length===1?' landscape':' landscapes')+' · '+$('players').value+' players. Kingdom uses '+alphaSets(Object.keys(used)).join(', ')+'.';
  save();$('info').scrollIntoView({block:'start'})}
-function openJust(){$('jmodal').hidden=false;$('jclose').focus()}
-function closeJust(){$('jmodal').hidden=true;$('dice').focus()}
+function openJust(){openSheet('jmodal');$('jclose').focus()}
+function closeJust(){$('jmodal').hidden=true;document.body.classList.remove('rulock');$('dice').focus()}
 $('dice').addEventListener('click',openJust);
 $('jclose').addEventListener('click',closeJust);
 $('jmodal').addEventListener('click',function(e){if(e.target===$('jmodal'))closeJust()});
@@ -742,6 +806,10 @@ $('jumpnotes').addEventListener('click',function(e){e.preventDefault();scrollNot
 $('genre').addEventListener('change',function(){picked='';showG();showOpts()});
 window.addEventListener('hashchange',openHash);
 $('stdset').innerHTML=stdExpansions().map(function(s){return '<option>'+s+'</option>'}).join('');showStd();$('stdset').addEventListener('change',showStd);$('stdlist').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-std]'):null;if(b)loadStd(+b.getAttribute('data-std'))});
+bindSheet('rmodal',closeRules);bindSheet('jmodal',closeJust);
+var nativeSwitch='switch' in document.createElement('input');[].forEach.call(document.querySelectorAll('input[switch]'),function(el){if(nativeSwitch)el.classList.remove('sw');else el.classList.add('sw')});
+if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()'))){window.addEventListener('scroll',function(){document.querySelector('header.hero').classList.toggle('compact',window.scrollY>24)},{passive:true})}
+if(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('standalone');
 var wakeLock=null;
 function keepAwake(){if(!navigator.wakeLock||document.visibilityState!='visible')return;navigator.wakeLock.request('screen').then(function(lock){wakeLock=lock;lock.addEventListener('release',function(){if(wakeLock===lock)wakeLock=null})},function(){})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')keepAwake()});
