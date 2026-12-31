@@ -1167,8 +1167,12 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
   animation-delay: calc(var(--n, 0) * 45ms);
   transform-origin: center;
 }
+.card.flipout-fwd {
+  animation: flipout-fwd 0.16s ease-in forwards;
+  transform-origin: center;
+}
 .card.flipin {
-  animation: flipin 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: flipin 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: center;
 }
 .card.flipout-back {
@@ -1183,8 +1187,12 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
   from { opacity: 0; transform: translateY(22px) rotateY(72deg) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
+@keyframes flipout-fwd {
+  0% { transform: perspective(700px) rotateY(0deg) scale(1); opacity: 1; }
+  100% { transform: perspective(700px) rotateY(-88deg) scale(0.96); opacity: 0.28; }
+}
 @keyframes flipin {
-  0% { transform: perspective(700px) rotateY(88deg) scale(0.96); opacity: 0.3; }
+  0% { transform: perspective(700px) rotateY(88deg) scale(0.96); opacity: 0.28; }
   100% { transform: perspective(700px) rotateY(0deg) scale(1); opacity: 1; }
 }
 @keyframes flipout-back {
@@ -2555,7 +2563,7 @@ button.s.danger {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .card.deal, .card.flipin, .card.flipout-back, .card.flipback, #dice.tumble svg, button, .card, .modal, .modal .sheet, .chev, .cc-bar, #toastmsg, #toastmsg .toast-pill {
+  .card.deal, .card.flipout-fwd, .card.flipin, .card.flipout-back, .card.flipback, #dice.tumble svg, button, .card, .modal, .modal .sheet, .chev, .cc-bar, #toastmsg, #toastmsg .toast-pill {
     animation: none !important;
     transition: none !important;
   }

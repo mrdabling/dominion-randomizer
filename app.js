@@ -1380,31 +1380,68 @@
     render();
     showWarn(issues(K).join(' '));
   }
-  function animateSwap(name, apply) {
-    if (reducedMotion()) { apply(); return; }
-    var before = {};
-    [].forEach.call(document.querySelectorAll('#grid .card, #land .card'), function (el) {
-      before[el.getAttribute('data-name')] = el.getBoundingClientRect();
-    });
-    apply();
-    [].forEach.call(document.querySelectorAll('#grid .card, #land .card'), function (el) {
-      var prev = before[el.getAttribute('data-name')], now = el.getBoundingClientRect();
-      if (!prev || !el.animate) return;
-      var dx = prev.left - now.left, dy = prev.top - now.top;
-      if (dx || dy) {
-        el.animate(
-          [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
-          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-      }
-    });
+  var pendingSwapTimer = 0, pendingSwapFlush = null;
+  function flushPendingSwap() {
+    if (!pendingSwapTimer) return;
+    clearTimeout(pendingSwapTimer);
+    pendingSwapTimer = 0;
+    var fn = pendingSwapFlush;
+    pendingSwapFlush = null;
+    if (fn) fn();
   }
 
-  function reroll(i, isL) {
+  function animateSwap(name, apply, outgoing, reverse) {
+    flushPendingSwap();
+    if (reducedMotion()) { apply(); return; }
+
+    function runFlipAndGlide() {
+      pendingSwapTimer = 0;
+      pendingSwapFlush = null;
+      var before = {};
+      [].forEach.call(document.querySelectorAll('#grid .card, #land .card'), function (el) {
+        before[el.getAttribute('data-name')] = el.getBoundingClientRect();
+      });
+      apply();
+      [].forEach.call(document.querySelectorAll('#grid .card, #land .card'), function (el) {
+        var prev = before[el.getAttribute('data-name')], now = el.getBoundingClientRect();
+        if (!prev || !el.animate) return;
+        var dx = prev.left - now.left, dy = prev.top - now.top;
+        if (dx || dy) {
+          el.animate(
+            [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
+            { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
+      });
+    }
+
+    var outList = !outgoing ? [] : (Array.isArray(outgoing) ? outgoing : [outgoing]);
+    var outEls = outList.map(function (nm) {
+      return document.querySelector('.card[data-name="' + String(nm).replace(/"/g, '') + '"]');
+    }).filter(Boolean);
+
+    if (!outEls.length) {
+      runFlipAndGlide();
+      return;
+    }
+
+    var outCls = reverse ? 'flipout-back' : 'flipout-fwd';
+    outEls.forEach(function (el) {
+      el.classList.remove('flipin', 'flipback', 'flipout-fwd', 'flipout-back', 'deal');
+      void el.offsetWidth;
+      el.classList.add(outCls);
+    });
+    pendingSwapFlush = runFlipAndGlide;
+    pendingSwapTimer = setTimeout(runFlipAndGlide, 155);
+  }
+
+  function reroll(i, isL, undoMsg) {
+    flushPendingSwap();
     armUndo();
     rnd = mk(hash(cur + Math.random()));
     if (isL) {
-      if (!LS[i]) return;
+      if (!LS[i]) return false;
+      var oldLandName = LS[i].name;
       var used = LS.map(function (l) { return l.name; });
       var lp = landPool().filter(function (l) { return used.indexOf(l.name) < 0 && l.kind == LS[i].kind; });
       if (activeGenre() === 'Quick Setup' && LS[i].kind != 'Way' && LS[i].kind != 'Ally' && LS[i].kind != 'Prophecy' && LS[i].kind != 'Trait') {
@@ -1424,29 +1461,35 @@
         }
         LS[i] = next;
         if (setName) setChanged = 1;
-        animateSwap(next.name, function () { showSwap(next.name); touchHist(prevL); showUndo('Landscape rerolled.'); });
+        animateSwap(next.name, function () { showSwap(next.name); touchHist(prevL); showUndo(undoMsg || 'Landscape rerolled.'); }, [oldLandName], false);
+        return true;
       }
-      return;
+      return false;
     }
     var b = bestReplacement(i);
     if (b) {
       var prevK = currentKey();
-      delete locked[K[i].name];
+      var oldCardName = K[i].name;
+      delete locked[oldCardName];
       K[i] = b;
       syncLand();
       if (setName) setChanged = 1;
-      animateSwap(b.name, function () { showSwap(b.name); touchHist(prevK); showUndo('Card rerolled.'); });
+      animateSwap(b.name, function () { showSwap(b.name); touchHist(prevK); showUndo(undoMsg || 'Card rerolled.'); }, [oldCardName], false);
+      return true;
     } else {
       undoPack = null;
       showWarn('No other card in the current pool can replace this one.');
+      return false;
     }
   }
 
   function swapSlot(i, isL, replacement) {
+    flushPendingSwap();
     armUndo();
     var prev = currentKey();
     if (isL) {
       if (!LS[i] || !replacement) return;
+      var oldL = LS[i].name;
       var next = Object.assign({}, replacement);
       if (next.kind === 'Trait') {
         var tgt = traitTarget();
@@ -1454,18 +1497,20 @@
       }
       LS[i] = next;
       if (setName) setChanged = 1;
-      animateSwap(next.name, function () { showSwap(next.name); touchHist(prev); showUndo('Swapped in ' + next.name + '.'); });
+      animateSwap(next.name, function () { showSwap(next.name); touchHist(prev); showUndo('Swapped in ' + next.name + '.'); }, [oldL], false);
       return;
     }
     if (!K[i] || !replacement) return;
-    delete locked[K[i].name];
+    var oldC = K[i].name;
+    delete locked[oldC];
     K[i] = replacement;
     syncLand();
     if (setName) setChanged = 1;
-    animateSwap(replacement.name, function () { showSwap(replacement.name); touchHist(prev); showUndo('Swapped in ' + replacement.name + '.'); });
+    animateSwap(replacement.name, function () { showSwap(replacement.name); touchHist(prev); showUndo('Swapped in ' + replacement.name + '.'); }, [oldC], false);
   }
 
   function rerollAllLand() {
+    flushPendingSwap();
     if (!canRerollAllLand()) {
       showWarn(LS.length ? 'No other landscape in the selected expansions can replace these.' : '');
       return;
@@ -1482,8 +1527,8 @@
     var prev = currentKey();
     LS = next;
     if (setName) setChanged = 1;
-    flipNames = next.map(function (l) { return l.name; });
-    animateSwap(flipNames, function () { showSwap(''); touchHist(prev); showUndo('Landscapes rerolled.'); });
+    var nextNames = next.map(function (l) { return l.name; });
+    animateSwap(nextNames, function () { flipNames = nextNames.slice(); showSwap(''); touchHist(prev); showUndo('Landscapes rerolled.'); }, avoid, false);
   }
 
   /* ---- Rules Sheet + Back Stack + Fixed symHtml ---- */
@@ -2375,6 +2420,7 @@
     toastTimer = setTimeout(hideToast, 6000);
   }
   function animateUndoRestore(snap, applyFn) {
+    flushPendingSwap();
     if (!snap || reducedMotion()) { applyFn(); return; }
     var curMap = {}, curNotes = {};
     K.forEach(function (c) { curMap[canon(c.name)] = 1; });
@@ -2399,28 +2445,11 @@
       if (!snapMap[l.name] || snapNotes[l.name] !== (l.note || '')) outgoing.push(l.name);
     });
 
-    function runPhase2() {
-      animateSwap(returning, function () {
-        flipNames = returning.slice();
-        flipBack = true;
-        applyFn();
-      });
-    }
-
-    var outEls = outgoing.map(function (nm) {
-      return document.querySelector('.card[data-name="' + String(nm).replace(/"/g, '') + '"]');
-    }).filter(Boolean);
-
-    if (!outEls.length) {
-      runPhase2();
-      return;
-    }
-    outEls.forEach(function (el) {
-      el.classList.remove('flipin', 'flipback', 'deal');
-      void el.offsetWidth;
-      el.classList.add('flipout-back');
-    });
-    setTimeout(runPhase2, 155);
+    animateSwap(returning, function () {
+      flipNames = returning.slice();
+      flipBack = true;
+      applyFn();
+    }, outgoing, true);
   }
 
   function undoLast() {
@@ -3336,9 +3365,9 @@
         $('banmsg').textContent = 'Banned ' + c.name + '.';
         $('banbar').className = 'on';
         save();
-        reroll(i, l);
+        var replaced = reroll(i, l, 'Banned ' + c.name + '.');
         undoHold = false;
-        showUndo('Banned ' + c.name + '.');
+        if (!replaced) showUndo('Banned ' + c.name + '.');
       }
       return;
     }
