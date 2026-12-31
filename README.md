@@ -18,7 +18,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 1. Open Expansions and tick the sets you own. The panel starts collapsed and shows how many sets are selected. Random sets stays at the top of that panel. The expansion checkboxes are listed alphabetically.
 2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
 3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside Just Play. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
-4. Tap a card to open its rules, or use the buttons on that card if you want a different one.
+4. Tap a card to open its rules, or use the buttons on that card if you want a different one. After a kingdom is dealt, Cost and Expansion sort only the kingdom cards on screen. Cost goes from low to high. Cards that cost coins or a Potion come before cards that cost Debt. Within the same coin cost, cards without a Potion come before cards that also need a Potion. Expansion groups cards by expansion in alphabetical order, then uses that same cost order. Name breaks any remaining tie. The chosen sort is remembered. Landscape cards are not sorted. Sorting does not change the kingdom, seed, share link, History, Saved, or copy text.
 5. Or tap Just Play beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. Just Play ignores the expansions ticked on the page. The dice tumbles, then Just Play randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom. Warnings use the Options settings after Just Play finishes.
 6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
 7. Open Standard sets, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks. The panel starts collapsed. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and the setup details the rulebook specifies. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match it. Your player count stays the same.
@@ -102,7 +102,7 @@ On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The
 
 ## Setup checklist
 
-Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, Save, Banned cards, the setup checklist, and the jump links stay hidden. After a kingdom exists, Cards, Setup, and History jump to those sections. Jump to setup checklist only scrolls to that list. It does not generate a kingdom or change the seed. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
+Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, Save, Banned cards, the setup checklist, and the sort control stay hidden. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
 
 ## Run it locally
 
