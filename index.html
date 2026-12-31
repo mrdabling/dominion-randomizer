@@ -66,23 +66,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="navbar" id="navbar" aria-hidden="true">
+  <div class="navbar" id="navbar">
     <div class="navbar-inner">
-      <div class="navbar-title">Dominion Randomizer</div>
-      <button type="button" class="navbar-act" id="navsearch" aria-label="Search card rules" title="Search cards">
+      <button type="button" class="icon-btn" id="themequick" aria-label="Switch theme" title="Appearance: Auto"></button>
+      <div class="navbar-title" id="navtitle" aria-hidden="true">Dominion Randomizer</div>
+      <button type="button" class="icon-btn" id="opensearch" aria-label="Search card rules" title="Search card rules">
         <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
     </div>
   </div>
 
   <header class="hero">
-    <div class="hero-bar">
-      <button type="button" class="icon-btn" id="themequick" aria-label="Switch theme" title="Appearance: Auto"></button>
-      <div class="crest"><span class="line"></span><span class="dia"></span><span class="line r"></span></div>
-      <button type="button" class="icon-btn" id="opensearch" aria-label="Search card rules" title="Search card rules">
-        <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      </button>
-    </div>
+    <div class="crest" aria-hidden="true"><span class="line"></span><span class="dia"></span><span class="line r"></span></div>
     <h1>Dominion Randomizer</h1>
     <div class="eyebrow">A kingdom for the table</div>
   </header>
@@ -104,11 +99,12 @@
       <h3>How to use it</h3>
       <ol>
         <li>Open <b>Expansions</b> and tap the sets you want to play with. You can save a favorite subset as <b>My Collection</b> to quickly re-select it later.</li>
-        <li>Open <b>Options</b> to pick player count, a genre, kingdom size, landscapes, theme, and filters.</li>
+        <li>Open <b>Options</b> to pick player count, a genre, kingdom size, landscapes, and filters. Tap the button in the top-left corner anytime to switch Auto, Light, or Dark mode.</li>
         <li>Tap <b>Generate Kingdom</b>. Each press uses a new random seed unless you typed a seed in Options.</li>
         <li>Tap any card to open its official rules, FAQ, and errata. Use <b>Reroll</b> to swap it, tap the <b>Lock</b> icon to keep it across generates, or tap <b>More</b> to swap it for a specific card or ban it.</li>
         <li>Tap <b>Just Play</b> beside Generate Kingdom to randomly choose expansions, a genre, and 0–2 landscapes in one go.</li>
         <li>Use the magnifying glass at the top to search any card's rules mid-game.</li>
+        <li>Open <b>Scoreboard</b> to track wins and running VP totals separately for each gaming party, and use <b>Backup &amp; Data</b> at the bottom to save a backup to iCloud Drive or Files.</li>
         <li>Open <b>Standard sets</b> at the bottom to load official recommended kingdoms from the rulebooks.</li>
       </ol>
       <h3>Card controls</h3>
@@ -255,16 +251,6 @@
       </div>
 
       <div class="opt">
-        <b><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Appearance</b>
-        <div class="seg full" id="themeseg" role="group" aria-label="Appearance theme">
-          <button type="button" data-theme-opt="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-theme-opt="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-opt="dark" aria-pressed="false">Dark</button>
-        </div>
-        <div class="hint">Follows your iPhone appearance by default, or lock Light/Dark for dim game rooms.</div>
-      </div>
-
-      <div class="opt">
         <b><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/></svg> Seed</b>
         <input type="text" id="seed" placeholder="random" autocomplete="off" autocapitalize="none" spellcheck="false">
         <button class="s" id="replayseed" type="button">Replay this seed</button>
@@ -317,6 +303,10 @@
       <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20l-2-10-4.5 4L12 5l-3.5 7L4 8l-2 10z"/></svg></span>
       Who goes first?
     </button>
+    <button class="s" id="scorebtn" type="button">
+      <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
+      Scoreboard
+    </button>
   </div>
 
   <canvas id="confetti" hidden></canvas>
@@ -343,6 +333,19 @@
       <div class="hint">The setup checklist appears after a kingdom is generated.</div>
     </div>
   </div>
+
+  <button type="button" id="scorebar">
+    <span class="sum-ico" aria-hidden="true">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+    </span>
+    <div class="sumlabel">
+      <span class="sumtitle">Scoreboard</span>
+      <div id="scoresum" class="hint">Track wins &amp; running totals by party</div>
+    </div>
+    <span class="chev-r" aria-hidden="true">
+      <svg class="svg-ico sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </span>
+  </button>
 
   <details id="histbox">
     <summary>
@@ -387,6 +390,37 @@
     <div class="hint">Recommended kingdoms from the current rulebooks. Loading a set selects the expansions it uses. Your player count stays the same.</div>
     <label id="stdpick">Expansion<select id="stdset"></select></label>
     <div id="stdlist"></div>
+  </details>
+
+  <details id="backupbox">
+    <summary>
+      <span class="sum-ico" aria-hidden="true">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </span>
+      <div class="sumlabel">
+        <span class="sumtitle">Backup &amp; Data</span>
+        <div id="backupsum" class="hint">Protected on device</div>
+      </div>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="backup-panel">
+      <div class="backup-status">
+        <span class="backup-dot" id="backupdot" aria-hidden="true"></span>
+        <span id="backupinfo">Saving automatically to on-device storage + IndexedDB backup.</span>
+      </div>
+      <div class="backup-btns">
+        <button class="s" id="exportdata" type="button">
+          <svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+          Export Backup
+        </button>
+        <button class="s" id="importdata" type="button">
+          <svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7 10l5 5 5-5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+          Import Backup
+        </button>
+      </div>
+      <input type="file" id="importfile" accept=".json,application/json" hidden>
+      <div class="hint" style="margin-top:0">Your parties, scores, saved kingdoms, bans, and collection are mirrored in IndexedDB and persistent storage on iPhone. Tap <b>Export Backup</b> to save a copy to iCloud Drive or Files so switching devices never loses your data.</div>
+    </div>
   </details>
 
   <!-- Rules Sheet -->
@@ -491,6 +525,72 @@
           <button class="s" id="bmreturn" type="button" hidden>Return all to bottom</button>
         </div>
         <div id="bmbought" class="bm-bought"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scoreboard Sheet -->
+  <div id="scoremodal" class="modal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sctitle">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="top">
+        <div class="top-left"><b id="sctitle">Scoreboard</b></div>
+        <button class="s sheet-close" id="scclose" type="button" aria-label="Close scoreboard">Close</button>
+      </div>
+      <div class="sc-body">
+        <div class="sc-partybar">
+          <select id="partysel" aria-label="Select gaming party"></select>
+          <button class="s" id="partynew" type="button">+ Party</button>
+          <button class="s" id="partyedit" type="button">Edit</button>
+        </div>
+
+        <div id="sceditor" class="sc-editor" hidden>
+          <div class="sc-ed-row">
+            <input type="text" id="partyname" maxlength="32" placeholder="Party name" aria-label="Party name">
+          </div>
+          <div class="hint" style="margin-top:0">Players in this party (tap names to edit):</div>
+          <div id="scroster" class="sc-roster"></div>
+          <div class="sc-ed-row">
+            <input type="text" id="addplayerin" maxlength="24" placeholder="Add player name…" aria-label="Add player name">
+            <button class="s" id="addplayerbtn" type="button">Add</button>
+          </div>
+          <div class="sc-ed-foot">
+            <button class="s danger" id="partydelete" type="button">Delete party</button>
+            <button class="s" id="partydone" type="button">Done</button>
+          </div>
+        </div>
+
+        <button id="scnewbtn" type="button">+ Log Game Result</button>
+
+        <div id="scform" class="sc-form" hidden>
+          <div class="sc-form-head">
+            <b>Log Game Result</b>
+            <span id="scformctx" class="sc-form-ctx"></span>
+          </div>
+          <div class="hint" style="margin-top:0">Enter VP scores (optional) and tap the crown to pick winner(s). Uncheck anyone sitting out.</div>
+          <div id="scformrows" class="sc-form-rows"></div>
+          <input type="text" id="scnote" class="sc-form-note" maxlength="60" placeholder="Optional note (e.g. Colony game, 3-pile end)" aria-label="Game note">
+          <div class="sc-form-acts">
+            <button id="scsave" type="button">Save Result</button>
+            <button class="s" id="sccancel" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div class="sc-sec-head">
+          <h3>Running Totals</h3>
+          <span id="scmeta" class="sc-sec-meta"></span>
+        </div>
+        <div id="scboard" class="sc-board"></div>
+
+        <div class="sc-sec-head" id="scloghead">
+          <h3>Recent Games</h3>
+        </div>
+        <div id="sclog" class="sc-matches"></div>
+
+        <div class="sc-backup-bar">
+          <span id="scbackuptxt">Saved on device</span>
+          <button class="s" id="scbackupbtn" type="button">Backup</button>
+        </div>
       </div>
     </div>
   </div>

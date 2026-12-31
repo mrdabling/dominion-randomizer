@@ -10,20 +10,21 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
 - Builds a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count—automatically picking special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, Approaching Army, and an interactive in-app **Black Market** deck) with 1-tap rerolls.
 - Shows a **Kingdom DNA** summary card with stat pills, a `$2–$6+` cost-curve bar, and a 1-tap copyable seed.
-- Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, **Who goes first?** picker, **Avoid recent cards** filter, grouped **Expansion** sort headers, and Light / Dark / Auto appearance switcher.
-- Saves the current kingdom and settings in the browser, and can copy or share a link.
+- Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, **Who goes first?** picker, **Avoid recent cards** filter, grouped **Expansion** sort headers, and a top-left Light / Dark / Auto appearance switcher.
+- Includes a party-based **Scoreboard** that tracks wins, win rates, running VP totals/averages, and recent games separately for each gaming group.
+- Saves data automatically to both `localStorage` and an **IndexedDB** mirror with persistent storage, plus 1-tap **Export / Import Backup** (via the iOS Share Sheet straight to iCloud Drive / Files).
 - Deals a new kingdom in one card at a time, flips a rerolled card, and keeps the screen awake while the page is open. If the phone asks for reduced motion, those animations stay off.
 - Loads the recommended kingdoms printed in the current rulebooks, including first games.
 
 ## How to use it
 
 1. Open **Expansions** and tap the sets you own. You can save a favorite subset as **My Collection** to re-select it in one tap.
-2. Open **Options** to choose players, a genre, kingdom size, landscapes, appearance (Auto / Light / Dark), and filters (including **Avoid recent cards**).
+2. Open **Options** to choose players, a genre, kingdom size, landscapes, and filters (including **Avoid recent cards**). Tap the top-left button anytime to switch between Auto, Light, and Dark mode.
 3. Press **Generate Kingdom**. On a phone, that button stays at the bottom of the screen, beside **Just Play**. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
 4. Tap any card to open its official rules (including tabbed cards for split piles, Knights, and Castles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen—**Expansion** groups cards under box headers with divider color dots and pile counts for fast box setup and teardown.
 5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (1 to 17), then press Just Play.
-6. Use the magnifying glass button at the top to search any card's rules mid-game, or tap **Who goes first?** to roll the starting player.
-7. Open **Standard sets**, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks.
+6. Use the magnifying glass button at the top to search any card's rules mid-game, tap **Who goes first?** to roll the starting player, or open **Scoreboard** to log wins and VP scores by party.
+7. Open **Standard sets** or **Backup & Data** at the bottom of the page to browse rulebook kingdoms or export/import a JSON backup to iCloud Drive or Files.
 
 Card buttons:
 
