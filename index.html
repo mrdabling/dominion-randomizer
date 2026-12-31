@@ -124,7 +124,7 @@
         <li><b>Farm</b> is the current name of the Intrigue card formerly called Harem.</li>
         <li>The <b>Kingdom DNA</b> card above the grid shows the genre, tap-to-copy seed, a cost-curve bar ($2–$6+), and counts for Villages, Draw, Trashers, Attacks, and +Buy.</li>
         <li><b>Cost / Expansion</b> sorts only the kingdom cards on screen—<b>Expansion</b> groups them under box headers to make pulling and putting away piles fast.</li>
-        <li>The <b>Setup checklist</b> lists every extra pile, token, mat, and special rule needed, and auto-picks special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, Approaching Army, and an interactive <b>Black Market</b> deck) with 1-tap rerolls.</li>
+        <li>The <b>Setup checklist</b> lists every extra pile, token, mat, and special rule needed, and auto-picks special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, and Approaching Army) with 1-tap rerolls.</li>
         <li><b>History</b> keeps the last 10 kingdoms and tracks rerolls. <b>Save</b> stores a named copy permanently until you delete it.</li>
       </ul>
     </div>
@@ -155,7 +155,7 @@
     <div class="collection-box">
       <div class="collection-head">
         <b>My Collection</b>
-        <span id="colstatus" class="collection-status">Using all 17 expansions</span>
+        <span id="colstatus" class="collection-status">Using all 16 expansions</span>
       </div>
       <div class="collection-btns">
         <button class="s" id="savecol" type="button">Save ticks as My Collection</button>
@@ -500,31 +500,6 @@
         <div class="fp-players" id="fplist"></div>
         <div class="fp-result" id="fpresult" aria-live="polite"></div>
         <button id="fpgo" type="button">Pick First Player</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Black Market Deck Sheet -->
-  <div id="bmmodal" class="modal" aria-hidden="true">
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bmtitle">
-      <div class="grab" aria-hidden="true"></div>
-      <div class="top">
-        <div class="top-left"><b id="bmtitle">Black Market Deck</b></div>
-        <button class="s sheet-close" id="bmclose" type="button" aria-label="Close Black Market deck">Close</button>
-      </div>
-      <div class="bm-body">
-        <div class="bm-bar">
-          <span id="bmcount" class="bm-count"></span>
-          <div class="bm-top-acts">
-            <button class="s" id="bmnew" type="button">New deck</button>
-          </div>
-        </div>
-        <div id="bmhand" class="bm-hand"></div>
-        <div class="bm-acts">
-          <button id="bmdraw" type="button">Draw 3 cards</button>
-          <button class="s" id="bmreturn" type="button" hidden>Return all to bottom</button>
-        </div>
-        <div id="bmbought" class="bm-bought"></div>
       </div>
     </div>
   </div>

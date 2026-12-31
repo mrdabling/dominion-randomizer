@@ -96,7 +96,6 @@
   }
   function canon(n) {
     if (n === 'Harem') return 'Farm';
-    if (n === 'Sauna' || n === 'Avanto') return 'Sauna/Avanto';
     return n;
   }
   function isAtk(c) {
@@ -234,7 +233,7 @@
   var cur = '', setName = '', setChanged = 0, setPin = null, setupPicks = {};
   var kSort = 'cost';
   var themePref = 'auto';
-  var myCollection = null; // null = all 17 expansions, or saved preset subset
+  var myCollection = null; // null = all 16 expansions, or saved preset subset
   var minSetsReq = 1; // internal minimum-expansions requirement (used by Just Play)
   var playerNames = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'];
   var parties = [], activePartyId = '', matches = [];
@@ -722,16 +721,6 @@
       if (!listA.length && avoid.length) listA = unusedForSetup(function (x) { return isAtk(x); }, otherPickedNames(kind));
       return listA.length ? sample(listA, 1)[0].name : '';
     }
-    if (kind === 'bmDeck') {
-      var cand = unusedForSetup(function () { return true; }, otherPickedNames('bmDeck'));
-      if (cand.length < 15) {
-        var allUnused = cards.filter(function (x) {
-          return !K.some(function (k) { return k.name === x.name; }) && x.name.indexOf('(split)') < 0 && x.name.indexOf('/') < 0 && !banned[x.name];
-        });
-        cand = allUnused;
-      }
-      return sample(cand, Math.min(20, cand.length)).map(function (c) { return c.name; });
-    }
     return pickFrom([]);
   }
 
@@ -740,10 +729,6 @@
     var next = rollSpecialPick(kind, true);
     if (!next || (Array.isArray(next) && !next.length)) return;
     setupPicks[kind] = next;
-    if (kind === 'bmDeck') {
-      setupPicks.bmHand = [];
-      setupPicks.bmBought = [];
-    }
     var prevKey = currentKey();
     setup();
     renderChecklist();
@@ -809,7 +794,6 @@
       var b = x.name.replace(' (split)', '');
       add('p', '<b>' + b + ' pile (Allies):</b> 16 cards, 4 each of ' + ALS[b] + ', in that order with the cheapest on top.');
     });
-    if (inK('Sauna/Avanto')) add('p', '<b>Sauna/Avanto:</b> one split pile, 5 Saunas on top and 5 Avantos underneath.');
 
     if (inK('Ferryman')) {
       if (!setupPicks.ferry || K.some(function (k) { return k.name === setupPicks.ferry; })) {
@@ -859,20 +843,6 @@
 
     var hl = aK(Object.keys(HL));
     if (hl.length) add('s', '<b>Heirlooms:</b> each of the ' + pl + ' players swaps one starting Copper for: ' + hl.map(function (x) { return HL[x] + ' (' + x + ')'; }).join(', ') + '.');
-
-    if (inK('Black Market')) {
-      if (!setupPicks.bmDeck || !setupPicks.bmDeck.length) {
-        setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
-        setupPicks.bmHand = [];
-        setupPicks.bmBought = [];
-      }
-      var bmTotal = setupPicks.bmDeck.length + (setupPicks.bmHand ? setupPicks.bmHand.length : 0);
-      add('s', '<b>Black Market:</b> ' + bmTotal + '-card deck ready to draw from in-app. <span class="setup-ctl"><button type="button" class="s bm-open-btn" data-open-bm="1">Open Black Market deck</button></span>');
-    } else {
-      delete setupPicks.bmDeck;
-      delete setupPicks.bmHand;
-      delete setupPicks.bmBought;
-    }
 
     if (inK('Young Witch')) {
       if (!setupPicks.bane || K.some(function (k) { return k.name === setupPicks.bane; })) {
@@ -1905,98 +1875,6 @@
     tick();
   }
 
-  /* ---- Black Market Deck Sheet ---- */
-  function ensureBmDeck() {
-    if (!setupPicks.bmDeck || (!setupPicks.bmDeck.length && !(setupPicks.bmHand && setupPicks.bmHand.length))) {
-      rnd = mk(hash((cur || 'bm') + Math.random()));
-      setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
-      setupPicks.bmHand = [];
-      setupPicks.bmBought = [];
-    }
-    if (!Array.isArray(setupPicks.bmHand)) setupPicks.bmHand = [];
-    if (!Array.isArray(setupPicks.bmBought)) setupPicks.bmBought = [];
-  }
-  function renderBlackMarket() {
-    ensureBmDeck();
-    var deck = setupPicks.bmDeck;
-    var hand = setupPicks.bmHand;
-    var bought = setupPicks.bmBought;
-
-    $('bmcount').textContent = deck.length + ' left in deck' + (bought.length ? (' · ' + bought.length + ' bought') : '');
-    $('bmdraw').hidden = hand.length > 0;
-    $('bmdraw').disabled = deck.length === 0;
-    $('bmdraw').textContent = deck.length ? ('Draw ' + Math.min(3, deck.length) + ' card' + (Math.min(3, deck.length) === 1 ? '' : 's')) : 'Deck empty';
-    $('bmreturn').hidden = hand.length === 0;
-
-    if (hand.length) {
-      $('bmhand').innerHTML = hand.map(function (name, idx) {
-        var c = findCardMeta(name) || { name: name, cost: '', set: '', types: '' };
-        var bar = barColor(c, 0);
-        var costHtml = c.cost !== '' ? '<span class="cost ci">' + (ci(c.cost) || esc(fmt(c.cost))) + '</span>' : '';
-        return '<div class="bm-card" data-bmrule="' + esc(name) + '" style="border-left-color:' + bar + '">' +
-          '<div class="bm-card-info">' +
-          '<div class="bm-card-top"><b>' + esc(name) + '</b>' + costHtml + '</div>' +
-          '<div class="bm-card-sub">' + gi(c.set) + '<span>' + esc(c.set) + (c.types ? ' · ' + esc(tyStr(c.types)) : '') + '</span></div>' +
-          '</div>' +
-          '<button type="button" class="bm-buy" data-bmbuy="' + idx + '">Buy</button>' +
-          '</div>';
-      }).join('');
-    } else {
-      $('bmhand').innerHTML = '<div class="hint" style="text-align:center;padding:12px 0">Tap <b>Draw 3 cards</b> when someone plays Black Market. Tap any revealed card to read its rules.</div>';
-    }
-
-    $('bmbought').innerHTML = bought.length
-      ? '<b>Bought so far:</b> ' + bought.map(function (n) { return esc(n); }).join(', ')
-      : '';
-  }
-  function openBlackMarket() {
-    ensureBmDeck();
-    renderBlackMarket();
-    openSheet('bmmodal');
-    $('bmclose').focus();
-  }
-  function closeBlackMarket() { closeSheet('bmmodal'); }
-  function bmDraw3() {
-    ensureBmDeck();
-    if (setupPicks.bmHand.length || !setupPicks.bmDeck.length) return;
-    setupPicks.bmHand = setupPicks.bmDeck.splice(0, 3);
-    renderBlackMarket();
-    save();
-  }
-  function bmBuyCard(idx) {
-    ensureBmDeck();
-    var boughtName = setupPicks.bmHand[idx];
-    if (!boughtName) return;
-    setupPicks.bmBought.push(boughtName);
-    setupPicks.bmHand.forEach(function (n, k) {
-      if (k !== idx) setupPicks.bmDeck.push(n);
-    });
-    setupPicks.bmHand = [];
-    setup();
-    renderChecklist();
-    renderBlackMarket();
-    save();
-    showToast('Bought ' + boughtName + '.');
-  }
-  function bmReturnAll() {
-    ensureBmDeck();
-    setupPicks.bmHand.forEach(function (n) { setupPicks.bmDeck.push(n); });
-    setupPicks.bmHand = [];
-    renderBlackMarket();
-    save();
-  }
-  function bmNewDeck() {
-    rnd = mk(hash((cur || 'bm') + Math.random()));
-    setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
-    setupPicks.bmHand = [];
-    setupPicks.bmBought = [];
-    setup();
-    renderChecklist();
-    renderBlackMarket();
-    save();
-    showToast('Shuffled a new Black Market deck.');
-  }
-
   /* ---- Party-Based Scoreboard ---- */
   var scEditing = false, scLogging = false, scDeleteArmed = false, scManualWinner = false;
   var lastDeletedMatch = null;
@@ -2941,7 +2819,7 @@
     banned = nb;
     var seen = {};
     H = H.map(function (h) {
-      var t = String(h.t || '').replace(/\bHarem\b/g, 'Farm').replace(/Sauna\/Avanto/g, 'SaunaAvantoPile').replace(/\bSauna\b/g, 'Sauna/Avanto').replace(/(^|[^/])\bAvanto\b/g, '$1Sauna/Avanto').replace(/SaunaAvantoPile/g, 'Sauna/Avanto');
+      var t = String(h.t || '').replace(/\bHarem\b/g, 'Farm');
       var out = { s: h.s, t: t, id: h.id || newId() };
       if (h.snap) out.snap = h.snap;
       if (h.time != null && h.time !== '') out.time = h.time;
@@ -2984,9 +2862,10 @@
       if (!myCollection.length) myCollection = null;
     }
     syncCollectionUI();
+    var maxSets = Object.keys(D).length;
     if (d.sets) [].forEach.call(document.querySelectorAll('.sc'), function (c) { c.checked = d.sets.indexOf(c.value) >= 0; });
-    if (d.jpcount) $('jpcount').value = d.jpcount;
-    if (d.rcount) $('rcount').value = d.rcount;
+    if (d.jpcount) $('jpcount').value = String(Math.max(1, Math.min(maxSets, parseInt(d.jpcount, 10) || 1)));
+    if (d.rcount) $('rcount').value = String(Math.max(1, Math.min(maxSets, parseInt(d.rcount, 10) || 1)));
     if (d.players) $('jpplayers').value = d.players;
     if (d.jpnote) $('jpnote').textContent = d.jpnote;
     if (d.genre) $('genre').value = (d.genre === 'Surprise Me' || G[d.genre]) ? d.genre : 'Any (pure random)';
@@ -3294,23 +3173,12 @@
     }
   });
 
-  // Setup auto-pick rules, 1-tap rerolls, and Black Market deck
+  // Setup auto-pick rules and 1-tap rerolls
   $('notes').addEventListener('click', function (e) {
     var pickBtn = e.target.closest ? e.target.closest('[data-pick-rule]') : null;
     if (pickBtn) { openRules(pickBtn.getAttribute('data-pick-rule'), false); return; }
     var reBtn = e.target.closest ? e.target.closest('[data-reroll-pick]') : null;
-    if (reBtn) { rerollSetupPick(reBtn.getAttribute('data-reroll-pick')); return; }
-    if (e.target.closest && e.target.closest('[data-open-bm]')) { openBlackMarket(); }
-  });
-  $('bmclose').addEventListener('click', closeBlackMarket);
-  $('bmdraw').addEventListener('click', bmDraw3);
-  $('bmreturn').addEventListener('click', bmReturnAll);
-  $('bmnew').addEventListener('click', bmNewDeck);
-  $('bmhand').addEventListener('click', function (e) {
-    var buyBtn = e.target.closest ? e.target.closest('[data-bmbuy]') : null;
-    if (buyBtn) { bmBuyCard(+buyBtn.getAttribute('data-bmbuy')); return; }
-    var cardEl = e.target.closest ? e.target.closest('[data-bmrule]') : null;
-    if (cardEl) openRules(cardEl.getAttribute('data-bmrule'), false);
+    if (reBtn) { rerollSetupPick(reBtn.getAttribute('data-reroll-pick')); }
   });
 
   // Card action clicks, unban, undo ban
@@ -3392,7 +3260,6 @@
       if ($('rmodal').classList.contains('open')) { closeRules(); return; }
       if ($('smodal').classList.contains('open')) { closeSearch(); return; }
       if ($('scoremodal').classList.contains('open')) { closeScoreboard(); return; }
-      if ($('bmmodal').classList.contains('open')) { closeBlackMarket(); return; }
       if ($('fmodal').classList.contains('open')) { closeFirstPlayer(); return; }
       if ($('jmodal').classList.contains('open')) { closeJust(); return; }
       closeMenus();
@@ -3446,7 +3313,7 @@
     myCollection = null;
     syncCollectionUI();
     save();
-    showToast('Collection reset to all 17 expansions.');
+    showToast('Collection reset to all 16 expansions.');
   });
 
   $('randsets').addEventListener('click', function () {
@@ -3680,7 +3547,6 @@
   bindSheet('jmodal', closeJust, '#justplay');
   bindSheet('smodal', closeSearch, '#slist');
   bindSheet('fmodal', closeFirstPlayer, '.fp-body');
-  bindSheet('bmmodal', closeBlackMarket, '.bm-body');
   bindSheet('scoremodal', closeScoreboard, '.sc-body');
 
   // Native iOS switch feature detection

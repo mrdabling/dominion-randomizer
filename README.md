@@ -6,9 +6,9 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## What it does
 
-- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** quick-select preset.
+- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** quick-select preset.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
-- Builds a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count—automatically picking special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, Approaching Army, and an interactive in-app **Black Market** deck) with 1-tap rerolls.
+- Builds a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count—automatically picking special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, and Approaching Army) with 1-tap rerolls.
 - Shows a **Kingdom DNA** summary card with stat pills, a `$2–$6+` cost-curve bar, and a 1-tap copyable seed.
 - Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, **Who goes first?** picker, **Avoid recent cards** filter, grouped **Expansion** sort headers, and a top-left Light / Dark / Auto appearance switcher.
 - Includes a party-based **Scoreboard** that tracks wins, win rates, running VP totals/averages, and recent games separately for each gaming group.
@@ -22,7 +22,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 2. Open **Options** to choose players, a genre, kingdom size, landscapes, and filters (including **Avoid recent cards**). Tap the top-left button anytime to switch between Auto, Light, and Dark mode.
 3. Press **Generate Kingdom**. On a phone, that button stays at the bottom of the screen, beside **Just Play**. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
 4. Tap any card to open its official rules (including tabbed cards for split piles, Knights, and Castles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen—**Expansion** groups cards under box headers with divider color dots and pile counts for fast box setup and teardown.
-5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (1 to 17), then press Just Play.
+5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (1 to 16), then press Just Play.
 6. Use the magnifying glass button at the top to search any card's rules mid-game, tap **Who goes first?** to roll the starting player, or open **Scoreboard** to log wins and VP scores by party.
 7. Open **Standard sets** or **Backup & Data** at the bottom of the page to browse rulebook kingdoms or export/import a JSON backup to iCloud Drive or Files.
 
@@ -82,7 +82,7 @@ The icon and set name on the card still show the expansion. Expansion glyphs are
 
 ## Standard sets
 
-Standard sets, at the bottom of the page, are the recommended kingdoms from the current Dominion rulebooks. Where a newer rulebook reprinted a set with current cards, that version is used. Farm is loaded wherever an older printing still says Harem. A set is left out when it needs a card that is not in the current edition and no current rulebook reprinted a replacement. Promos have no rulebook recommended kingdoms.
+Standard sets, at the bottom of the page, are the recommended kingdoms from the current Dominion rulebooks. Where a newer rulebook reprinted a set with current cards, that version is used. Farm is loaded wherever an older printing still says Harem. A set is left out when it needs a card that is not in the current edition and no current rulebook reprinted a replacement.
 
 Some sets name extra setup, such as a Young Witch Bane, Druid Boons, a Ferryman or Riverboat card, a Way of the Mouse card, or the pile a Trait goes on. Those details appear in the setup checklist. Prosperity sets use Platinum and Colony. Dark Ages sets use Shelters. Invasion Fleet and Distant Hordes include the extra Attack pile that Approaching Army asks for, so those two kingdoms have 11 piles.
 
@@ -110,6 +110,6 @@ Open `index.html` in a browser, or serve the repository folder with any static f
 
 ## Rules pop-up
 
-Rules are bundled in `rules.js`, so the pop-up opens without a network request. Each entry summarizes the current official card rules, the official rulebook clarifications, and official errata when a later printing or rules update changed the card. The current rules are shown first. A changed card says what earlier printings did. If a card has no errata, the pop-up does not mention errata. The notes are summaries, not a reprint of the published wording. The Sources line links to that card on the Dominion Strategy Wiki and to the official rulebook page where that card's rules are described. The page number is the PDF page, which is the page the link opens. Every device, including iPhone and iPad, uses the `#page=N` link. Promo cards link to the official promo rules page.
+Rules are bundled in `rules.js`, so the pop-up opens without a network request. Each entry summarizes the current official card rules, the official rulebook clarifications, and official errata when a later printing or rules update changed the card. The current rules are shown first. A changed card says what earlier printings did. If a card has no errata, the pop-up does not mention errata. The notes are summaries, not a reprint of the published wording. The Sources line links to that card on the Dominion Strategy Wiki and to the official rulebook page where that card's rules are described. The page number is the PDF page, which is the page the link opens. Every device, including iPhone and iPad, uses the `#page=N` link.
 
-Sources are the current Rio Grande Games rulebooks and the Dominion Strategy Wiki, which records the latest official card text, official FAQ, and errata. Where a posted rulebook still describes an earlier printing, the later official errata is used and the change is noted. Promo cards use the official promo clarifications published by Rio Grande Games, checked against the wiki.
+Sources are the current Rio Grande Games rulebooks and the Dominion Strategy Wiki, which records the latest official card text, official FAQ, and errata. Where a posted rulebook still describes an earlier printing, the later official errata is used and the change is noted.

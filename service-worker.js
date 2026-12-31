@@ -1,4 +1,4 @@
-const VERSION = 'dominion-iphone-19';
+const VERSION = 'dominion-iphone-20';
 const PRECACHE = [
   "./",
   "./index.html",
@@ -22,7 +22,6 @@ const PRECACHE = [
   "./Icons/168px-Allies_icon.png",
   "./Icons/171px-Prosperity_icon.png",
   "./Icons/172px-Menagerie_(expansion)_icon.png",
-  "./Icons/177px-Promo_icon.png",
   "./Icons/180px-Coin0.png",
   "./Icons/180px-Coin1.png",
   "./Icons/180px-Coin10.png",
