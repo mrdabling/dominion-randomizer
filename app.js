@@ -1086,7 +1086,7 @@
   }
 
   /* ---- Sort & Main Render ---- */
-  var dealNext = false, dealSeq = 0, flipName = '', flipNames = [];
+  var dealNext = false, dealSeq = 0, flipName = '', flipNames = [], flipBack = false;
   function costParts(c) {
     var s = String(c.cost || ''), n = parseInt(s, 10);
     if (isNaN(n)) n = 0;
@@ -1150,14 +1150,16 @@
       [].forEach.call(document.querySelectorAll('#grid .card, #land .card'), function (el) { el.classList.add('deal'); });
     }
     if (!reducedMotion()) {
+      var flipCls = flipBack ? 'flipback' : 'flipin';
       (flipNames.length ? flipNames : (flipName ? [flipName] : [])).forEach(function (nm) {
         var flipped = document.querySelector('.card[data-name="' + String(nm).replace(/"/g, '') + '"]');
-        if (flipped) flipped.classList.add('flipin');
+        if (flipped) flipped.classList.add(flipCls);
       });
     }
     dealNext = false;
     flipName = '';
     flipNames = [];
+    flipBack = false;
 
     renderDna();
     renderChecklist();
@@ -2372,6 +2374,55 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, 6000);
   }
+  function animateUndoRestore(snap, applyFn) {
+    if (!snap || reducedMotion()) { applyFn(); return; }
+    var curMap = {}, curNotes = {};
+    K.forEach(function (c) { curMap[canon(c.name)] = 1; });
+    LS.forEach(function (l) { curMap[l.name] = 1; curNotes[l.name] = l.note || ''; });
+
+    var snapMap = {}, snapNotes = {}, returning = [];
+    (snap.K || []).forEach(function (n) {
+      var cn = canon(n);
+      snapMap[cn] = 1;
+      if (!curMap[cn]) returning.push(cn);
+    });
+    (snap.LS || []).forEach(function (x) {
+      if (!x || !x.name) return;
+      snapMap[x.name] = 1;
+      snapNotes[x.name] = x.note || '';
+      if (!curMap[x.name] || curNotes[x.name] !== (x.note || '')) returning.push(x.name);
+    });
+
+    var outgoing = [];
+    K.forEach(function (c) { if (!snapMap[canon(c.name)]) outgoing.push(c.name); });
+    LS.forEach(function (l) {
+      if (!snapMap[l.name] || snapNotes[l.name] !== (l.note || '')) outgoing.push(l.name);
+    });
+
+    function runPhase2() {
+      animateSwap(returning, function () {
+        flipNames = returning.slice();
+        flipBack = true;
+        applyFn();
+      });
+    }
+
+    var outEls = outgoing.map(function (nm) {
+      return document.querySelector('.card[data-name="' + String(nm).replace(/"/g, '') + '"]');
+    }).filter(Boolean);
+
+    if (!outEls.length) {
+      runPhase2();
+      return;
+    }
+    outEls.forEach(function (el) {
+      el.classList.remove('flipin', 'flipback', 'deal');
+      void el.offsetWidth;
+      el.classList.add('flipout-back');
+    });
+    setTimeout(runPhase2, 155);
+  }
+
   function undoLast() {
     if (lastDeletedMatch) {
       matches.splice(Math.min(lastDeletedMatch.idx, matches.length), 0, lastDeletedMatch.match);
@@ -2382,19 +2433,22 @@
       return;
     }
     if (!undoPack) return;
-    banned = undoPack.banned;
-    H = undoPack.H;
-    activeHist = undoPack.activeHist;
-    lastBan = undoPack.lastBan;
-    $('banbar').className = undoPack.banbar || '';
-    $('banmsg').textContent = undoPack.banmsg || '';
-    restore(undoPack.snap);
+    var pack = undoPack;
     undoPack = null;
     hideToast();
-    save();
-    showH();
-    showBans();
-    showS();
+    animateUndoRestore(pack.snap, function () {
+      banned = pack.banned;
+      H = pack.H;
+      activeHist = pack.activeHist;
+      lastBan = pack.lastBan;
+      $('banbar').className = pack.banbar || '';
+      $('banmsg').textContent = pack.banmsg || '';
+      restore(pack.snap);
+      save();
+      showH();
+      showBans();
+      showS();
+    });
   }
   function copyText(s, msg, btn) {
     function ok() { flashCopy(btn, msg); }
@@ -3241,11 +3295,16 @@
     }
     if (e.target.closest && e.target.closest('#undoban') && lastBan) {
       var prevU = currentKey();
-      banned = lastBan.banned;
-      restore(lastBan.snap);
+      var banPack = lastBan;
       lastBan = null;
       $('banbar').className = '';
-      touchHist(prevU);
+      hideToast();
+      animateUndoRestore(banPack.snap, function () {
+        banned = banPack.banned;
+        restore(banPack.snap);
+        touchHist(prevU);
+        showBans();
+      });
       return;
     }
     var btn = e.target.closest ? e.target.closest('button[data-a]') : null;
