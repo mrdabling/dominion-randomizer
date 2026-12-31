@@ -528,7 +528,7 @@ input[type="checkbox"].sw:after {
 }
 input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
 
-/* Compact 2-column Expansions Picker + My Collection */
+/* Compact 2-column Expansions Picker */
 .sets-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -641,42 +641,6 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
   background: var(--accent-fill);
   border-color: var(--accent-fill);
   color: var(--accent-ink);
-}
-
-/* My Collection box inside Expansions */
-.collection-box {
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-.collection-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.collection-head b {
-  font-size: 13.5px;
-  color: var(--accent);
-}
-.collection-status {
-  font-size: 12.5px;
-  color: var(--ink-2);
-}
-.collection-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-.collection-btns button.s {
-  flex: 1 1 auto;
-  margin: 0;
-  font-size: 13.5px;
-  padding: 8px 10px;
 }
 
 /* Options grid */

@@ -98,7 +98,7 @@
     <div id="guide">
       <h3>How to use it</h3>
       <ol>
-        <li>Open <b>Expansions</b> and tap the sets you want to play with. You can save a favorite subset as <b>My Collection</b> to quickly re-select it later.</li>
+        <li>Open <b>Expansions</b> and tap the sets you want to play with.</li>
         <li>Open <b>Options</b> to pick player count, a genre, kingdom size, landscapes, and filters. Tap the button in the top-left corner anytime to switch Auto, Light, or Dark mode.</li>
         <li>Tap <b>Generate Kingdom</b>. Each press uses a new random seed unless you typed a seed in Options.</li>
         <li>Tap any card to open its official rules, FAQ, and errata. Use <b>Reroll</b> to swap it, tap the <b>Lock</b> icon to keep it across generates, or tap <b>More</b> to swap it for a specific card or ban it.</li>
@@ -144,7 +144,6 @@
     <div class="sets-toolbar">
       <button class="s" id="all" type="button">All</button>
       <button class="s" id="none" type="button">None</button>
-      <button class="s" id="usecol" type="button" hidden>My Collection</button>
       <div class="randrow">
         <label>Pick <select id="rcount" aria-label="Number of random expansions"></select></label>
         <button class="s" id="randsets" type="button">Random</button>
@@ -152,16 +151,6 @@
     </div>
     <div id="randnote" class="hint"></div>
     <div id="sets"></div>
-    <div class="collection-box">
-      <div class="collection-head">
-        <b>My Collection</b>
-        <span id="colstatus" class="collection-status">Using all 16 expansions</span>
-      </div>
-      <div class="collection-btns">
-        <button class="s" id="savecol" type="button">Save ticks as My Collection</button>
-        <button class="s" id="resetcol" type="button" hidden>Reset to All</button>
-      </div>
-    </div>
   </details>
 
   <details id="optsbox">
@@ -419,7 +408,7 @@
         </button>
       </div>
       <input type="file" id="importfile" accept=".json,application/json" hidden>
-      <div class="hint" style="margin-top:0">Your parties, scores, saved kingdoms, bans, and collection are mirrored in IndexedDB and persistent storage on iPhone. Tap <b>Export Backup</b> to save a copy to iCloud Drive or Files so switching devices never loses your data.</div>
+      <div class="hint" style="margin-top:0">Your parties, scores, saved kingdoms, bans, and settings are mirrored in IndexedDB and persistent storage on iPhone. Tap <b>Export Backup</b> to save a copy to iCloud Drive or Files so switching devices never loses your data.</div>
     </div>
   </details>
 

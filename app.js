@@ -233,7 +233,6 @@
   var cur = '', setName = '', setChanged = 0, setPin = null, setupPicks = {};
   var kSort = 'cost';
   var themePref = 'auto';
-  var myCollection = null; // null = all 16 expansions, or saved preset subset
   var minSetsReq = 1; // internal minimum-expansions requirement (used by Just Play)
   var playerNames = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'];
   var parties = [], activePartyId = '', matches = [];
@@ -292,15 +291,6 @@
       var inp = lab.querySelector('.sc');
       lab.classList.toggle('on', !!(inp && inp.checked));
     });
-  }
-
-  function syncCollectionUI() {
-    var hasCustom = !!(myCollection && myCollection.length && myCollection.length < Object.keys(D).length);
-    $('usecol').hidden = !hasCustom;
-    $('resetcol').hidden = !hasCustom;
-    $('colstatus').textContent = hasCustom
-      ? (myCollection.length + ' of ' + Object.keys(D).length + ' expansions saved')
-      : ('All ' + Object.keys(D).length + ' expansions');
   }
 
   function sel() {
@@ -2641,7 +2631,6 @@
       genre: st.genre, size: st.size, lcount: st.lcount, plat: st.plat, shel: st.shel,
       players: st.players, evenmix: st.evenmix, noattack: st.noattack,
       cheap: st.cheap, norecent: st.norecent, ksort: kSort, theme: themePref,
-      collection: myCollection,
       playerNames: playerNames,
       parties: parties,
       activePartyId: activePartyId,
@@ -2780,17 +2769,12 @@
           });
         }
 
-        // Merge bans & collection
+        // Merge bans
         if (d.banned && typeof d.banned === 'object') {
           Object.keys(d.banned).forEach(function (n) { banned[canon(n)] = 1; });
         }
-        if (!myCollection && Array.isArray(d.collection) && d.collection.length) {
-          myCollection = d.collection.filter(function (s) { return !!D[s]; });
-          if (!myCollection.length) myCollection = null;
-        }
 
         migrate();
-        syncCollectionUI();
         syncPlayerNamesFromParty();
         lastBackupAt = Math.max(lastBackupAt || 0, parsed.exportedAt || Date.now());
         gamesSinceBackup = 0;
@@ -2857,11 +2841,6 @@
     S = d.S || [];
     activeHist = d.activeHist || null;
     migrate();
-    if (Array.isArray(d.collection) && d.collection.length) {
-      myCollection = d.collection.filter(function (s) { return !!D[s]; });
-      if (!myCollection.length) myCollection = null;
-    }
-    syncCollectionUI();
     var maxSets = Object.keys(D).length;
     if (d.sets) [].forEach.call(document.querySelectorAll('.sc'), function (c) { c.checked = d.sets.indexOf(c.value) >= 0; });
     if (d.jpcount) $('jpcount').value = String(Math.max(1, Math.min(maxSets, parseInt(d.jpcount, 10) || 1)));
@@ -3285,7 +3264,7 @@
 
   $('rerolland').addEventListener('click', rerollAllLand);
 
-  // Expansions & My Collection events
+  // Expansions events
   $('all').addEventListener('click', function () {
     [].forEach.call(document.querySelectorAll('.sc'), function (c) { c.checked = true; });
     clearJp(); showSets(); save();
@@ -3293,27 +3272,6 @@
   $('none').addEventListener('click', function () {
     [].forEach.call(document.querySelectorAll('.sc'), function (c) { c.checked = false; });
     clearJp(); showSets(); save();
-  });
-  $('usecol').addEventListener('click', function () {
-    if (!myCollection || !myCollection.length) return;
-    setChecks(myCollection);
-    clearJp();
-    save();
-    showToast('Selected My Collection (' + myCollection.length + ' sets).');
-  });
-  $('savecol').addEventListener('click', function () {
-    var s = sel();
-    if (!s.length) { showToast('Tick at least 1 expansion first.'); return; }
-    myCollection = s.slice();
-    syncCollectionUI();
-    save();
-    showToast('Saved ' + s.length + ' sets to My Collection.');
-  });
-  $('resetcol').addEventListener('click', function () {
-    myCollection = null;
-    syncCollectionUI();
-    save();
-    showToast('Collection reset to all 16 expansions.');
   });
 
   $('randsets').addEventListener('click', function () {
@@ -3420,7 +3378,7 @@
     save();
     scrollKingdom();
   }
-  function openJust() { syncCollectionUI(); openSheet('jmodal'); $('jclose').focus(); }
+  function openJust() { openSheet('jmodal'); $('jclose').focus(); }
   function closeJust() { closeSheet('jmodal', $('dice')); }
   $('dice').addEventListener('click', openJust);
   $('jclose').addEventListener('click', closeJust);
@@ -3663,7 +3621,6 @@
     ensureParties();
     if (window.__applyTheme) window.__applyTheme(themePref);
     syncThemeUI();
-    syncCollectionUI();
     showG();
     showSets();
     showOpts();

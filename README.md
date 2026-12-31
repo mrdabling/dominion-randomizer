@@ -6,7 +6,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## What it does
 
-- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** quick-select preset.
+- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
 - Builds a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count—automatically picking special setup cards (Young Witch Bane, Druid Boons, Way of the Mouse, Ferryman, Riverboat, Obelisk, and Approaching Army) with 1-tap rerolls.
 - Shows a **Kingdom DNA** summary card with stat pills, a `$2–$6+` cost-curve bar, and a 1-tap copyable seed.
@@ -18,7 +18,7 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## How to use it
 
-1. Open **Expansions** and tap the sets you own. You can save a favorite subset as **My Collection** to re-select it in one tap.
+1. Open **Expansions** and tap the sets you want to play with.
 2. Open **Options** to choose players, a genre, kingdom size, landscapes, and filters (including **Avoid recent cards**). Tap the top-left button anytime to switch between Auto, Light, and Dark mode.
 3. Press **Generate Kingdom**. On a phone, that button stays at the bottom of the screen, beside **Just Play**. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
 4. Tap any card to open its official rules (including tabbed cards for split piles, Knights, and Castles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen—**Expansion** groups cards under box headers with divider color dots and pile counts for fast box setup and teardown.
