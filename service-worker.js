@@ -1,4 +1,4 @@
-const VERSION='dominion-iphone-6';
+const VERSION='dominion-iphone-7';
 const PRECACHE=[
   "./",
   "./index.html",
