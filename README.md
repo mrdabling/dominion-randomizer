@@ -6,33 +6,32 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## What it does
 
-- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical.
+- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** option for Just Play and Random sets.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
-- Writes a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count.
+- Builds an interactive setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count, so you can check items off as you set up the table.
+- Shows a **Kingdom DNA** summary card with stat pills, a `$2–$6+` cost-curve bar, and a 1-tap copyable seed.
+- Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, full-screen **Table view**, **First player** picker, and Light / Dark / Auto appearance switcher.
 - Saves the current kingdom and settings in the browser, and can copy or share a link.
 - Deals a new kingdom in one card at a time, flips a rerolled card, and keeps the screen awake while the page is open. If the phone asks for reduced motion, those animations stay off.
 - Loads the recommended kingdoms printed in the current rulebooks, including first games.
 
 ## How to use it
 
-1. Open Expansions and tick the sets you own. The panel starts collapsed and shows how many sets are selected. Random sets stays at the top of that panel. The expansion checkboxes are listed alphabetically.
-2. Open Options to choose players, a genre, kingdom size, landscapes, and filters. The panel starts collapsed and shows a short summary of the current settings.
-3. Press Generate Kingdom. On a phone, that button stays at the bottom of the screen, beside Just Play. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
-4. Tap a card to open its rules, or use the buttons on that card if you want a different one. After a kingdom is dealt, Cost and Expansion sort only the kingdom cards on screen. Cost goes from low to high. Cards that cost coins or a Potion come before cards that cost Debt. Within the same coin cost, cards without a Potion come before cards that also need a Potion. Expansion groups cards by expansion in alphabetical order, then uses that same cost order. Name breaks any remaining tie. The chosen sort is remembered. Landscape cards are not sorted. Sorting does not change the kingdom, seed, share link, History, Saved, or copy text.
-5. Or tap Just Play beside Generate Kingdom. In the pop-up, choose the number of players and expansions, then press Just Play. Just Play ignores the expansions ticked on the page. The dice tumbles, then Just Play randomly picks that many expansions, a genre, and 0 to 2 landscape cards from those expansions and builds the kingdom. Warnings use the Options settings after Just Play finishes.
-6. Random sets, in Expansions, changes only the ticked expansions, choosing from every set. Generate afterward, or adjust the selection yourself.
-7. Open Standard sets, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks. The panel starts collapsed. Choose an expansion, then tap a set to load that exact kingdom, including its landscapes and the setup details the rulebook specifies. Loading a set selects the expansions that kingdom uses, so setup notes and rerolls match it. Your player count stays the same.
-
-Just Play adds landscape cards only from the expansions it picked. If the kingdom needs an Ally or Prophecy, that card is added only when its expansion was picked. A Trait can appear only if Plunder was picked.
-
-Manual expansion ticks still control a normal Generate. Random picks do not depend on the current ticks, and pressing the button again chooses from every expansion again.
+1. Open **Expansions** and tap the sets you own. You can save your ticked sets as **My Collection** so Random sets and Just Play draw only from your shelf.
+2. Open **Options** to choose players, a genre, kingdom size, landscapes, appearance (Auto / Light / Dark), and filters.
+3. Press **Generate Kingdom**. On a phone, that button stays at the bottom of the screen, beside **Just Play**. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
+4. Tap any card to open its official rules (including both cards for 2-card split piles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen without changing the seed or share link.
+5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (optionally limited to **My Collection**), then press Just Play.
+6. Use the magnifying glass button at the top to search any card's rules mid-game, tap **Table view** for a clean full-screen supply board, or tap **First player** to roll who goes first.
+7. Open **Standard sets**, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks.
 
 Card buttons:
 
-- **Reroll** swaps that card for another from the ticked expansions that best fits the current genre and options. The same choice is used when you ban a card and it has to be replaced. A landscape reroll stays within the landscape rules for that genre, and a Trait keeps a pile to sit on.
-- **Reroll all landscapes** replaces every landscape at once. New landscapes can come from any ticked expansion, not only the expansion the old landscape came from. The result keeps the same number of Events, Landmarks, Projects, and Ways the kingdom already has. A Prophecy stays required when an Omen is in the kingdom, an Ally stays required when a Liaison is in the kingdom, and a Trait is replaced only when the kingdom already has one. The Trait still points at an Action pile. Landscapes cannot be locked, so none are held back. The kingdom cards and the seed stay the same. The button is hidden when the kingdom has no landscapes, and disabled when the ticked expansions have no other landscape to use.
-- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. Tapping the card itself opens the same pop-up. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles, Knights, and Castles use the same Rules button as every other card. That button, or tapping the card, opens one pop-up with a tab for each card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
-- **More** contains Lock and Ban. The menu opens over the card and does not change the card's size. Lock keeps the card when you generate again, and a locked card says Locked. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later. Landscape cards show Ban directly, because landscapes cannot be locked.
+- **Tap card** opens a bottom sheet with that card's current official rules, official clarifications, and any errata. Split piles, Knights, and Castles open every card in the pile. Related cards (such as Madman, Boons, Hexes, or Heirlooms) can be opened from the same sheet with a **Back** button.
+- **Reroll** swaps that card for another from the ticked expansions that best fits the current genre and options.
+- **Lock** (1-tap padlock icon on Kingdom cards) keeps the card when you generate again.
+- **More (•••)** opens a compact menu with **Swap card…** (pick a specific replacement from the pool), **Rules**, and **Ban**. Undo brings back the last reroll, swap, or ban.
+- **Reroll all landscapes** replaces every landscape at once while respecting Omen/Prophecy, Liaison/Ally, and Trait rules.
 
 ## Options
 
@@ -78,7 +77,7 @@ The stripe on top of a card matches the organizer divider color for that pile, n
 - Blue: Reaction, including Ways and Prophecies
 - White: Action, Night, Events, and other piles
 
-The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge stays in the top-right corner and shows coins, Potions, or Debt. Long names wrap beside it, and a single long word shrinks slightly if it would not otherwise fit. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them, and their Rules pop-up shows each card in the pile. Farm is the current name of the Intrigue card formerly called Harem.
+The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
 
 ## Standard sets
 
@@ -98,15 +97,15 @@ History keeps the last 10 kingdoms. Each entry shows a numbered game with the da
 
 ## Home Screen and offline use
 
-On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The Home Screen icon opens the randomizer without the Safari toolbar, using the notch, Dynamic Island, and home indicator safe areas. After you scroll, a slim title bar sits under the status bar, and kingdom cards pass behind that bar and the Generate bar. Both bars use a light frosted background, so the cards stay clearly visible underneath. Splash screens, the standalone status bar style, and the Home Screen icon apply only when the app is opened from that icon. In a normal Safari tab, those launch screens do not appear. Safari can still tint its toolbar from the page theme color. After the first visit, the page, rules, fonts, icons, and splash screens are stored so a kingdom can still be opened offline. When you are online, the app checks for a newer page and rules file, so an update is not stuck behind an old copy. Rules load after the page, so the first screen can appear before the rules file finishes. The rules popup and Just Play panel slide up from the bottom and can be dragged down to dismiss.
+On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The Home Screen icon opens the randomizer without the Safari toolbar, using the notch, Dynamic Island, and home indicator safe areas. After you scroll, a slim frosted title bar fades in under the status bar, and kingdom cards pass smoothly behind both frosted bars. Splash screens, the standalone status bar style, and the Home Screen icon apply when the app is opened from that icon. After the first visit, the app shell, rules, subsetted WOFF2 fonts, and used icons are cached offline. When a newer version installs while you are mid-session, a polite Refresh prompt appears instead of abruptly reloading. Bottom sheets slide up smoothly and can be dragged down to dismiss.
 
 ## Setup checklist
 
-Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and Copy, Share, Save, Banned cards, the setup checklist, and the sort control stay hidden. The checklist is a plain list of what to put out for that game. It is not a set of checkboxes.
+Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and the actions, Banned cards, setup checklist, and sort control stay hidden. Once a kingdom is dealt, tap any item in the setup checklist to check it off as you pull piles, tokens, and mats out of the box, with a live readiness counter and a Reset button.
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons`, `fonts`, and `splash` folders next to `index.html` so the rules pop-up, expansion icons, typefaces, splash screens, and offline cache load. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer, without offline caching.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `styles.css`, `data.js`, `app.js`, `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons`, `fonts`, and `splash` folders next to `index.html`. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer without offline caching.
 
 ## Rules pop-up
 
