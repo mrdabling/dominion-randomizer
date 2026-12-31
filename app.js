@@ -2300,29 +2300,39 @@
       }).join(NL);
   }
 
-  var toastTimer = 0;
+  var toastTimer = 0, toastHideTimer = 0;
   function hideToast() {
     var t = $('toastmsg');
     t.classList.remove('on');
+    t.setAttribute('aria-hidden', 'true');
     t.style.pointerEvents = 'none';
-    $('toastundo').hidden = true;
-    $('toastrefresh').hidden = true;
+    clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(function () {
+      if (!t.classList.contains('on')) {
+        $('toastundo').hidden = true;
+        $('toastrefresh').hidden = true;
+      }
+    }, 320);
   }
   function showToast(msg, ms) {
+    clearTimeout(toastHideTimer);
     $('toasttext').textContent = msg;
     $('toastundo').hidden = true;
     $('toastrefresh').hidden = true;
     var t = $('toastmsg');
+    t.setAttribute('aria-hidden', 'false');
     t.classList.add('on');
     t.style.pointerEvents = 'none';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, ms || 2200);
   }
   function showUpdateToast() {
+    clearTimeout(toastHideTimer);
     $('toasttext').textContent = 'New version ready.';
     $('toastundo').hidden = true;
     $('toastrefresh').hidden = false;
     var t = $('toastmsg');
+    t.setAttribute('aria-hidden', 'false');
     t.classList.add('on');
     t.style.pointerEvents = 'auto';
     clearTimeout(toastTimer);
@@ -2351,10 +2361,12 @@
   }
   function showUndo(msg) {
     if (!undoPack && !lastDeletedMatch) return;
+    clearTimeout(toastHideTimer);
     $('toasttext').textContent = msg;
     $('toastundo').hidden = false;
     $('toastrefresh').hidden = true;
     var t = $('toastmsg');
+    t.setAttribute('aria-hidden', 'false');
     t.classList.add('on');
     t.style.pointerEvents = 'auto';
     clearTimeout(toastTimer);

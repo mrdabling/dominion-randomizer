@@ -597,10 +597,14 @@
 
   <!-- Frosted Bottom Dock -->
   <div id="dock">
-    <div id="toastmsg" role="status" aria-live="polite">
-      <span id="toasttext"></span>
-      <button class="s" id="toastundo" type="button" hidden>Undo</button>
-      <button class="s" id="toastrefresh" type="button" hidden>Refresh</button>
+    <div id="toastmsg" role="status" aria-live="polite" aria-hidden="true">
+      <div class="toast-clip">
+        <div class="toast-pill">
+          <span id="toasttext"></span>
+          <button class="s" id="toastundo" type="button" hidden>Undo</button>
+          <button class="s" id="toastrefresh" type="button" hidden>Refresh</button>
+        </div>
+      </div>
     </div>
     <div id="dockwarn" role="status" aria-live="polite" hidden></div>
     <div class="in">

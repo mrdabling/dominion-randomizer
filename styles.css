@@ -1478,9 +1478,28 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
 #dockwarn.on { display: block; }
 
 #toastmsg {
-  display: none;
+  display: grid;
+  grid-template-rows: 0fr;
   max-width: 1020px;
-  margin: 0 auto 8px;
+  margin: 0 auto 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+#toastmsg.on {
+  grid-template-rows: 1fr;
+  margin-bottom: 8px;
+  opacity: 1;
+}
+#toastmsg .toast-clip {
+  overflow: hidden;
+  min-height: 0;
+}
+#toastmsg .toast-pill {
+  display: flex;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
@@ -1493,8 +1512,12 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
   justify-content: center;
   font-weight: 600;
   font-size: 14px;
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-#toastmsg.on { display: flex; }
+#toastmsg.on .toast-pill {
+  transform: translate3d(0, 0, 0) scale(1);
+}
 #toastmsg button { min-height: 36px; padding: 6px 12px; margin: 0; font-size: 13.5px; }
 
 /* Animated Native iOS Bottom Sheets */
@@ -2516,7 +2539,7 @@ button.s.danger {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .card.deal, .card.flipin, #dice.tumble svg, button, .card, .modal, .modal .sheet, .chev, .cc-bar {
+  .card.deal, .card.flipin, #dice.tumble svg, button, .card, .modal, .modal .sheet, .chev, .cc-bar, #toastmsg, #toastmsg .toast-pill {
     animation: none !important;
     transition: none !important;
   }
