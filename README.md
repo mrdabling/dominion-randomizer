@@ -78,7 +78,7 @@ The stripe on top of a card matches the organizer divider color for that pile, n
 - Blue: Reaction, including Ways and Prophecies
 - White: Action, Night, Events, and other piles
 
-The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them, and their Rules pop-up shows each card in the pile. Farm is the current name of the Intrigue card formerly called Harem.
+The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge stays in the top-right corner and shows coins, Potions, or Debt. Long names wrap beside it, and a single long word shrinks slightly if it would not otherwise fit. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them, and their Rules pop-up shows each card in the pile. Farm is the current name of the Intrigue card formerly called Harem.
 
 ## Standard sets
 
