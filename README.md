@@ -31,7 +31,7 @@ Card buttons:
 
 - **Reroll** swaps that card for another from the ticked expansions that best fits the current genre and options. The same choice is used when you ban a card and it has to be replaced. A landscape reroll stays within the landscape rules for that genre, and a Trait keeps a pile to sit on.
 - **Reroll all landscapes** replaces every landscape at once. New landscapes can come from any ticked expansion, not only the expansion the old landscape came from. The result keeps the same number of Events, Landmarks, Projects, and Ways the kingdom already has. A Prophecy stays required when an Omen is in the kingdom, an Ally stays required when a Liaison is in the kingdom, and a Trait is replaced only when the kingdom already has one. The Trait still points at an Action pile. Landscapes cannot be locked, so none are held back. The kingdom cards and the seed stay the same. The button is hidden when the kingdom has no landscapes, and disabled when the ticked expansions have no other landscape to use.
-- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. Tapping the card itself opens the same pop-up. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles with two named cards have a Rules button for each card. Allies split piles, Knights, and Castles open every card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
+- **Rules** opens a pop-up with that card's current official rules, official clarifications, and any errata. Tapping the card itself opens the same pop-up. The Dominion Strategy Wiki link is at the end of the pop-up. Split piles, Knights, and Castles use the same Rules button as every other card. That button, or tapping the card, opens one pop-up with a tab for each card in the pile. Related cards, such as Madman or a Heirloom, can be opened from the same pop-up. Closing it leaves the kingdom and History unchanged.
 - **More** contains Lock and Ban. The menu opens over the card and does not change the card's size. Lock keeps the card when you generate again, and a locked card says Locked. Ban hides it. Undo brings the last ban back, and the banned-card list can remove a ban later. Landscape cards show Ban directly, because landscapes cannot be locked.
 
 ## Options
@@ -78,7 +78,7 @@ The stripe on top of a card matches the organizer divider color for that pile, n
 - Blue: Reaction, including Ways and Prophecies
 - White: Action, Night, Events, and other piles
 
-The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge shows coins, Potions, or Debt. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them. Farm is the current name of the Intrigue card formerly called Harem.
+The icon and set name on the card still show the expansion. Expansion glyphs are black in the light theme and light in the dark theme, so they stay visible. The cost badge stays in the top-right corner and shows coins, Potions, or Debt. Long names wrap beside it, and a single long word shrinks slightly if it would not otherwise fit. A `+` means you may overpay. A `*` means the cost can change during the game. Split piles list the cards inside them, and their Rules pop-up shows each card in the pile. Farm is the current name of the Intrigue card formerly called Harem.
 
 ## Standard sets
 
