@@ -233,10 +233,8 @@
   var cur = '', setName = '', setChanged = 0, setPin = null;
   var kSort = 'cost';
   var themePref = 'auto';
-  var myCollection = null; // null = all 17 expansions, or array of owned set names
-  var useColOnly = false;
-  var checkedNotes = {}; // map of note index -> true for current kingdom
-  var checkedKey = '';
+  var myCollection = null; // null = all 17 expansions, or saved preset subset
+  var minSetsReq = 1; // internal minimum-expansions requirement (used by Just Play)
   var playerNames = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'];
   var H = [], S = [], activeHist = null, saveSeq = 1;
   var seedPinned = false;
@@ -260,13 +258,8 @@
     return '<span class="chip"><b>' + esc(TN[k]) + '</b> ' + esc(TD[k]) + '</span>';
   }).join('');
 
-  function activeCollectionPool() {
-    if (useColOnly && myCollection && myCollection.length) return myCollection.slice();
-    return Object.keys(D);
-  }
-
   function syncCountSelects() {
-    var max = activeCollectionPool().length || Object.keys(D).length;
+    var max = Object.keys(D).length;
     ['jpcount', 'rcount'].forEach(function (id) {
       var el = $(id);
       var prev = parseInt(el.value, 10) || 3;
@@ -293,15 +286,6 @@
     $('colstatus').textContent = hasCustom
       ? (myCollection.length + ' of ' + Object.keys(D).length + ' expansions saved')
       : ('All ' + Object.keys(D).length + ' expansions');
-    $('colonly').checked = !!useColOnly;
-    $('jpcolonly').checked = !!useColOnly;
-    $('jpcollabel').textContent = hasCustom
-      ? ('Use My Collection only (' + myCollection.length + ' sets)')
-      : 'Use My Collection only (all 17 sets)';
-    $('jpdesc').textContent = useColOnly && hasCustom
-      ? ('Randomly picks from your ' + myCollection.length + '-set collection, plus a genre and 0 to 2 landscapes.')
-      : 'Randomly picks expansions, a genre, and 0 to 2 landscapes, then deals a ready-to-play kingdom.';
-    syncCountSelects();
   }
 
   function sel() {
@@ -318,7 +302,7 @@
     var sets = {};
     k.forEach(function (c) { sets[c.set] = 1; });
     var ns = Object.keys(sets).length;
-    var pen = ns < $('minsets').value * 1 ? -50 : 0;
+    var pen = ns < minSetsReq ? -50 : 0;
     if ($('evenmix').checked) pen -= Math.abs(ns - mn(sel().length, n)) * 2;
     if ($('cheap').checked) {
       var ch = k.filter(function (c) { var v = num(c.cost); return v >= 2 && v <= 3 && !/[PD]/.test(c.cost); }).length;
@@ -340,8 +324,8 @@
     if ($('genre').value === 'Surprise Me' && !picked) {
       out.push('Surprise Me could not find a genre this pool fully supports, so the kingdom is as close as the cards allow.');
     }
-    var ns = Object.keys(sets).length, need = $('minsets').value * 1;
-    if (need > 1 && ns < need) out.push('This kingdom uses ' + ns + ' expansion' + (ns == 1 ? '' : 's') + ', but Min. expansions is ' + need + '.');
+    var ns = Object.keys(sets).length;
+    if (minSetsReq > 1 && ns < minSetsReq) out.push('This kingdom uses ' + ns + ' expansion' + (ns == 1 ? '' : 's') + ' out of ' + minSetsReq + ' selected.');
     if ($('cheap').checked) {
       var ch = k.filter(function (c) { var v = num(c.cost); return v >= 2 && v <= 3 && !/[PD]/.test(c.cost); }).length;
       if (ch < 2) out.push('Need 2+ cheap cards is on, but this kingdom has only ' + ch + '.');
@@ -426,9 +410,6 @@
     }
 
     var p = pool(), n = $('size').value * 1;
-    if (sel().length < $('minsets').value * 1) {
-      return fail('Min. expansions is ' + $('minsets').value + ', but only ' + sel().length + ' expansion' + (sel().length == 1 ? ' is' : 's are') + ' selected.');
-    }
     if (p.length < n) {
       return fail('Select more expansions or lower Kingdom size (need at least ' + n + ' cards, this pool has ' + p.length + ').');
     }
@@ -463,7 +444,6 @@
 
     K = best;
     pickLand();
-    resetChecksIfNew();
     setup();
     dealNext = true;
     render();
@@ -651,13 +631,6 @@
     return cur + '|' + K.map(function (c) { return c.name; }).join(',') + '|' +
       LS.map(function (l) { return l.name + (l.note || ''); }).join(',') + '|' +
       $('plat').value + '|' + $('shel').value + '|' + sel().join(',');
-  }
-  function resetChecksIfNew() {
-    var k = currentKey();
-    if (k && k !== checkedKey) {
-      checkedNotes = {};
-      checkedKey = k;
-    }
   }
   function setup() {
     if (typeof rnd != 'function') rnd = mk(hash(cur || 'setup'));
@@ -906,7 +879,6 @@
     $('info').innerHTML = '<div class="dna-card">' +
       '<div class="dna-top">' +
       '<div class="dna-meta"><span class="dna-badge">' + esc(label) + '</span>' + seedBtn + '</div>' +
-      '<button type="button" class="s dna-table-btn" id="dnatbl">' + SVG.table + ' Table</button>' +
       '</div>' +
       '<div class="dna-stats">' +
       stats.map(function (st) {
@@ -917,32 +889,20 @@
       '</div>';
   }
 
-  /* ---- Interactive Setup Checklist Render ---- */
+  /* ---- Setup Checklist Render ---- */
   function renderChecklist() {
     if (!K.length) {
-      $('setupprog').innerHTML = '';
       $('notes').innerHTML = '<div class="hint">The setup checklist appears after a kingdom is generated.</div>';
       return;
     }
     var GN = { p: 'Piles to add', t: 'Tokens, mats and player items', s: 'Special setup and rules' };
-    var total = notes.length;
-    var doneCount = 0;
-    notes.forEach(function (_, idx) { if (checkedNotes[idx]) doneCount++; });
-    var allDone = total > 0 && doneCount === total;
-    $('setupprog').innerHTML = '<span class="prog-pill' + (allDone ? ' done' : '') + '">' + (allDone ? 'All set ✓' : (doneCount + ' / ' + total + ' ready')) + '</span>' +
-      (doneCount > 0 ? '<button type="button" class="s reset-chk" id="resetchk">Reset</button>' : '');
-
-    var html = '<div class="hint">Scaled for ' + ($('players').value || 4) + ' players. Tap each item as you pull it from the box.</div>';
+    var html = '<div class="hint">Scaled for ' + ($('players').value || 4) + ' players. Anything not listed here uses the standard Dominion setup.</div>';
     ['p', 't', 's'].forEach(function (cat) {
-      var rows = [];
-      notes.forEach(function (x, idx) { if (x.c === cat) rows.push({ x: x, idx: idx }); });
+      var rows = notes.filter(function (x) { return x.c === cat; });
       if (!rows.length) return;
-      html += '<h3>' + GN[cat] + '</h3><div class="check-list">' + rows.map(function (r) {
-        var on = !!checkedNotes[r.idx];
-        return '<button type="button" class="check-item' + (on ? ' checked' : '') + '" data-chk="' + r.idx + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-          '<span class="check-box" aria-hidden="true">' + SVG.check + '</span>' +
-          '<span class="check-txt">' + r.x.t + '</span></button>';
-      }).join('') + '</div>';
+      html += '<h3>' + GN[cat] + '</h3><ul>' + rows.map(function (x) {
+        return '<li>' + x.t + '</li>';
+      }).join('') + '</ul>';
     });
     $('notes').innerHTML = html;
   }
@@ -966,7 +926,7 @@
     return K.map(function (_, i) { return i; }).sort(function (i, j) { return cmpShown(K[i], K[j]); });
   }
   function syncSort() {
-    [].forEach.call(document.querySelectorAll('#ksort button, #tsort button'), function (b) {
+    [].forEach.call(document.querySelectorAll('#ksort button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-sort') === kSort ? 'true' : 'false');
     });
   }
@@ -999,7 +959,6 @@
 
     renderDna();
     renderChecklist();
-    if ($('tmodal').classList.contains('open')) renderTableView();
     showBans();
     save();
   }
@@ -1047,7 +1006,6 @@
     $('seed').value = '';
     seedPinned = false;
     if (typeof rnd !== 'function') rnd = mk(hash(cur));
-    resetChecksIfNew();
     setup();
     dealNext = true;
     render();
@@ -1084,7 +1042,7 @@
     return a.slice(0, n);
   }
   function chooseSets(n) {
-    var srcPool = activeCollectionPool(), need = $('size').value * 1, best = null, bestSize = -1;
+    var srcPool = Object.keys(D), need = $('size').value * 1, best = null, bestSize = -1;
     var tries = Math.max(24, srcPool.length * 4);
     if (n > srcPool.length) n = srcPool.length;
     if (n <= 0) return null;
@@ -1107,7 +1065,6 @@
     var g = $('genre').value;
     var bits = [($('players').value || 4) + ' players', g === 'Surprise Me' && picked ? 'Surprise Me: ' + picked : g, $('size').value + ' cards', $('lcount').value + ($('lcount').value === '1' ? ' landscape' : ' landscapes')];
     var extra = [];
-    if ($('minsets').value * 1 > 1) extra.push('min ' + $('minsets').value + ' sets');
     if ($('plat').value !== 'auto') extra.push('Plat/Colony ' + $('plat').value);
     if ($('shel').value !== 'auto') extra.push('Shelters ' + $('shel').value);
     if ($('evenmix').checked) extra.push('mixed sets');
@@ -1151,7 +1108,6 @@
       plat: $('plat').value,
       shel: $('shel').value,
       players: $('players').value,
-      minsets: $('minsets').value,
       evenmix: $('evenmix').checked,
       noattack: $('noattack').checked,
       cheap: $('cheap').checked
@@ -1167,7 +1123,6 @@
     if (st.plat) $('plat').value = st.plat;
     if (st.shel) $('shel').value = st.shel;
     if (st.players) { $('players').value = st.players; $('jpplayers').value = st.players; }
-    if (st.minsets) $('minsets').value = st.minsets;
     if (st.evenmix != null) $('evenmix').checked = !!st.evenmix;
     if (st.noattack != null) $('noattack').checked = !!st.noattack;
     if (st.cheap != null) $('cheap').checked = !!st.cheap;
@@ -1197,7 +1152,6 @@
     setPin = snap.setPin || null;
     if (snap.notes && snap.notes.map) notes = snap.notes;
     else setup();
-    resetChecksIfNew();
     render();
     showWarn(snap.warn || '');
     showOpts();
@@ -1710,59 +1664,6 @@
     tick();
   }
 
-  /* ---- Full-screen Table View ---- */
-  function renderTableView() {
-    if (!K.length) return;
-    $('ttitle').textContent = setName ? setName : ('Kingdom · Seed ' + cur);
-    syncSort();
-    var html = '<div class="table-grid">' + shownKingdom().map(function (i) {
-      var c = K[i], bar = barColor(c, 0);
-      var costHtml = c.cost !== '' ? '<span class="cost ci">' + (ci(c.cost) || esc(fmt(c.cost))) + '</span>' : '';
-      return '<div class="t-card' + (bar === '#f3efe6' ? ' bar-white' : '') + '" data-tname="' + esc(c.name) + '" role="button" tabindex="0" style="border-top-color:' + bar + '">' +
-        '<div class="hd"><b>' + esc(c.name).replace(/\//g, '/<wbr>') + '</b>' + costHtml + '</div>' +
-        '<div class="set">' + gi(c.set) + '<span>' + esc(c.set) + '</span></div>' +
-        '<div class="ty">' + esc(tyStr(c.types)) + '</div>' +
-        (SPLIT[c.name] ? '<div class="pile">' + esc(SPLIT[c.name].txt) + '</div>' : '') +
-        '</div>';
-    }).join('') + '</div>';
-
-    if (LS.length) {
-      html += '<div class="table-subhead">Landscapes</div><div class="table-grid">' + LS.map(function (l) {
-        var bar = barColor(l, 1);
-        var costHtml = l.cost !== '' ? '<span class="cost ci">' + (ci(l.cost) || esc(fmt(l.cost))) + '</span>' : '';
-        return '<div class="t-card' + (bar === '#f3efe6' ? ' bar-white' : '') + '" data-tname="' + esc(l.name) + '" role="button" tabindex="0" style="border-top-color:' + bar + '">' +
-          '<div class="hd"><b>' + esc(l.name) + '</b>' + costHtml + '</div>' +
-          '<div class="set">' + gi(l.set) + '<span>' + esc(l.set) + ' · ' + esc(l.kind) + '</span></div>' +
-          (l.note ? '<div class="tags">' + esc(l.note) + '</div>' : '') +
-          '</div>';
-      }).join('') + '</div>';
-    }
-
-    // Key table pills (highlight critical setup reminders)
-    var pills = [];
-    notes.forEach(function (n) {
-      var m = n.t.match(/^<b>([^<:]+):<\/b>\s*(.*)$/);
-      if (!m) return;
-      var k = m[1];
-      if (['Platinum &amp; Colony', 'Shelters', 'Potions', 'Young Witch Bane', 'Ruins', 'Loot', 'Boons', 'Hexes', 'Horses', 'Coffers', 'Villagers', 'Debt tokens', 'VP tokens', 'Tavern mats', 'Exile mats', 'Favors', 'Way of the Mouse'].indexOf(k) >= 0 || /\((Prophecy|Trait)\)/.test(k)) {
-        pills.push(k.replace(/&amp;/g, '&'));
-      }
-    });
-    if (pills.length) {
-      html += '<div class="table-subhead">Setup highlights (' + ($('players').value || 4) + ' players)</div><div class="table-notes">' +
-        pills.map(function (p) { return '<span class="table-pill">' + esc(p) + '</span>'; }).join('') +
-        '</div>';
-    }
-    $('tbody').innerHTML = html;
-  }
-  function openTableView() {
-    if (!K.length) return;
-    renderTableView();
-    openSheet('tmodal');
-    $('tclose').focus();
-  }
-  function closeTableView() { closeSheet('tmodal'); }
-
   /* ---- Theme Switcher ---- */
   function syncThemeUI() {
     [].forEach.call(document.querySelectorAll('#themeseg button'), function (b) {
@@ -2073,10 +1974,9 @@
         banned: banned, H: H, S: S, activeHist: activeHist, sets: st.sets,
         jpcount: $('jpcount').value, rcount: $('rcount').value, jpnote: $('jpnote').textContent,
         genre: st.genre, size: st.size, lcount: st.lcount, plat: st.plat, shel: st.shel,
-        players: st.players, minsets: st.minsets, evenmix: st.evenmix, noattack: st.noattack,
+        players: st.players, evenmix: st.evenmix, noattack: st.noattack,
         cheap: st.cheap, ksort: kSort, theme: themePref,
-        collection: myCollection, colonly: useColOnly,
-        checkedNotes: checkedNotes, checkedKey: checkedKey,
+        collection: myCollection,
         playerNames: playerNames,
         kingdom: K.length ? snapshot() : null
       }));
@@ -2135,7 +2035,6 @@
         myCollection = d.collection.filter(function (s) { return !!D[s]; });
         if (!myCollection.length) myCollection = null;
       }
-      useColOnly = !!d.colonly;
       syncCollectionUI();
       if (d.sets) [].forEach.call(document.querySelectorAll('.sc'), function (c) { c.checked = d.sets.indexOf(c.value) >= 0; });
       if (d.jpcount) $('jpcount').value = d.jpcount;
@@ -2148,14 +2047,11 @@
       if (d.plat) $('plat').value = d.plat;
       if (d.shel) $('shel').value = d.shel;
       if (d.players) $('players').value = d.players;
-      if (d.minsets) $('minsets').value = d.minsets;
       if (d.evenmix != null) $('evenmix').checked = !!d.evenmix;
       if (d.noattack != null) $('noattack').checked = !!d.noattack;
       if (d.cheap != null) $('cheap').checked = !!d.cheap;
       if (d.ksort === 'set' || d.ksort === 'cost') kSort = d.ksort;
       if (d.theme === 'auto' || d.theme === 'light' || d.theme === 'dark') themePref = d.theme;
-      if (d.checkedNotes && typeof d.checkedNotes === 'object') checkedNotes = d.checkedNotes;
-      if (d.checkedKey) checkedKey = d.checkedKey;
       if (Array.isArray(d.playerNames) && d.playerNames.length >= 2) playerNames = d.playerNames;
       showH();
       showS();
@@ -2239,46 +2135,10 @@
     save();
   });
 
-  // Table View events
-  $('tablebtn').addEventListener('click', openTableView);
-  $('tclose').addEventListener('click', closeTableView);
-  $('tbody').addEventListener('click', function (e) {
-    var tc = e.target.closest ? e.target.closest('[data-tname]') : null;
-    if (tc) openRules(tc.getAttribute('data-tname'), false);
-  });
-  $('tbody').addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var tc = e.target.closest ? e.target.closest('[data-tname]') : null;
-    if (!tc) return;
-    e.preventDefault();
-    openRules(tc.getAttribute('data-tname'), false);
-  });
-
-  // DNA card events (copy seed + open table view)
+  // DNA card events (copy seed)
   $('info').addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('#copyseed')) {
       copyText(cur, 'Seed copied.', $('copyseed'));
-    } else if (e.target.closest && e.target.closest('#dnatbl')) {
-      openTableView();
-    }
-  });
-
-  // Interactive Setup Checklist events
-  $('notes').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-chk]') : null;
-    if (!b) return;
-    var idx = b.getAttribute('data-chk');
-    if (checkedNotes[idx]) delete checkedNotes[idx];
-    else checkedNotes[idx] = 1;
-    checkedKey = currentKey();
-    renderChecklist();
-    save();
-  });
-  $('setupprog').addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('#resetchk')) {
-      checkedNotes = {};
-      renderChecklist();
-      save();
     }
   });
 
@@ -2357,7 +2217,6 @@
       if ($('smodal').classList.contains('open')) { closeSearch(); return; }
       if ($('fmodal').classList.contains('open')) { closeFirstPlayer(); return; }
       if ($('jmodal').classList.contains('open')) { closeJust(); return; }
-      if ($('tmodal').classList.contains('open')) { closeTableView(); return; }
       closeMenus();
       return;
     }
@@ -2368,7 +2227,7 @@
     openRules(card.getAttribute('data-name'), false);
   });
 
-  // Sort toggles (main + Table View)
+  // Sort toggle
   function onSortClick(e) {
     var b = e.target.closest && e.target.closest('[data-sort]');
     if (!b) return;
@@ -2378,7 +2237,6 @@
     render();
   }
   $('ksort').addEventListener('click', onSortClick);
-  $('tsort').addEventListener('click', onSortClick);
 
   $('rerolland').addEventListener('click', rerollAllLand);
 
@@ -2402,25 +2260,16 @@
     var s = sel();
     if (!s.length) { showToast('Tick at least 1 expansion first.'); return; }
     myCollection = s.slice();
-    useColOnly = true;
     syncCollectionUI();
     save();
     showToast('Saved ' + s.length + ' sets to My Collection.');
   });
   $('resetcol').addEventListener('click', function () {
     myCollection = null;
-    useColOnly = false;
     syncCollectionUI();
     save();
     showToast('Collection reset to all 17 expansions.');
   });
-  function onColOnlyChange(checked) {
-    useColOnly = !!checked;
-    syncCollectionUI();
-    save();
-  }
-  $('colonly').addEventListener('change', function () { onColOnlyChange($('colonly').checked); });
-  $('jpcolonly').addEventListener('change', function () { onColOnlyChange($('jpcolonly').checked); });
 
   $('randsets').addEventListener('click', function () {
     var pick = applyRandomSets($('rcount').value * 1, 'randnote');
@@ -2486,8 +2335,8 @@
     $('players').value = $('jpplayers').value;
     var pick = applyRandomSets($('jpcount').value * 1, 'jpnote');
     if (!pick) { openJust(); return; }
-    var size = $('size').value * 1, oldMin = $('minsets').value, oldLand = $('lcount').value;
-    $('minsets').value = String(Math.min(pick.length, size));
+    var size = $('size').value * 1, oldLand = $('lcount').value;
+    minSetsReq = Math.min(pick.length, size);
     var genres = Object.keys(G).filter(function (g) { return g !== 'Any (pure random)' && canSupport(g); });
     if (!genres.length) genres = ['Any (pure random)'];
     $('genre').value = genres[Math.floor(Math.random() * genres.length)];
@@ -2499,7 +2348,7 @@
     seedPinned = false;
     showOpts();
     var ok = gen();
-    $('minsets').value = oldMin;
+    minSetsReq = 1;
     $('lcount').value = oldLand;
     showOpts();
     if (ok) {

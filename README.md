@@ -6,23 +6,23 @@ Live site: https://mrdabling.github.io/dominion-randomizer/
 
 ## What it does
 
-- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** option for Just Play and Random sets.
+- Picks Kingdom cards from Adventures, Alchemy, Allies, Base, Cornucopia & Guilds, Dark Ages, Empires, Hinterlands, Intrigue, Menagerie, Nocturne, Plunder, Promos, Prosperity, Renaissance, Rising Sun, and Seaside. The expansion list is alphabetical in a compact 2-column picker with a **My Collection** quick-select preset.
 - Can add landscape cards: Events, Landmarks, Projects, Ways, Allies, Prophecies, and Traits.
-- Builds an interactive setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count, so you can check items off as you set up the table.
+- Builds a setup checklist for the piles, tokens, mats, and special rules that kingdom needs, scaled to the player count.
 - Shows a **Kingdom DNA** summary card with stat pills, a `$2–$6+` cost-curve bar, and a 1-tap copyable seed.
-- Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, full-screen **Table view**, **First player** picker, and Light / Dark / Auto appearance switcher.
+- Includes a global **Card Search** (for looking up any card's rules mid-game), **Swap card…** picker, **Who goes first?** picker, and Light / Dark / Auto appearance switcher.
 - Saves the current kingdom and settings in the browser, and can copy or share a link.
 - Deals a new kingdom in one card at a time, flips a rerolled card, and keeps the screen awake while the page is open. If the phone asks for reduced motion, those animations stay off.
 - Loads the recommended kingdoms printed in the current rulebooks, including first games.
 
 ## How to use it
 
-1. Open **Expansions** and tap the sets you own. You can save your ticked sets as **My Collection** so Random sets and Just Play draw only from your shelf.
+1. Open **Expansions** and tap the sets you own. You can save a favorite subset as **My Collection** to re-select it in one tap.
 2. Open **Options** to choose players, a genre, kingdom size, landscapes, appearance (Auto / Light / Dark), and filters.
 3. Press **Generate Kingdom**. On a phone, that button stays at the bottom of the screen, beside **Just Play**. Each press uses a new random seed unless you typed a seed in Options. After a kingdom is dealt, the page scrolls to the kingdom.
-4. Tap any card to open its official rules (including both cards for 2-card split piles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen without changing the seed or share link.
-5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (optionally limited to **My Collection**), then press Just Play.
-6. Use the magnifying glass button at the top to search any card's rules mid-game, tap **Table view** for a clean full-screen supply board, or tap **First player** to roll who goes first.
+4. Tap any card to open its official rules (including tabbed cards for split piles, Knights, and Castles, with a **Back** button when browsing related cards). Use **Cost** and **Expansion** to sort the kingdom cards on screen without changing the seed or share link.
+5. Or tap **Just Play** beside Generate Kingdom. In the pop-up, choose the number of players and expansions (1 to 17), then press Just Play.
+6. Use the magnifying glass button at the top to search any card's rules mid-game, or tap **Who goes first?** to roll the starting player.
 7. Open **Standard sets**, at the bottom of the page below History and Saved, to browse the recommended kingdoms from the rulebooks.
 
 Card buttons:
@@ -38,7 +38,6 @@ Card buttons:
 - **Players** sets setup counts such as Victory piles, Curses, Ruins, Colony, Castles, VP tokens, and Sun tokens. New users start at 4 players. A player count already saved in the browser is kept. Changing the player count updates the current kingdom's setup checklist, copy text, and share link immediately. The cards, landscapes, and seed stay the same. A saved kingdom stores the player count it was saved with, so opening it later restores that same setup. Changing the player count afterward updates the current kingdom and its History entry, and leaves the named saved copy unchanged until you save again.
 - **Kingdom size** is 10 to 14 piles. 10 is the standard game.
 - **Landscapes** adds 0 to 4 Events, Landmarks, Projects, or Ways. An Ally or Prophecy is added when the kingdom needs one. A Trait sometimes appears if Plunder is selected.
-- **Min. expansions** requires the kingdom to use at least that many selected sets.
 - **Platinum & Colony** and **Shelters** can be automatic, always on, or off.
 - **Spread across expansions** prefers a mix of the selected sets.
 - **No Attacks** removes Attack cards. A split pile counts as an Attack if any card in it is an Attack.
@@ -101,7 +100,7 @@ On iPhone, open the live site in Safari, tap Share, then Add to Home Screen. The
 
 ## Setup checklist
 
-Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and the actions, Banned cards, setup checklist, and sort control stay hidden. Once a kingdom is dealt, tap any item in the setup checklist to check it off as you pull piles, tokens, and mats out of the box, with a live readiness counter and a Reset button.
+Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingdom, and the actions, Banned cards, setup checklist, and sort control stay hidden. Once a kingdom is dealt, the setup checklist shows a clean list of the piles, tokens, mats, and special rules to put out for that game.
 
 ## Run it locally
 

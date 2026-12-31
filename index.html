@@ -103,12 +103,12 @@
     <div id="guide">
       <h3>How to use it</h3>
       <ol>
-        <li>Open <b>Expansions</b> and tap the sets you want to play with. You can save your owned boxes as <b>My Collection</b> so Just Play and Random sets pick only from your shelf.</li>
+        <li>Open <b>Expansions</b> and tap the sets you want to play with. You can save a favorite subset as <b>My Collection</b> to quickly re-select it later.</li>
         <li>Open <b>Options</b> to pick player count, a genre, kingdom size, landscapes, theme, and filters.</li>
         <li>Tap <b>Generate Kingdom</b>. Each press uses a new random seed unless you typed a seed in Options.</li>
         <li>Tap any card to open its official rules, FAQ, and errata. Use <b>Reroll</b> to swap it, tap the <b>Lock</b> icon to keep it across generates, or tap <b>More</b> to swap it for a specific card or ban it.</li>
         <li>Tap <b>Just Play</b> beside Generate Kingdom to randomly choose expansions, a genre, and 0–2 landscapes in one go.</li>
-        <li>Use the magnifying glass at the top to search any card's rules mid-game, or tap <b>Table view</b> for a clean full-screen supply display.</li>
+        <li>Use the magnifying glass at the top to search any card's rules mid-game.</li>
         <li>Open <b>Standard sets</b> at the bottom to load official recommended kingdoms from the rulebooks.</li>
       </ol>
       <h3>Card controls</h3>
@@ -128,7 +128,7 @@
         <li><b>Farm</b> is the current name of the Intrigue card formerly called Harem.</li>
         <li>The <b>Kingdom DNA</b> card above the grid shows the genre, tap-to-copy seed, a cost-curve bar ($2–$6+), and counts for Villages, Draw, Trashers, Attacks, and +Buy.</li>
         <li><b>Cost / Expansion</b> sorts only the kingdom cards on screen and remembers your choice without changing the seed or share link.</li>
-        <li>Tap items in the <b>Setup checklist</b> to check them off as you pull piles, tokens, and mats out of the box.</li>
+        <li>The <b>Setup checklist</b> lists every extra pile, token, mat, and special rule needed for the kingdom, scaled to your player count.</li>
         <li><b>History</b> keeps the last 10 kingdoms and tracks rerolls. <b>Save</b> stores a named copy permanently until you delete it.</li>
       </ul>
     </div>
@@ -165,10 +165,6 @@
         <button class="s" id="savecol" type="button">Save ticks as My Collection</button>
         <button class="s" id="resetcol" type="button" hidden>Reset to All</button>
       </div>
-      <label class="col-toggle">
-        <input type="checkbox" switch class="sw" id="colonly">
-        <span>Random &amp; Just Play use My Collection only</span>
-      </label>
     </div>
   </details>
 
@@ -224,19 +220,6 @@
           <option value="4">4</option>
         </select>
         <div class="hint">Events, Landmarks, Projects, and Ways. Allies and Prophecies are added automatically when needed, and a Trait can appear with Plunder.</div>
-      </div>
-
-      <div class="opt">
-        <b><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Min. expansions</b>
-        <select id="minsets">
-          <option value="1" selected>1 (no minimum)</option>
-          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-          <option value="5">5</option><option value="6">6</option><option value="7">7</option>
-          <option value="8">8</option><option value="9">9</option><option value="10">10</option>
-          <option value="11">11</option><option value="12">12</option><option value="13">13</option>
-          <option value="14">14</option>
-        </select>
-        <div class="hint">Requires cards from at least this many selected sets.</div>
       </div>
 
       <div class="opt">
@@ -328,13 +311,9 @@
       <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
       Save
     </button>
-    <button class="s" id="tablebtn" type="button">
-      <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
-      Table view
-    </button>
     <button class="s" id="firstbtn" type="button">
       <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20l-2-10-4.5 4L12 5l-3.5 7L4 8l-2 10z"/></svg></span>
-      First player
+      Who goes first?
     </button>
   </div>
 
@@ -357,7 +336,6 @@
         <svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Setup checklist
       </h2>
-      <div class="setup-prog" id="setupprog"></div>
     </div>
     <div id="notes" aria-live="polite">
       <div class="hint">The setup checklist appears after a kingdom is generated.</div>
@@ -450,12 +428,6 @@
           <label class="field">Expansions
             <select id="jpcount"></select>
           </label>
-        </div>
-        <label class="col-toggle" id="jpcolrow">
-          <input type="checkbox" switch class="sw" id="jpcolonly">
-          <span id="jpcollabel">Use My Collection only</span>
-        </label>
-        <div class="row">
           <button id="just" type="button">Just Play</button>
         </div>
         <div id="jpnote" class="hint"></div>
@@ -493,23 +465,6 @@
         <div class="fp-result" id="fpresult" aria-live="polite"></div>
         <button id="fpgo" type="button">Pick First Player</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Full-screen Table View Overlay -->
-  <div id="tmodal" class="modal" aria-hidden="true">
-    <div class="table-wrap" role="dialog" aria-modal="true" aria-labelledby="ttitle">
-      <div class="table-top">
-        <div class="table-title" id="ttitle">Table View</div>
-        <div class="table-top-acts">
-          <div id="tsort" class="seg" role="group" aria-label="Sort table cards">
-            <button type="button" data-sort="cost" aria-pressed="true">Cost</button>
-            <button type="button" data-sort="set" aria-pressed="false">Set</button>
-          </div>
-          <button class="s sheet-close" id="tclose" type="button" aria-label="Close table view">Done</button>
-        </div>
-      </div>
-      <div class="table-scroll" id="tbody"></div>
     </div>
   </div>
 
