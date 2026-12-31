@@ -230,7 +230,7 @@
 
   /* ---- Core App State ---- */
   var K = [], LS = [], locked = {}, banned = {}, notes = [];
-  var cur = '', setName = '', setChanged = 0, setPin = null;
+  var cur = '', setName = '', setChanged = 0, setPin = null, setupPicks = {};
   var kSort = 'cost';
   var themePref = 'auto';
   var myCollection = null; // null = all 17 expansions, or saved preset subset
@@ -239,6 +239,19 @@
   var H = [], S = [], activeHist = null, saveSeq = 1;
   var seedPinned = false;
   var lastBan = null;
+
+  function recentNames() {
+    var map = {};
+    H.slice(0, 3).forEach(function (h) {
+      if (h && h.snap && h.snap.K) {
+        h.snap.K.forEach(function (n) { map[canon(n)] = 1; });
+        (h.snap.LS || []).forEach(function (l) { if (l && l.name) map[l.name] = 1; });
+      } else if (h && h.t) {
+        String(h.t).split(', ').forEach(function (n) { if (n) map[canon(n)] = 1; });
+      }
+    });
+    return map;
+  }
 
   /* ---- Build Initial Controls ---- */
   var allSetNames = alphaSets(Object.keys(D));
@@ -297,7 +310,7 @@
       return s.indexOf(c.set) >= 0 && !banned[c.name] && !($('noattack').checked && isAtk(c));
     });
   }
-  function score(k) {
+  function score(k, recMap) {
     var f = (G[activeGenre()] || G['Any (pure random)'])(k), n = $('size').value * 1;
     var sets = {};
     k.forEach(function (c) { sets[c.set] = 1; });
@@ -307,6 +320,10 @@
     if ($('cheap').checked) {
       var ch = k.filter(function (c) { var v = num(c.cost); return v >= 2 && v <= 3 && !/[PD]/.test(c.cost); }).length;
       if (ch < 2) pen -= 30;
+    }
+    if ($('norecent').checked) {
+      var rec = recMap || recentNames();
+      k.forEach(function (c) { if (!locked[c.name] && rec[c.name]) pen -= 14; });
     }
     if (activeGenre() !== 'Any (pure random)') {
       var ob = k.filter(openBuy).length;
@@ -401,6 +418,7 @@
     setName = '';
     setChanged = 0;
     setPin = null;
+    setupPicks = {};
 
     if ($('genre').value === 'Surprise Me') {
       var opts = Object.keys(G).filter(function (g) { return g !== 'Any (pure random)' && canSupport(g); });
@@ -428,15 +446,16 @@
     var best = null, bs = -1e9, m = n - keep.length;
     if (m > rest.length) return fail('Not enough unlocked cards left to fill the kingdom.');
 
+    var recMap = $('norecent').checked ? recentNames() : null;
     for (var r = 0; r < 8; r++) {
-      var k = keep.concat(sample(rest, m)), sc = score(k);
+      var k = keep.concat(sample(rest, m)), sc = score(k, recMap);
       for (var it = 0; it < 400 && m > 0; it++) {
         var i = keep.length + Math.floor(rnd() * m);
         var c = rest[Math.floor(rnd() * rest.length)];
         if (k.indexOf(c) >= 0) continue;
         var k2 = k.slice();
         k2[i] = c;
-        var s2 = score(k2);
+        var s2 = score(k2, recMap);
         if (s2 >= sc) { k = k2; sc = s2; }
       }
       if (sc > bs) { bs = sc; best = k; }
@@ -468,32 +487,33 @@
     var lp = lands.filter(function (l) { return s.indexOf(l.set) >= 0 && !banned[l.name]; });
     var kinds = lp.filter(function (l) { return l.kind != 'Prophecy' && l.kind != 'Trait' && l.kind != 'Ally'; });
     var g = activeGenre();
+    var avoid = $('norecent').checked ? Object.keys(recentNames()) : [];
 
     if (g === 'Quick Setup') kinds = kinds.filter(function (l) { return l.kind === 'Way'; });
     if (g === 'Long Game') {
       var proj = kinds.filter(function (l) { return l.kind === 'Project'; });
       if (n > 0 && proj.length) {
-        LS = sample(proj, 1).concat(sample(kinds.filter(function (l) { return l.kind !== 'Project'; }), n - 1));
+        LS = takeLand(proj, 1, avoid).concat(takeLand(kinds.filter(function (l) { return l.kind !== 'Project'; }), n - 1, avoid));
         kinds = null;
       }
     }
-    if (kinds) LS = sample(kinds, Math.min(n, kinds.length));
+    if (kinds) LS = takeLand(kinds, Math.min(n, kinds.length), avoid);
     if (g === 'Quick Setup' && LS.length < n) {
       var rest = lp.filter(function (l) { return l.kind != 'Prophecy' && l.kind != 'Trait' && l.kind != 'Ally' && LS.indexOf(l) < 0; });
-      LS = LS.concat(sample(rest, n - LS.length));
+      LS = LS.concat(takeLand(rest, n - LS.length, avoid));
     }
 
     var hasOmen = K.some(function (c) { return OMEN.indexOf(c.name) >= 0; });
     if (hasOmen && s.indexOf('Rising Sun') >= 0 && !LS.some(function (l) { return l.kind == 'Prophecy'; })) {
-      LS.unshift(sample(lp.filter(function (l) { return l.kind == 'Prophecy'; }), 1)[0]);
+      LS.unshift(takeLand(lp.filter(function (l) { return l.kind == 'Prophecy'; }), 1, avoid)[0]);
     }
     if (K.some(function (c) { return LIAISON.indexOf(c.name) >= 0; })) {
       var al = lp.filter(function (l) { return l.kind == 'Ally'; });
-      if (al.length) LS.unshift(sample(al, 1)[0]);
+      if (al.length) LS.unshift(takeLand(al, 1, avoid)[0]);
     }
     if (s.indexOf('Plunder') >= 0 && n > 0 && rnd() < 0.4) {
       var tr = lp.filter(function (l) { return l.kind == 'Trait'; });
-      var t = sample(tr, 1)[0];
+      var t = takeLand(tr, 1, avoid)[0];
       var tgt = sample(K.filter(function (c) { return c.types.indexOf('A') >= 0; }), 1)[0];
       if (t && tgt) {
         t = Object.assign({}, t);
@@ -573,35 +593,36 @@
   }
   function buildLand(n, avoid, keepTrait) {
     var s = sel(), lp = landPool(), g = activeGenre();
+    var recAvoid = $('norecent').checked ? avoid.concat(Object.keys(recentNames())) : avoid;
     var kinds = lp.filter(function (l) { return l.kind != 'Prophecy' && l.kind != 'Trait' && l.kind != 'Ally'; });
     var next = [];
     if (g === 'Quick Setup') {
-      next = takeLand(kinds.filter(function (l) { return l.kind === 'Way'; }), n, avoid);
+      next = takeLand(kinds.filter(function (l) { return l.kind === 'Way'; }), n, recAvoid);
       if (next.length < n) {
         var rest = kinds.filter(function (l) { return next.every(function (x) { return x.name != l.name; }); });
-        next = next.concat(takeLand(rest, n - next.length, avoid));
+        next = next.concat(takeLand(rest, n - next.length, recAvoid));
       }
     } else if (g === 'Long Game') {
       var proj = kinds.filter(function (l) { return l.kind === 'Project'; });
       if (n > 0 && proj.length) {
-        next = takeLand(proj, 1, avoid).concat(takeLand(kinds.filter(function (l) { return l.kind !== 'Project'; }), n - 1, avoid));
+        next = takeLand(proj, 1, recAvoid).concat(takeLand(kinds.filter(function (l) { return l.kind !== 'Project'; }), n - 1, recAvoid));
       } else {
-        next = takeLand(kinds, n, avoid);
+        next = takeLand(kinds, n, recAvoid);
       }
     } else {
-      next = takeLand(kinds, n, avoid);
+      next = takeLand(kinds, n, recAvoid);
     }
     var used = next.map(function (l) { return l.name; });
     if (K.some(function (c) { return OMEN.indexOf(c.name) >= 0; }) && s.indexOf('Rising Sun') >= 0) {
-      var pr = takeLand(lp.filter(function (l) { return l.kind == 'Prophecy' && used.indexOf(l.name) < 0; }), 1, avoid)[0];
+      var pr = takeLand(lp.filter(function (l) { return l.kind == 'Prophecy' && used.indexOf(l.name) < 0; }), 1, recAvoid)[0];
       if (pr) { next.unshift(pr); used.push(pr.name); }
     }
     if (K.some(function (c) { return LIAISON.indexOf(c.name) >= 0; })) {
-      var al = takeLand(lp.filter(function (l) { return l.kind == 'Ally' && used.indexOf(l.name) < 0; }), 1, avoid)[0];
+      var al = takeLand(lp.filter(function (l) { return l.kind == 'Ally' && used.indexOf(l.name) < 0; }), 1, recAvoid)[0];
       if (al) next.unshift(al);
     }
     if (keepTrait && s.indexOf('Plunder') >= 0) {
-      var t = takeLand(lp.filter(function (l) { return l.kind == 'Trait'; }), 1, avoid)[0];
+      var t = takeLand(lp.filter(function (l) { return l.kind == 'Trait'; }), 1, recAvoid)[0];
       var tgt = traitTarget();
       if (t && tgt) {
         t = Object.assign({}, t);
@@ -614,24 +635,120 @@
   function bestReplacement(i) {
     var p = pool().filter(function (c) { return K.indexOf(c) < 0; });
     if (!p.length) return null;
+    var recMap = $('norecent').checked ? recentNames() : null;
     var best = -1e9, ties = [];
     p.forEach(function (c) {
       var k = K.slice();
       k[i] = c;
-      var sc = score(k);
+      var sc = score(k, recMap);
       if (sc > best + 1e-9) { best = sc; ties = [c]; }
       else if (Math.abs(sc - best) <= 1e-9) ties.push(c);
     });
     return sample(ties, 1)[0];
   }
 
-  /* ---- Setup Checklist Builder ---- */
+  /* ---- Setup Checklist & Special Auto-Picks ---- */
   var setupMemo = { key: '' };
   function setupKey() {
     return cur + '|' + K.map(function (c) { return c.name; }).join(',') + '|' +
       LS.map(function (l) { return l.name + (l.note || ''); }).join(',') + '|' +
       $('plat').value + '|' + $('shel').value + '|' + sel().join(',');
   }
+  function pickLink(name) {
+    return '<button type="button" class="pick-link" data-pick-rule="' + esc(name) + '">' + esc(name) + '</button>';
+  }
+  function rerollCtl(kind) {
+    return '<span class="setup-ctl"><button type="button" class="s pick-reroll" data-reroll-pick="' + kind + '" aria-label="Reroll ' + kind + '">' + SVG.reroll + ' Reroll</button></span>';
+  }
+  function unusedForSetup(filterFn, excludeList) {
+    var s = sel(), ex = excludeList || [];
+    var used = {};
+    K.forEach(function (c) { used[c.name] = 1; });
+    ex.forEach(function (n) { if (n) used[n] = 1; });
+    function ok(x) {
+      return !used[x.name] && !banned[x.name] && x.name.indexOf('(split)') < 0 && x.name.indexOf('/') < 0 && filterFn(x);
+    }
+    var fromSel = cards.filter(function (x) { return s.indexOf(x.set) >= 0 && ok(x); });
+    return fromSel.length ? fromSel : cards.filter(ok);
+  }
+  function otherPickedNames(skipKey) {
+    var out = [];
+    ['bane', 'ferry', 'boat', 'mouse', 'army'].forEach(function (k) {
+      if (k !== skipKey && setupPicks[k]) out.push(setupPicks[k]);
+    });
+    return out;
+  }
+  function rollSpecialPick(kind, avoidCurrent) {
+    var prev = setupPicks[kind];
+    var avoid = avoidCurrent && prev ? [prev] : [];
+    var ex = otherPickedNames(kind).concat(avoid);
+    function pickFrom(list) {
+      if (!list.length && avoid.length) list = unusedForSetup(function () { return true; }, otherPickedNames(kind));
+      return list.length ? sample(list, 1)[0].name : '';
+    }
+    if (kind === 'bane') {
+      var listB = unusedForSetup(function (x) { var v = num(x.cost); return v >= 2 && v <= 3 && !/[PD+]/.test(x.cost); }, ex);
+      if (!listB.length && avoid.length) listB = unusedForSetup(function (x) { var v = num(x.cost); return v >= 2 && v <= 3 && !/[PD+]/.test(x.cost); }, otherPickedNames(kind));
+      return listB.length ? sample(listB, 1)[0].name : '';
+    }
+    if (kind === 'ferry') {
+      var listF = unusedForSetup(function (x) { var v = num(x.cost); return v >= 3 && v <= 4 && !/[PD]/.test(x.cost); }, ex);
+      if (!listF.length && avoid.length) listF = unusedForSetup(function (x) { var v = num(x.cost); return v >= 3 && v <= 4 && !/[PD]/.test(x.cost); }, otherPickedNames(kind));
+      return listF.length ? sample(listF, 1)[0].name : '';
+    }
+    if (kind === 'boat') {
+      var listBt = unusedForSetup(function (x) { return num(x.cost) === 5 && !/[PD]/.test(x.cost) && x.types.indexOf('A') >= 0 && x.types.indexOf('D') < 0; }, ex);
+      if (!listBt.length && avoid.length) listBt = unusedForSetup(function (x) { return num(x.cost) === 5 && !/[PD]/.test(x.cost) && x.types.indexOf('A') >= 0 && x.types.indexOf('D') < 0; }, otherPickedNames(kind));
+      return listBt.length ? sample(listBt, 1)[0].name : '';
+    }
+    if (kind === 'mouse') {
+      var listM = unusedForSetup(function (x) { var v = num(x.cost); return v >= 2 && v <= 3 && !/[PD]/.test(x.cost) && x.types.indexOf('A') >= 0; }, ex);
+      if (!listM.length && avoid.length) listM = unusedForSetup(function (x) { var v = num(x.cost); return v >= 2 && v <= 3 && !/[PD]/.test(x.cost) && x.types.indexOf('A') >= 0; }, otherPickedNames(kind));
+      return listM.length ? sample(listM, 1)[0].name : '';
+    }
+    if (kind === 'boons') {
+      return sample(BOONS, 3);
+    }
+    if (kind === 'obelisk') {
+      var acts = K.filter(function (x) { return x.types.indexOf('A') >= 0 && (!avoidCurrent || x.name !== prev); });
+      if (!acts.length) acts = K.filter(function (x) { return x.types.indexOf('A') >= 0; });
+      return acts.length ? sample(acts, 1)[0].name : '';
+    }
+    if (kind === 'army') {
+      var listA = unusedForSetup(function (x) { return isAtk(x); }, ex);
+      if (!listA.length && avoid.length) listA = unusedForSetup(function (x) { return isAtk(x); }, otherPickedNames(kind));
+      return listA.length ? sample(listA, 1)[0].name : '';
+    }
+    if (kind === 'bmDeck') {
+      var cand = unusedForSetup(function () { return true; }, otherPickedNames('bmDeck'));
+      if (cand.length < 15) {
+        var allUnused = cards.filter(function (x) {
+          return !K.some(function (k) { return k.name === x.name; }) && x.name.indexOf('(split)') < 0 && x.name.indexOf('/') < 0 && !banned[x.name];
+        });
+        cand = allUnused;
+      }
+      return sample(cand, Math.min(20, cand.length)).map(function (c) { return c.name; });
+    }
+    return pickFrom([]);
+  }
+
+  function rerollSetupPick(kind) {
+    rnd = mk(hash((cur || 'pick') + Math.random()));
+    var next = rollSpecialPick(kind, true);
+    if (!next || (Array.isArray(next) && !next.length)) return;
+    setupPicks[kind] = next;
+    if (kind === 'bmDeck') {
+      setupPicks.bmHand = [];
+      setupPicks.bmBought = [];
+    }
+    var prevKey = currentKey();
+    setup();
+    renderChecklist();
+    touchHist(prevKey);
+    save();
+    showToast('Rerolled setup pick.');
+  }
+
   function setup() {
     if (typeof rnd != 'function') rnd = mk(hash(cur || 'setup'));
     notes = [];
@@ -690,8 +807,21 @@
       add('p', '<b>' + b + ' pile (Allies):</b> 16 cards, 4 each of ' + ALS[b] + ', in that order with the cheapest on top.');
     });
     if (inK('Sauna/Avanto')) add('p', '<b>Sauna/Avanto:</b> one split pile, 5 Saunas on top and 5 Avantos underneath.');
-    if (inK('Ferryman')) add('s', '<b>Ferryman:</b> ' + (setPin && setPin.ferry ? 'set aside the ' + setPin.ferry + ' pile.' : 'set aside an unused Kingdom pile costing $3 or $4.') + ' Gain one of those cards when you gain a Ferryman.');
-    if (inK('Riverboat')) add('s', '<b>Riverboat:</b> ' + (setPin && setPin.boat ? 'set aside ' + setPin.boat + '.' : 'set aside an unused non-Duration Action card costing $5.'));
+
+    if (inK('Ferryman')) {
+      if (!setupPicks.ferry || K.some(function (k) { return k.name === setupPicks.ferry; })) {
+        setupPicks.ferry = (setPin && setPin.ferry) || rollSpecialPick('ferry', false);
+      }
+      add('s', '<b>Ferryman:</b> set aside ' + (setupPicks.ferry ? pickLink(setupPicks.ferry) + ' pile' : 'an unused $3–$4 pile') + '. Gain one when you gain a Ferryman.' + (setupPicks.ferry ? rerollCtl('ferry') : ''));
+    } else delete setupPicks.ferry;
+
+    if (inK('Riverboat')) {
+      if (!setupPicks.boat || K.some(function (k) { return k.name === setupPicks.boat; })) {
+        setupPicks.boat = (setPin && setPin.boat) || rollSpecialPick('boat', false);
+      }
+      add('s', '<b>Riverboat:</b> set aside ' + (setupPicks.boat ? pickLink(setupPicks.boat) : 'an unused $5 non-Duration Action') + '.' + (setupPicks.boat ? rerollCtl('boat') : ''));
+    } else delete setupPicks.boat;
+
     if (inK('Joust')) add('p', '<b>Rewards:</b> Joust needs the Rewards pile: Coronet, Courser, Demesne, Housecarl, Huge Turnip and Renown, 1 of each (not in the Supply).');
     if (inK('Page')) add('p', '<b>Page line:</b> 5 Pages in the Supply, plus 5 each of Treasure Hunter, Warrior, Hero and Champion next to the Supply.');
     if (inK('Peasant')) add('p', '<b>Peasant line:</b> 5 Peasants in the Supply, plus 5 each of Soldier, Fugitive, Disciple and Teacher next to the Supply.');
@@ -716,24 +846,41 @@
     if (inK('Leprechaun')) add('p', '<b>Wish:</b> add the Wish pile, for Leprechaun.');
     if (inK('Vampire')) add('p', '<b>Bat:</b> add the Bat pile, for Vampire.');
     if (inK('Necromancer')) add('s', '<b>Zombies:</b> put Zombie Apprentice, Zombie Mason and Zombie Spy in the trash before the game, for Necromancer.');
-    if (inK('Druid')) add('s', '<b>Druid:</b> set aside 3 Boons face up' + (setPin && setPin.boons ? ': ' + setPin.boons.join(', ') : '') + '.');
+
+    if (inK('Druid')) {
+      if (!setupPicks.boons || !setupPicks.boons.length) {
+        setupPicks.boons = (setPin && setPin.boons) ? setPin.boons.slice() : rollSpecialPick('boons', false);
+      }
+      add('s', '<b>Druid:</b> set aside 3 Boons face up: ' + setupPicks.boons.map(pickLink).join(' ') + rerollCtl('boons'));
+    } else delete setupPicks.boons;
 
     var hl = aK(Object.keys(HL));
     if (hl.length) add('s', '<b>Heirlooms:</b> each of the ' + pl + ' players swaps one starting Copper for: ' + hl.map(function (x) { return HL[x] + ' (' + x + ')'; }).join(', ') + '.');
-    if (inK('Black Market')) add('s', '<b>Black Market:</b> build a deck from unused Kingdom cards, shuffled face down.');
-    if (inK('Young Witch')) {
-      if (setPin && setPin.bane) {
-        add('s', '<b>Young Witch Bane:</b> ' + setPin.bane + ' (an extra Kingdom pile).');
-      } else {
-        var b = cards.filter(function (x) {
-          var v = num(x.cost);
-          return s.indexOf(x.set) >= 0 && v >= 2 && v <= 3 && !/[PD+]/.test(x.cost) && x.name.indexOf('(split)') < 0 && x.name.indexOf('/') < 0 && !K.some(function (k) { return k.name == x.name; });
-        });
-        var bane = reuse && setupMemo.bane ? setupMemo.bane : (b.length ? sample(b, 1)[0].name : '');
-        if (bane) add('s', '<b>Young Witch Bane:</b> ' + bane + ' (an extra Kingdom pile costing $2-$3).');
-        setupMemo.bane = bane;
+
+    if (inK('Black Market')) {
+      if (!setupPicks.bmDeck || !setupPicks.bmDeck.length) {
+        setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
+        setupPicks.bmHand = [];
+        setupPicks.bmBought = [];
       }
+      var bmTotal = setupPicks.bmDeck.length + (setupPicks.bmHand ? setupPicks.bmHand.length : 0);
+      add('s', '<b>Black Market:</b> ' + bmTotal + '-card deck ready to draw from in-app. <span class="setup-ctl"><button type="button" class="s bm-open-btn" data-open-bm="1">Open Black Market deck</button></span>');
+    } else {
+      delete setupPicks.bmDeck;
+      delete setupPicks.bmHand;
+      delete setupPicks.bmBought;
     }
+
+    if (inK('Young Witch')) {
+      if (!setupPicks.bane || K.some(function (k) { return k.name === setupPicks.bane; })) {
+        setupPicks.bane = (setPin && setPin.bane) || (reuse && setupMemo.bane ? setupMemo.bane : rollSpecialPick('bane', false));
+      }
+      if (setupPicks.bane) {
+        add('s', '<b>Young Witch Bane:</b> ' + pickLink(setupPicks.bane) + ' (extra $2–$3 Kingdom pile).' + rerollCtl('bane'));
+      }
+      setupMemo.bane = setupPicks.bane;
+    } else delete setupPicks.bane;
+
     setupMemo.key = memoKey;
     setupMemo.useP = useP;
     setupMemo.useS = useS;
@@ -777,8 +924,24 @@
     if (al.length) add('t', '<b>Favors:</b> Ally in play is ' + al[0].name + '. Each player starts with 1 Favor token' + (inK('Importer') ? ' (Importer: 5 Favors instead)' : '') + '. Liaison cards: ' + jn(nm(K.filter(function (x) { return LIAISON.indexOf(x.name) >= 0; }))) + '.');
 
     LS.filter(function (l) { return l.kind == 'Prophecy'; }).forEach(function (l) {
-      add('s', '<b>' + l.name + ' (Prophecy):</b> put ' + [5, 8, 10, 12, 13][pl - 2] + ' Sun tokens on it. Omens in this game: ' + jn(aK(OMEN)) + '.' + (l.name == 'Approaching Army' ? (K.length > 10 ? ' The extra Attack pile is already included in this kingdom.' : ' Also add an extra Attack card pile to the Supply.') : ''));
+      var extra = '';
+      if (l.name == 'Approaching Army') {
+        if (K.length > 10 && setName) {
+          extra = ' The extra Attack pile is already included in this kingdom.';
+          delete setupPicks.army;
+        } else {
+          if (!setupPicks.army || K.some(function (k) { return k.name === setupPicks.army; })) {
+            setupPicks.army = rollSpecialPick('army', false);
+          }
+          extra = setupPicks.army
+            ? (' Extra Attack pile: ' + pickLink(setupPicks.army) + '.' + rerollCtl('army'))
+            : ' Also add an extra Attack card pile to the Supply.';
+        }
+      }
+      add('s', '<b>' + l.name + ' (Prophecy):</b> put ' + [5, 8, 10, 12, 13][pl - 2] + ' Sun tokens on it. Omens in this game: ' + jn(aK(OMEN)) + '.' + extra);
     });
+    if (!inL('Approaching Army')) delete setupPicks.army;
+
     LS.filter(function (l) { return l.kind == 'Trait'; }).forEach(function (l) {
       add('s', '<b>' + l.name + ' (Trait):</b> place it on the ' + (l.note ? l.note.replace('on ', '') : 'chosen') + ' pile.');
     });
@@ -791,8 +954,20 @@
       add('s', '<b>Defiled Shrine:</b> put 2 VP tokens on each non-Gathering Action Supply pile' + (gt.length ? ' (Gathering piles to skip: ' + jn(gt) + ')' : '') + '.');
     }
     if (inL('Tax')) add('s', '<b>Tax:</b> put 1 Debt token on each Supply pile.');
-    if (inL('Obelisk')) add('s', '<b>Obelisk:</b> choose a random Action Supply pile to be the Obelisk pile.');
-    if (inL('Way of the Mouse')) add('s', '<b>Way of the Mouse:</b> ' + (setPin && setPin.mouse ? 'set aside ' + setPin.mouse + ' face up next to it.' : 'set aside an unused Action card costing $2 or $3 face up next to it.'));
+
+    if (inL('Obelisk')) {
+      if (!setupPicks.obelisk || !K.some(function (k) { return k.name === setupPicks.obelisk && k.types.indexOf('A') >= 0; })) {
+        setupPicks.obelisk = rollSpecialPick('obelisk', false);
+      }
+      add('s', '<b>Obelisk:</b> Obelisk pile is ' + (setupPicks.obelisk ? pickLink(setupPicks.obelisk) + '.' + rerollCtl('obelisk') : 'none (no Action piles in Supply).'));
+    } else delete setupPicks.obelisk;
+
+    if (inL('Way of the Mouse')) {
+      if (!setupPicks.mouse || K.some(function (k) { return k.name === setupPicks.mouse; })) {
+        setupPicks.mouse = (setPin && setPin.mouse) || rollSpecialPick('mouse', false);
+      }
+      add('s', '<b>Way of the Mouse:</b> set aside ' + (setupPicks.mouse ? pickLink(setupPicks.mouse) : 'an unused $2–$3 Action card') + ' face up next to it.' + (setupPicks.mouse ? rerollCtl('mouse') : ''));
+    } else delete setupPicks.mouse;
   }
 
   /* ---- Card Rendering ---- */
@@ -931,10 +1106,34 @@
     });
   }
 
+  function renderGrid() {
+    var order = shownKingdom();
+    if (kSort !== 'set') {
+      return order.map(function (i) { return cardHtml(K[i], i, 0); }).join('');
+    }
+    var groups = [], bySet = {};
+    order.forEach(function (i) {
+      var s = K[i].set;
+      if (!bySet[s]) { bySet[s] = []; groups.push(s); }
+      bySet[s].push(i);
+    });
+    return groups.map(function (s) {
+      var idxs = bySet[s];
+      var dots = idxs.map(function (i) {
+        return '<span class="sg-dot" style="background:' + barColor(K[i], 0) + '" aria-hidden="true"></span>';
+      }).join('');
+      var head = '<div class="set-group-head">' +
+        '<span class="sg-left">' + gi(s) + '<b>' + esc(s) + '</b></span>' +
+        '<span class="sg-right"><span class="sg-dots">' + dots + '</span><span class="sg-cnt">' + idxs.length + (idxs.length === 1 ? ' pile' : ' piles') + '</span></span>' +
+        '</div>';
+      return head + idxs.map(function (i) { return cardHtml(K[i], i, 0); }).join('');
+    }).join('');
+  }
+
   function render() {
     K.sort(cmpCost);
     dealSeq = 0;
-    $('grid').innerHTML = shownKingdom().map(function (i) { return cardHtml(K[i], i, 0); }).join('');
+    $('grid').innerHTML = renderGrid();
     $('land').innerHTML = LS.map(function (c, i) { return cardHtml(c, i, 1); }).join('');
     showLandBtn();
     $('emptyk').hidden = K.length > 0;
@@ -1001,6 +1200,7 @@
     setName = s.n;
     setChanged = 0;
     setPin = s.u || null;
+    setupPicks = {};
     cur = 'rulebook';
     picked = '';
     $('seed').value = '';
@@ -1070,6 +1270,7 @@
     if ($('evenmix').checked) extra.push('mixed sets');
     if ($('noattack').checked) extra.push('no Attacks');
     if ($('cheap').checked) extra.push('2+ cheap');
+    if ($('norecent').checked) extra.push('avoid recent');
     if ($('seed').value.trim()) extra.push('seed ' + $('seed').value.trim());
     $('optsum').textContent = bits.join(' · ') + (extra.length ? ' · ' + extra.join(', ') : '');
   }
@@ -1089,6 +1290,7 @@
       locked: Object.keys(locked),
       warn: $('warn').textContent,
       notes: notes,
+      picks: cloneSnap(setupPicks),
       settings: settings()
     };
     if (setName) {
@@ -1110,7 +1312,8 @@
       players: $('players').value,
       evenmix: $('evenmix').checked,
       noattack: $('noattack').checked,
-      cheap: $('cheap').checked
+      cheap: $('cheap').checked,
+      norecent: $('norecent').checked
     };
   }
   function applySettings(st) {
@@ -1126,6 +1329,7 @@
     if (st.evenmix != null) $('evenmix').checked = !!st.evenmix;
     if (st.noattack != null) $('noattack').checked = !!st.noattack;
     if (st.cheap != null) $('cheap').checked = !!st.cheap;
+    if (st.norecent != null) $('norecent').checked = !!st.norecent;
     showG();
     showSets();
     showOpts();
@@ -1150,8 +1354,9 @@
     setName = snap.setName || '';
     setChanged = !!snap.setChanged;
     setPin = snap.setPin || null;
-    if (snap.notes && snap.notes.map) notes = snap.notes;
-    else setup();
+    setupPicks = snap.picks ? cloneSnap(snap.picks) : {};
+    if (snap.picks || !(snap.notes && snap.notes.map)) setup();
+    else notes = snap.notes;
     render();
     showWarn(snap.warn || '');
     showOpts();
@@ -1664,6 +1869,98 @@
     tick();
   }
 
+  /* ---- Black Market Deck Sheet ---- */
+  function ensureBmDeck() {
+    if (!setupPicks.bmDeck || (!setupPicks.bmDeck.length && !(setupPicks.bmHand && setupPicks.bmHand.length))) {
+      rnd = mk(hash((cur || 'bm') + Math.random()));
+      setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
+      setupPicks.bmHand = [];
+      setupPicks.bmBought = [];
+    }
+    if (!Array.isArray(setupPicks.bmHand)) setupPicks.bmHand = [];
+    if (!Array.isArray(setupPicks.bmBought)) setupPicks.bmBought = [];
+  }
+  function renderBlackMarket() {
+    ensureBmDeck();
+    var deck = setupPicks.bmDeck;
+    var hand = setupPicks.bmHand;
+    var bought = setupPicks.bmBought;
+
+    $('bmcount').textContent = deck.length + ' left in deck' + (bought.length ? (' · ' + bought.length + ' bought') : '');
+    $('bmdraw').hidden = hand.length > 0;
+    $('bmdraw').disabled = deck.length === 0;
+    $('bmdraw').textContent = deck.length ? ('Draw ' + Math.min(3, deck.length) + ' card' + (Math.min(3, deck.length) === 1 ? '' : 's')) : 'Deck empty';
+    $('bmreturn').hidden = hand.length === 0;
+
+    if (hand.length) {
+      $('bmhand').innerHTML = hand.map(function (name, idx) {
+        var c = findCardMeta(name) || { name: name, cost: '', set: '', types: '' };
+        var bar = barColor(c, 0);
+        var costHtml = c.cost !== '' ? '<span class="cost ci">' + (ci(c.cost) || esc(fmt(c.cost))) + '</span>' : '';
+        return '<div class="bm-card" data-bmrule="' + esc(name) + '" style="border-left-color:' + bar + '">' +
+          '<div class="bm-card-info">' +
+          '<div class="bm-card-top"><b>' + esc(name) + '</b>' + costHtml + '</div>' +
+          '<div class="bm-card-sub">' + gi(c.set) + '<span>' + esc(c.set) + (c.types ? ' · ' + esc(tyStr(c.types)) : '') + '</span></div>' +
+          '</div>' +
+          '<button type="button" class="bm-buy" data-bmbuy="' + idx + '">Buy</button>' +
+          '</div>';
+      }).join('');
+    } else {
+      $('bmhand').innerHTML = '<div class="hint" style="text-align:center;padding:12px 0">Tap <b>Draw 3 cards</b> when someone plays Black Market. Tap any revealed card to read its rules.</div>';
+    }
+
+    $('bmbought').innerHTML = bought.length
+      ? '<b>Bought so far:</b> ' + bought.map(function (n) { return esc(n); }).join(', ')
+      : '';
+  }
+  function openBlackMarket() {
+    ensureBmDeck();
+    renderBlackMarket();
+    openSheet('bmmodal');
+    $('bmclose').focus();
+  }
+  function closeBlackMarket() { closeSheet('bmmodal'); }
+  function bmDraw3() {
+    ensureBmDeck();
+    if (setupPicks.bmHand.length || !setupPicks.bmDeck.length) return;
+    setupPicks.bmHand = setupPicks.bmDeck.splice(0, 3);
+    renderBlackMarket();
+    save();
+  }
+  function bmBuyCard(idx) {
+    ensureBmDeck();
+    var boughtName = setupPicks.bmHand[idx];
+    if (!boughtName) return;
+    setupPicks.bmBought.push(boughtName);
+    setupPicks.bmHand.forEach(function (n, k) {
+      if (k !== idx) setupPicks.bmDeck.push(n);
+    });
+    setupPicks.bmHand = [];
+    setup();
+    renderChecklist();
+    renderBlackMarket();
+    save();
+    showToast('Bought ' + boughtName + '.');
+  }
+  function bmReturnAll() {
+    ensureBmDeck();
+    setupPicks.bmHand.forEach(function (n) { setupPicks.bmDeck.push(n); });
+    setupPicks.bmHand = [];
+    renderBlackMarket();
+    save();
+  }
+  function bmNewDeck() {
+    rnd = mk(hash((cur || 'bm') + Math.random()));
+    setupPicks.bmDeck = rollSpecialPick('bmDeck', false);
+    setupPicks.bmHand = [];
+    setupPicks.bmBought = [];
+    setup();
+    renderChecklist();
+    renderBlackMarket();
+    save();
+    showToast('Shuffled a new Black Market deck.');
+  }
+
   /* ---- Theme Switcher ---- */
   function syncThemeUI() {
     [].forEach.call(document.querySelectorAll('#themeseg button'), function (b) {
@@ -1692,7 +1989,14 @@
       K.map(function (c) { return '- ' + c.name + ' (' + fmt(c.cost) + ', ' + c.set + ')'; }).join(NL) +
       (LS.length ? NL + 'Landscapes:' + NL + LS.map(function (c) { return '- ' + c.name + ' [' + c.kind + ']' + (c.note ? ' ' + c.note : ''); }).join(NL) : '') +
       NL + 'Setup:' + NL +
-      notes.map(function (x) { return x.t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'); }).join(NL);
+      notes.map(function (x) {
+        return x.t
+          .replace(/<span class="setup-ctl">[\s\S]*?<\/span>/g, '')
+          .replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }).join(NL);
   }
 
   var toastTimer = 0;
@@ -1975,7 +2279,7 @@
         jpcount: $('jpcount').value, rcount: $('rcount').value, jpnote: $('jpnote').textContent,
         genre: st.genre, size: st.size, lcount: st.lcount, plat: st.plat, shel: st.shel,
         players: st.players, evenmix: st.evenmix, noattack: st.noattack,
-        cheap: st.cheap, ksort: kSort, theme: themePref,
+        cheap: st.cheap, norecent: st.norecent, ksort: kSort, theme: themePref,
         collection: myCollection,
         playerNames: playerNames,
         kingdom: K.length ? snapshot() : null
@@ -2050,6 +2354,7 @@
       if (d.evenmix != null) $('evenmix').checked = !!d.evenmix;
       if (d.noattack != null) $('noattack').checked = !!d.noattack;
       if (d.cheap != null) $('cheap').checked = !!d.cheap;
+      if (d.norecent != null) $('norecent').checked = !!d.norecent;
       if (d.ksort === 'set' || d.ksort === 'cost') kSort = d.ksort;
       if (d.theme === 'auto' || d.theme === 'light' || d.theme === 'dark') themePref = d.theme;
       if (Array.isArray(d.playerNames) && d.playerNames.length >= 2) playerNames = d.playerNames;
@@ -2142,6 +2447,25 @@
     }
   });
 
+  // Setup auto-pick rules, 1-tap rerolls, and Black Market deck
+  $('notes').addEventListener('click', function (e) {
+    var pickBtn = e.target.closest ? e.target.closest('[data-pick-rule]') : null;
+    if (pickBtn) { openRules(pickBtn.getAttribute('data-pick-rule'), false); return; }
+    var reBtn = e.target.closest ? e.target.closest('[data-reroll-pick]') : null;
+    if (reBtn) { rerollSetupPick(reBtn.getAttribute('data-reroll-pick')); return; }
+    if (e.target.closest && e.target.closest('[data-open-bm]')) { openBlackMarket(); }
+  });
+  $('bmclose').addEventListener('click', closeBlackMarket);
+  $('bmdraw').addEventListener('click', bmDraw3);
+  $('bmreturn').addEventListener('click', bmReturnAll);
+  $('bmnew').addEventListener('click', bmNewDeck);
+  $('bmhand').addEventListener('click', function (e) {
+    var buyBtn = e.target.closest ? e.target.closest('[data-bmbuy]') : null;
+    if (buyBtn) { bmBuyCard(+buyBtn.getAttribute('data-bmbuy')); return; }
+    var cardEl = e.target.closest ? e.target.closest('[data-bmrule]') : null;
+    if (cardEl) openRules(cardEl.getAttribute('data-bmrule'), false);
+  });
+
   // Card action clicks, unban, undo ban
   document.addEventListener('click', function (e) {
     var unbanBtn = e.target.closest ? e.target.closest('[data-unban]') : null;
@@ -2215,6 +2539,7 @@
     if (e.key === 'Escape') {
       if ($('rmodal').classList.contains('open')) { closeRules(); return; }
       if ($('smodal').classList.contains('open')) { closeSearch(); return; }
+      if ($('bmmodal').classList.contains('open')) { closeBlackMarket(); return; }
       if ($('fmodal').classList.contains('open')) { closeFirstPlayer(); return; }
       if ($('jmodal').classList.contains('open')) { closeJust(); return; }
       closeMenus();
@@ -2506,6 +2831,7 @@
   bindSheet('jmodal', closeJust, '#justplay');
   bindSheet('smodal', closeSearch, '#slist');
   bindSheet('fmodal', closeFirstPlayer, '.fp-body');
+  bindSheet('bmmodal', closeBlackMarket, '.bm-body');
 
   // Native iOS switch feature detection
   var nativeSwitch = 'switch' in document.createElement('input');
