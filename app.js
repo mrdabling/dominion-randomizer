@@ -916,11 +916,21 @@
 
   /* ---- Kingdom DNA Summary Card & Cost Curve ---- */
   function renderDna() {
-    if (!K.length) { $('info').innerHTML = ''; return; }
+    if (!K.length) {
+      $('infobox').hidden = true;
+      $('info').innerHTML = '';
+      $('infosum').textContent = 'Cost curve, tags, and seed';
+      return;
+    }
+    $('infobox').hidden = false;
     var label = setName
       ? ('Standard set: ' + setName + (setChanged ? ' (changed)' : ''))
       : (activeGenre() === 'Any (pure random)' ? 'Pure random' : activeGenre());
     var setsCount = Object.keys(K.reduce(function (o, c) { o[c.set] = 1; return o; }, {})).length;
+    var sumBits = [label];
+    if (!setName && cur) sumBits.push('Seed ' + cur);
+    sumBits.push(setsCount + (setsCount === 1 ? ' set' : ' sets'));
+    $('infosum').textContent = sumBits.join(' · ');
     var stats = [
       ['Villages', cnt(K, 'v')],
       ['Draw', cnt(K, 'd')],

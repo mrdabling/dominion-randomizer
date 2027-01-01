@@ -451,7 +451,7 @@ summary:active { background: var(--accent-soft); }
   opacity: 0.72;
 }
 details[open] > summary .chev { transform: rotate(45deg); }
-#setsum, #optsum, #stdsum, #histsun, #savedsum, #guidesum, #setupsum, #scoresum {
+#setsum, #optsum, #stdsum, #histsun, #savedsum, #guidesum, #setupsum, #scoresum, #infosum {
   font-weight: 500;
   margin-top: 2px;
   color: var(--ink-2);
@@ -749,17 +749,14 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
 }
 #ksort button { min-height: 40px; }
 
-/* Kingdom DNA Summary Card */
+/* Kingdom Stats (collapsible details#infobox) */
 #info {
-  margin: 10px 0 6px;
+  margin: 6px 0 2px;
 }
 #info:empty { display: none; }
 .dna-card {
-  background: var(--surface-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
-  box-shadow: var(--shadow-sm);
+  padding: 8px 2px 2px;
+  border-top: 1px solid var(--border);
 }
 .dna-top {
   display: flex;

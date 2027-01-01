@@ -249,7 +249,19 @@
     </div>
   </details>
 
-  <div id="info" aria-live="polite"></div>
+  <details id="infobox" hidden>
+    <summary>
+      <span class="sum-ico" aria-hidden="true">
+        <svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </span>
+      <div class="sumlabel">
+        <span class="sumtitle">Kingdom stats</span>
+        <div id="infosum" class="hint">Cost curve, tags, and seed</div>
+      </div>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div id="info" aria-live="polite"></div>
+  </details>
   <div id="warn" role="status" aria-live="polite"></div>
   <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban" type="button">Undo ban</button></div>
 
