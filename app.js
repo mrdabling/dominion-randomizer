@@ -979,8 +979,11 @@
   function renderChecklist() {
     if (!K.length) {
       $('notes').innerHTML = '<div class="hint">The setup checklist appears after a kingdom is generated.</div>';
+      $('setupsum').textContent = 'Extra piles, tokens, and special rules';
       return;
     }
+    var n = notes.length;
+    $('setupsum').textContent = n ? (n + (n === 1 ? ' item' : ' items') + ' · ' + ($('players').value || 4) + ' players') : 'Standard setup only';
     var GN = { p: 'Piles to add', t: 'Tokens, mats and player items', s: 'Special setup and rules' };
     var html = '<div class="hint">Scaled for ' + ($('players').value || 4) + ' players. Anything not listed here uses the standard Dominion setup.</div>';
     ['p', 't', 's'].forEach(function (cat) {
