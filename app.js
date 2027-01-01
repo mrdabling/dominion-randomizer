@@ -1574,7 +1574,8 @@
     else ruleStack = [name];
     renderRulesContent(name);
     openSheet('rmodal');
-    $('rclose').focus();
+    var sh = $('rmodal').querySelector('.sheet');
+    if (sh) sh.focus();
   }
   function closeRules() {
     ruleStack = [];
@@ -2219,7 +2220,8 @@
     renderScoreboard();
     renderLogForm();
     openSheet('scoremodal');
-    $('scclose').focus();
+    var sh = $('scoremodal').querySelector('.sheet');
+    if (sh) sh.focus();
   }
   function closeScoreboard() {
     scEditing = false;
@@ -3054,7 +3056,6 @@
 
   /* ---- Event Bindings ---- */
   $('go').addEventListener('click', function () { clearJp(); gen(); });
-  $('rclose').addEventListener('click', closeRules);
   $('rback').addEventListener('click', function () {
     if (ruleStack.length > 1) {
       ruleStack.pop();
@@ -3070,7 +3071,6 @@
 
   // Search & Swap events
   $('opensearch').addEventListener('click', function () { openSearch(null); });
-  $('sclose').addEventListener('click', closeSearch);
   $('sinput').addEventListener('input', renderSearchList);
   $('slist').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-sidx]') : null;
@@ -3089,7 +3089,6 @@
 
   // Turn Order events (synced with active Scoreboard party)
   $('firstbtn').addEventListener('click', openFirstPlayer);
-  $('fclose').addEventListener('click', closeFirstPlayer);
   $('fpgo').addEventListener('click', randomizeSeatingOrder);
   $('fppartysel').addEventListener('change', function () {
     activePartyId = $('fppartysel').value;
@@ -3100,7 +3099,6 @@
 
   // Scoreboard & Party events
   $('scorebar').addEventListener('click', function () { openScoreboard(false); });
-  $('scclose').addEventListener('click', closeScoreboard);
   $('partysel').addEventListener('change', function () {
     activePartyId = $('partysel').value;
     syncPlayerNamesFromParty();
@@ -3528,10 +3526,9 @@
     save();
     scrollKingdom();
   }
-  function openJust() { openSheet('jmodal'); $('jclose').focus(); }
+  function openJust() { openSheet('jmodal'); var sh = $('jmodal').querySelector('.sheet'); if (sh) sh.focus(); }
   function closeJust() { closeSheet('jmodal', $('dice')); }
   $('dice').addEventListener('click', openJust);
-  $('jclose').addEventListener('click', closeJust);
 
   // Copy, Share, Save, History
   $('copy').addEventListener('click', function () { copyText(txt(), 'Copied kingdom text.', $('copy')); });
