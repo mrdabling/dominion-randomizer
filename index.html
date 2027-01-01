@@ -290,11 +290,7 @@
     </button>
     <button class="s" id="firstbtn" type="button">
       <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20l-2-10-4.5 4L12 5l-3.5 7L4 8l-2 10z"/></svg></span>
-      Who goes first?
-    </button>
-    <button class="s" id="scorebtn" type="button">
-      <span class="ico"><svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
-      Scoreboard
+      Turn order
     </button>
   </div>
 
@@ -476,19 +472,24 @@
     </div>
   </div>
 
-  <!-- First Player Picker Sheet -->
+  <!-- Turn Order Sheet -->
   <div id="fmodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ftitle">
       <div class="grab" aria-hidden="true"></div>
       <div class="top">
-        <div class="top-left"><b id="ftitle">Who goes first?</b></div>
-        <button class="s sheet-close" id="fclose" type="button" aria-label="Close first player picker">Close</button>
+        <div class="top-left"><b id="ftitle">Turn order</b></div>
+        <button class="s sheet-close" id="fclose" type="button" aria-label="Close turn order">Close</button>
       </div>
       <div class="fp-body">
-        <div class="hint" style="margin-top:0">Tap any name to rename, then roll to pick the starting player.</div>
-        <div class="fp-players" id="fplist"></div>
+        <div class="fp-party-row">
+          <span class="fp-party-label" id="fppartylabel"></span>
+          <select id="fppartysel" aria-label="Select party" hidden></select>
+        </div>
         <div class="fp-result" id="fpresult" aria-live="polite"></div>
-        <button id="fpgo" type="button">Pick First Player</button>
+        <div class="fp-reason" id="fpreason"></div>
+        <div class="fp-subhead">Clockwise turn order</div>
+        <div class="fp-order" id="fplist"></div>
+        <button id="fpgo" type="button">Randomize Seating Order</button>
       </div>
     </div>
   </div>
@@ -533,6 +534,7 @@
           </div>
           <div class="hint" style="margin-top:0">Enter VP scores (optional) and tap the crown to pick winner(s). Uncheck anyone sitting out.</div>
           <div id="scformrows" class="sc-form-rows"></div>
+          <div id="sctie" class="sc-tie" hidden></div>
           <input type="text" id="scnote" class="sc-form-note" maxlength="60" placeholder="Optional note (e.g. Colony game, 3-pile end)" aria-label="Game note">
           <div class="sc-form-acts">
             <button id="scsave" type="button">Save Result</button>
