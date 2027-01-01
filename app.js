@@ -26,7 +26,6 @@
     unlock: '<svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.4-2"/></svg>',
     more: '<svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>',
     swap: '<svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>',
-    book: '<svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     ban: '<svg class="svg-ico sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>',
     check: '<svg class="svg-ico xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     copy: '<svg class="svg-ico xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
@@ -949,7 +948,6 @@
     var isLocked = !isL && !!locked[c.name];
     var lockBtn = isL ? '' : '<button type="button" class="s btn-ico' + (isLocked ? ' locked-on' : '') + '" data-a="lock" data-i="' + i + '" aria-pressed="' + (isLocked ? 'true' : 'false') + '" aria-label="' + (isLocked ? 'Unlock ' : 'Lock ') + esc(plain) + '" title="' + (isLocked ? 'Unlock' : 'Lock') + '">' + (isLocked ? SVG.lock : SVG.unlock) + '</button>';
     var popBtns = '<button type="button" class="s" data-a="swap" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '">' + SVG.swap + ' Swap ' + (isL ? 'landscape' : 'card') + '…</button>' +
-      '<button type="button" class="s" data-a="rules" data-n="' + esc(c.name) + '">' + SVG.book + ' Rules</button>' +
       '<button type="button" class="s danger" data-a="ban" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '">' + SVG.ban + ' Ban</button>';
     var more = '<div class="menu"><button type="button" class="s btn-ico" data-a="more" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '" aria-expanded="false" aria-label="More actions for ' + esc(plain) + '" title="More">' + SVG.more + '</button><div class="pop">' + popBtns + '</div></div>';
 
@@ -3188,7 +3186,6 @@
       var a = btn.getAttribute('data-a');
       var i = +btn.getAttribute('data-i');
       var l = btn.getAttribute('data-l') == '1';
-      if (a === 'rules') { closeMenus(); openRules(btn.getAttribute('data-n'), false); return; }
       if (a === 'more') {
         var m = btn.parentNode, open = m.className.indexOf('open') < 0;
         closeMenus();
