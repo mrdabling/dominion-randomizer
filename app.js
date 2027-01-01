@@ -1997,8 +1997,9 @@
     if (!el) return;
     var p = activeParty();
     var st = computeStandings(p);
+    var badge = '<span class="party-badge">' + esc(p.name) + '</span> ';
     if (!st.totalGames) {
-      el.textContent = p.name + ' · ' + p.players.length + ' players · No games logged yet';
+      el.innerHTML = badge + esc(p.players.length + ' players · No games logged yet');
       return;
     }
     var top = st.rows[0];
@@ -2009,7 +2010,7 @@
         ? (' · Tied lead (' + top.wins + (top.wins === 1 ? ' win' : ' wins') + ')')
         : (' · ' + top.name + ' leads (' + top.wins + (top.wins === 1 ? ' win' : ' wins') + ')');
     }
-    el.textContent = p.name + ' · ' + st.totalGames + (st.totalGames === 1 ? ' game' : ' games') + lead;
+    el.innerHTML = badge + esc(st.totalGames + (st.totalGames === 1 ? ' game' : ' games') + lead);
   }
 
   function renderPartySelect() {

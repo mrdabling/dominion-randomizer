@@ -422,7 +422,7 @@ summary:active { background: var(--accent-soft); }
   opacity: 0.72;
 }
 details[open] > summary .chev { transform: rotate(45deg); }
-#setsum, #optsum, #stdsum, #histsun, #savedsum, #guidesum, #setupsum {
+#setsum, #optsum, #stdsum, #histsun, #savedsum, #guidesum, #setupsum, #scoresum {
   font-weight: 500;
   margin-top: 2px;
   color: var(--ink-2);
@@ -1786,20 +1786,23 @@ input[type="checkbox"].sw:checked:after { transform: translateX(20px); }
   margin-bottom: 6px;
 }
 .fp-party-label {
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--ink-2);
-  padding: 4px 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  border: 1px solid var(--gold-line);
 }
 #fppartysel {
-  min-height: 36px;
-  padding: 4px 10px;
-  font-size: 14px;
-  font-weight: 650;
+  min-height: 38px;
+  padding: 4px 12px;
+  font-size: 15px;
+  font-weight: 700;
   border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--gold-line);
 }
 .fp-result {
   text-align: center;
@@ -1989,55 +1992,44 @@ button.s.pick-reroll {
   gap: 4px;
 }
 
-/* Scoreboard summary bar (matches collapsible card rhythm) */
+/* Scoreboard summary bar (matches collapsible details cards) */
 #scorebar {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  margin: 10px 0;
+  padding: 6px 12px 10px;
+  margin: 0 0 8px;
   background: var(--surface-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  color: var(--ink);
+  color: var(--accent);
   text-align: left;
-  font-weight: normal;
-  min-height: 54px;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  min-height: 60px;
 }
 #scorebar:hover {
   border-color: var(--border-strong);
   filter: none;
 }
-#scorebar .sum-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+#scorebar:active {
   background: var(--accent-soft);
+}
+.party-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--gold-line);
   color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-#scorebar .sumlabel {
-  flex: 1;
-  min-width: 0;
-}
-#scorebar .sumtitle {
-  font-family: Cinzel, serif;
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  display: block;
-}
-#scorebar .chev-r {
-  color: var(--ink-3);
-  flex: none;
-  display: inline-flex;
-  align-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  vertical-align: baseline;
 }
 
 /* Scoreboard Bottom Sheet */
@@ -2061,6 +2053,11 @@ button.s.pick-reroll {
   flex: 1;
   min-width: 0;
   min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--gold-line);
 }
 .sc-partybar button.s {
   min-height: 44px;
