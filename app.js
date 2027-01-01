@@ -323,15 +323,9 @@
     }
     return f + pen;
   }
-  function poolHas(t) { return pool().some(function (c) { return c.tags.indexOf(t) >= 0; }); }
-  function poolAtk() { return pool().filter(isAtk).length; }
-
   function issues(k) {
-    var g = activeGenre(), out = [], sets = {};
+    var out = [], sets = {};
     k.forEach(function (c) { sets[c.set] = 1; });
-    if ($('genre').value === 'Surprise Me' && !picked) {
-      out.push('Surprise Me could not find a genre this pool fully supports, so the kingdom is as close as the cards allow.');
-    }
     var ns = Object.keys(sets).length;
     if (minSetsReq > 1 && ns < minSetsReq) out.push('This kingdom uses ' + ns + ' expansion' + (ns == 1 ? '' : 's') + ' out of ' + minSetsReq + ' selected.');
     if ($('cheap').checked) {
@@ -339,50 +333,6 @@
       if (ch < 2) out.push('Need 2+ cheap cards is on, but this kingdom has only ' + ch + '.');
     }
     if ($('noattack').checked && att(k)) out.push('No Attacks is on, but this kingdom still has an Attack.');
-    if (g === 'Engine' && (!cnt(k, 'v') || !cnt(k, 'd'))) out.push('Engine wants at least one Village and one Draw card.');
-    if (g === 'Big Money+' && cnt(k, 'v') > 2) out.push('Big Money+ prefers few Villages.');
-    if (g === 'Big Money+' && cnt(k, 'm')) out.push('Big Money+ prefers no multipliers.');
-    if (g === 'Attack-heavy' && att(k) < 3) out.push('Attack-heavy wants at least 3 Attacks. This pool can supply ' + poolAtk() + '.');
-    if (g === 'Attack-heavy' && att(k) > 5) out.push('Attack-heavy prefers about 4 or 5 Attacks. This kingdom has ' + att(k) + '.');
-    if (g === 'Attack-heavy' && !cnt(k, 't') && !cnt(k, 'r')) out.push('Attack-heavy wants a trasher or a defense card. This pool has ' + (pool().some(function (c) { return c.tags.indexOf('t') >= 0 || c.tags.indexOf('r') >= 0; }) ? 'some' : 'none') + '.');
-    if (g !== 'Any (pure random)') {
-      var ob = k.filter(openBuy).length;
-      if (ob < 2) out.push('This genre prefers at least 2 cheap opening cards that do not need a Potion. This kingdom has ' + ob + '. This pool can supply ' + pool().filter(openBuy).length + '.');
-    }
-    if (g === 'Peaceful' && (att(k) || cnt(k, 'c'))) out.push('Peaceful wants no Attacks and no Curse-givers.');
-    if (g === 'Trash & Build' && !cnt(k, 't')) out.push('Trash & Build wants at least one Trasher.');
-    if (g === 'Curse Fest' && !cnt(k, 'c')) out.push('Curse Fest wants at least one Curser. This pool has ' + (poolHas('c') ? 'some' : 'none') + '.');
-    if (g === 'Alt-VP / Gardens-style' && !cnt(k, 'x')) out.push('Alt-VP wants at least one Alt-VP card. This pool has ' + (poolHas('x') ? 'some' : 'none') + '.');
-    if (g === 'Villages & Multipliers' && (!cnt(k, 'm') || !cnt(k, 'v'))) out.push('Villages & Multipliers wants a Village and a Multiplier. This pool has ' + (poolHas('m') ? 'a multiplier' : 'no multiplier') + '.');
-    if (g === 'Sloggy / Draw-light' && cnt(k, 'd') > 3) out.push('Sloggy prefers little draw.');
-    if (g === 'Quick Setup') {
-      var xs = k.filter(extraSetup);
-      if (xs.length) out.push('Quick Setup wants no extra piles, tokens, or mats. These cards need extra setup: ' + xs.map(function (c) { return c.name; }).join(', ') + '.');
-    }
-    if (g === 'Beginner Friendly') {
-      var hs = k.filter(harshAtk), sm = k.filter(simpleCard).length;
-      if (hs.length) out.push('Beginner Friendly avoids harsh Attacks. This kingdom still has ' + hs.map(function (c) { return c.name; }).join(', ') + '.');
-      if (sm < k.length) out.push('Beginner Friendly wants only simple cards. This kingdom has ' + sm + ' simple cards out of ' + k.length + '.');
-      if (!cnt(k, 'd') && !cnt(k, '$')) out.push('Beginner Friendly wants a clear way to build, such as draw or money.');
-    }
-    if (g === 'Treasure Hunt') {
-      var tr = k.filter(isTreasure).length, tp = k.filter(treasurePlay).length;
-      if (tr < 3) out.push('Treasure Hunt wants at least 3 special Treasures. This pool can supply ' + pool().filter(isTreasure).length + '.');
-      if (tp < 2) out.push('Treasure Hunt wants at least 2 cards that interact with Treasures. This pool can supply ' + pool().filter(treasurePlay).length + '.');
-    }
-    if (g === 'Pile Race') {
-      if (cnt(k, 'b') < 2) out.push('Pile Race wants at least 2 cards with +Buy. This pool can supply ' + pool().filter(function (c) { return c.tags.indexOf('b') >= 0; }).length + '.');
-      if (cnt(k, 'g') < 2) out.push('Pile Race wants at least 2 gainers. This pool can supply ' + pool().filter(function (c) { return c.tags.indexOf('g') >= 0; }).length + '.');
-      if (k.filter(cheapCard).length < 4) out.push('Pile Race wants at least 4 cheap cards.');
-    }
-    if (g === 'Long Game') {
-      if (k.filter(longCard).length < 3) out.push('Long Game wants at least 3 Duration or later-payoff cards. This pool can supply ' + pool().filter(longCard).length + '.');
-      if (!cnt(k, '$')) out.push('Long Game wants at least one money card.');
-      if (!cnt(k, 'd')) out.push('Long Game wants at least one draw card.');
-      if ($('lcount').value * 1 > 0 && sel().indexOf('Renaissance') >= 0 && !LS.some(function (l) { return l.kind === 'Project'; })) {
-        out.push('Long Game wants a Project when Renaissance and Landscapes are available.');
-      }
-    }
     return out;
   }
 
@@ -1321,7 +1271,7 @@
     if (snap.picks || !(snap.notes && snap.notes.map)) setup();
     else notes = snap.notes;
     render();
-    showWarn(snap.warn || '');
+    showWarn(K.length ? issues(K).join(' ') : '');
     showOpts();
     showH();
     showS();
