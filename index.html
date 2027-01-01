@@ -263,7 +263,6 @@
     <div id="info" aria-live="polite"></div>
   </details>
   <div id="warn" role="status" aria-live="polite"></div>
-  <div id="banbar"><span id="banmsg"></span><button class="s" id="undoban" type="button">Undo ban</button></div>
 
   <div class="khead" id="kingdom">
     <h2>Kingdom</h2>
@@ -428,7 +427,7 @@
   <!-- Rules Sheet -->
   <div id="rmodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle" tabindex="-1">
-      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="grab" data-sheet-close aria-label="Dismiss Rules"></button>
       <div class="top">
         <div class="top-left">
           <button class="s sheet-back" id="rback" type="button" hidden aria-label="Back to previous card">
@@ -439,13 +438,14 @@
         </div>
       </div>
       <div id="rbody"></div>
+      <button type="button" class="sr-only sheet-sr-close" data-sheet-close>Close Rules</button>
     </div>
   </div>
 
   <!-- Just Play Sheet -->
   <div id="jmodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jtitle" tabindex="-1">
-      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="grab" data-sheet-close aria-label="Dismiss Just Play"></button>
       <div class="top">
         <div class="top-left"><b id="jtitle">Just Play</b></div>
       </div>
@@ -468,13 +468,14 @@
         </div>
         <div id="jpnote" class="hint"></div>
       </div>
+      <button type="button" class="sr-only sheet-sr-close" data-sheet-close>Close Just Play</button>
     </div>
   </div>
 
   <!-- Card Search / Swap Picker Sheet -->
   <div id="smodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" tabindex="-1">
-      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="grab" data-sheet-close aria-label="Dismiss card search"></button>
       <div class="top">
         <div class="top-left"><b id="stitle">Search cards</b></div>
       </div>
@@ -483,13 +484,14 @@
       </div>
       <div id="smeta" class="hint" style="margin-top:0;margin-bottom:6px"></div>
       <div id="slist"></div>
+      <button type="button" class="sr-only sheet-sr-close" data-sheet-close>Close card search</button>
     </div>
   </div>
 
   <!-- Turn Order Sheet -->
   <div id="fmodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ftitle" tabindex="-1">
-      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="grab" data-sheet-close aria-label="Dismiss Turn order"></button>
       <div class="top">
         <div class="top-left"><b id="ftitle">Turn order</b></div>
       </div>
@@ -502,15 +504,17 @@
         <div class="fp-reason" id="fpreason"></div>
         <div class="fp-subhead">Clockwise turn order</div>
         <div class="fp-order" id="fplist"></div>
+        <div id="fpempty" class="fp-empty" hidden></div>
         <button id="fpgo" type="button">Randomize Seating Order</button>
       </div>
+      <button type="button" class="sr-only sheet-sr-close" data-sheet-close>Close Turn order</button>
     </div>
   </div>
 
   <!-- Scoreboard Sheet -->
   <div id="scoremodal" class="modal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sctitle" tabindex="-1">
-      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="grab" data-sheet-close aria-label="Dismiss Scoreboard"></button>
       <div class="top">
         <div class="top-left"><b id="sctitle">Scoreboard</b></div>
       </div>
@@ -570,20 +574,23 @@
           <button class="s" id="scbackupbtn" type="button">Backup</button>
         </div>
       </div>
+      <button type="button" class="sr-only sheet-sr-close" data-sheet-close>Close Scoreboard</button>
+    </div>
+  </div>
+
+  <!-- Floating Toast (layers above dock and modal sheets) -->
+  <div id="toastmsg" role="status" aria-live="polite" aria-hidden="true">
+    <div class="toast-clip">
+      <div class="toast-pill">
+        <span id="toasttext"></span>
+        <button class="s" id="toastundo" type="button" hidden>Undo</button>
+        <button class="s" id="toastrefresh" type="button" hidden>Reload</button>
+      </div>
     </div>
   </div>
 
   <!-- Frosted Bottom Dock -->
   <div id="dock">
-    <div id="toastmsg" role="status" aria-live="polite" aria-hidden="true">
-      <div class="toast-clip">
-        <div class="toast-pill">
-          <span id="toasttext"></span>
-          <button class="s" id="toastundo" type="button" hidden>Undo</button>
-          <button class="s" id="toastrefresh" type="button" hidden>Refresh</button>
-        </div>
-      </div>
-    </div>
     <div id="dockwarn" role="status" aria-live="polite" hidden></div>
     <div class="in">
       <button class="big" id="go" type="button">Generate Kingdom</button>
@@ -602,7 +609,13 @@
   </div>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
-  <script src="rules.js" defer></script>
+  <script src="js/core.js"></script>
+  <script src="js/migrations.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/scoreboard.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

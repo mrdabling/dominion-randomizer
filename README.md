@@ -106,7 +106,7 @@ Until a kingdom is generated, the Kingdom section asks you to tap Generate Kingd
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `styles.css`, `data.js`, `app.js`, `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `Icons`, `fonts`, and `splash` folders next to `index.html`. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer without offline caching.
+Open `index.html` in a browser, or serve the repository folder with any static file server. Keep `styles.css`, `data.js`, `rules.js`, `manifest.webmanifest`, `service-worker.js`, and the `js`, `Icons`, `fonts`, and `splash` folders next to `index.html`. The service worker needs a local server or the live site. Opening the file directly still runs the randomizer without offline caching.
 
 ## Rules pop-up
 

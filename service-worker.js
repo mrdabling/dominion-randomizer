@@ -1,10 +1,17 @@
-const VERSION = 'dominion-iphone-33';
+const VERSION = 'dominion-iphone-34';
 const PRECACHE = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
-  "./app.js",
+  "./js/core.js",
+  "./js/migrations.js",
+  "./js/storage.js",
+  "./js/engine.js",
+  "./js/scoreboard.js",
+  "./js/sheets.js",
+  "./js/header.js",
+  "./js/app.js",
   "./rules.js",
   "./manifest.webmanifest",
   "./fonts/Cinzel.woff2",
@@ -69,7 +76,6 @@ self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(VERSION)
       .then(function (cache) { return cache.addAll(PRECACHE); })
-      .then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -85,10 +91,9 @@ self.addEventListener('activate', function (e) {
 
 function fresh(req) {
   return fetch(req, { cache: 'no-store' }).then(function (res) {
-    if (res && res.ok) {
-      var copy = res.clone();
-      caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
-    }
+    if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+    var copy = res.clone();
+    caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
     return res;
   });
 }
@@ -98,9 +103,9 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   var path = url.pathname;
-  var updateFirst = e.request.mode === 'navigate' ||
-    //(index.html|styles.css|data.js|app.js|rules.js|manifest.webmanifest|service-worker.js)?$/.test(path) ||
-    /.(html|css|js|webmanifest)$/.test(path);
+  var isRules = /\/rules\.js$/.test(path);
+  var updateFirst = !isRules && (e.request.mode === 'navigate' ||
+    /\.(html|css|js|webmanifest)$/.test(path));
   if (updateFirst) {
     e.respondWith(
       fresh(e.request).catch(function () {
