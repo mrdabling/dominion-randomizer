@@ -3664,43 +3664,57 @@
     else el.classList.add('sw');
   });
 
-  // Smooth Apple-style Large Title -> Compact frosted navbar morph on scroll
+  // Seamless single-title Large Header -> Compact frosted navbar morph on scroll
   (function () {
-    var hero = document.querySelector('header.hero'), nav = $('navbar'), navTitle = $('navtitle'), tick = false;
+    var hero = document.querySelector('header.hero'), heroTitle = $('herotitle');
+    var nav = $('navbar'), navInner = nav ? nav.querySelector('.navbar-inner') : null, navTitle = $('navtitle');
+    var tick = false, heroCenterY = 0, navCenterY = 0, travel = 43, targetScale = 0.68;
     function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
     function smooth(v) { var t = clamp01(v); return t * t * (3 - 2 * t); }
+    function measure() {
+      if (!heroTitle || !navInner || !navTitle) return;
+      var hr = heroTitle.getBoundingClientRect();
+      var nr = navInner.getBoundingClientRect();
+      heroCenterY = hr.top + (window.scrollY || 0) + hr.height / 2;
+      navCenterY = nr.top + nr.height / 2;
+      travel = Math.max(1, heroCenterY - navCenterY);
+      var largeFs = parseFloat(getComputedStyle(heroTitle).fontSize) || 24;
+      var compactFs = 16.32;
+      var natW = navTitle.scrollWidth || navTitle.offsetWidth || 240;
+      var availW = Math.max(140, nr.width - 108);
+      targetScale = Math.min(1, compactFs / largeFs, availW / natW);
+    }
     function sync() {
       tick = false;
-      var y = Math.max(0, window.scrollY || 0);
-      var span = Math.max(64, (hero.offsetHeight || 104) - 24);
-      var p = clamp01(y / span);
+      var rawY = window.scrollY || 0;
+      var y = Math.max(0, rawY);
+      var p = clamp01(y / travel);
+      var dy = rawY < 0 ? (travel - rawY) : (travel * (1 - p));
+      var sc = 1 - (1 - targetScale) * smooth(p);
 
-      var heroMetaO = 1 - smooth(p / 0.52);
-      var heroTitleO = 1 - smooth((p - 0.14) / 0.56);
-      var navGlass = smooth((p - 0.06) / 0.66);
-      var navPill = 1 - smooth((p - 0.08) / 0.54);
-      var navTitleP = smooth((p - 0.42) / 0.50);
+      var heroMetaO = 1 - smooth(p / 0.65);
+      var navGlass = smooth((p - 0.12) / 0.78);
+      var navPill = 1 - smooth((p - 0.10) / 0.60);
 
       hero.style.setProperty('--hero-p', p.toFixed(4));
       hero.style.setProperty('--hero-meta-o', heroMetaO.toFixed(4));
-      hero.style.setProperty('--hero-title-o', heroTitleO.toFixed(4));
 
+      nav.style.setProperty('--title-dy', dy.toFixed(2) + 'px');
+      nav.style.setProperty('--title-scale', sc.toFixed(4));
       nav.style.setProperty('--nav-glass', navGlass.toFixed(4));
       nav.style.setProperty('--nav-pill', navPill.toFixed(4));
-      nav.style.setProperty('--nav-title', navTitleP.toFixed(4));
 
-      var on = navGlass > 0.12;
-      nav.classList.toggle('on', on);
-      if (navTitle) navTitle.setAttribute('aria-hidden', navTitleP > 0.5 ? 'false' : 'true');
+      nav.classList.toggle('on', navGlass > 0.12);
     }
+    function onLayout() { measure(); sync(); }
     window.addEventListener('scroll', function () {
       if (tick) return;
       tick = true;
       requestAnimationFrame(sync);
     }, { passive: true });
-    window.addEventListener('resize', sync);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
-    sync();
+    window.addEventListener('resize', onLayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onLayout);
+    onLayout();
   })();
 
   // Fix iOS touchstart scroll-shrink bug: cancel .pressed as soon as finger moves > 8px

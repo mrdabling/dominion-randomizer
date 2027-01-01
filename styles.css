@@ -193,8 +193,9 @@ body.rulock {
 /* Sticky frosted iOS title bar (always-pinned corner actions + scroll-linked frosted glass) */
 .navbar {
   --nav-glass: 0;
-  --nav-title: 0;
   --nav-pill: 1;
+  --title-dy: 43px;
+  --title-scale: 1;
   position: fixed;
   top: 0;
   left: 0;
@@ -235,22 +236,24 @@ body.rulock {
 }
 .navbar-title {
   position: absolute;
-  left: 52px;
-  right: 52px;
+  left: 50%;
+  top: 50%;
+  margin: 0;
   text-align: center;
   font-family: Cinzel, serif;
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: clamp(22px, 6vw, 27px);
   letter-spacing: 0.04em;
+  line-height: 1.15;
   color: var(--accent);
-  text-shadow: var(--nav-shadow);
   pointer-events: none;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: var(--nav-title);
-  transform: translate3d(0, calc((1 - var(--nav-title)) * 8px), 0) scale(calc(0.95 + var(--nav-title) * 0.05));
-  will-change: transform, opacity;
+  transform-origin: center center;
+  transform: translate3d(-50%, calc(-50% + var(--title-dy)), 0) scale(var(--title-scale));
+  will-change: transform;
+}
+.navbar.on .navbar-title {
+  text-shadow: var(--nav-shadow);
 }
 .navbar .icon-btn {
   position: relative;
@@ -280,11 +283,10 @@ body.rulock {
   z-index: -1;
 }
 
-/* Hero header (smooth Apple Large Title scroll morph) */
+/* Hero header (seamless single-title scroll morph into compact navbar) */
 header.hero {
   --hero-p: 0;
   --hero-meta-o: 1;
-  --hero-title-o: 1;
   position: relative;
   text-align: center;
   margin: 0 calc(-1 * max(14px, env(safe-area-inset-right))) 10px calc(-1 * max(14px, env(safe-area-inset-left)));
@@ -318,18 +320,17 @@ header.hero {
   background: var(--accent);
   transform: rotate(45deg);
 }
-header.hero h1 {
+.hero-title-spacer {
   margin: 0;
   font-family: Cinzel, serif;
   font-weight: 600;
   font-size: clamp(22px, 6vw, 27px);
   letter-spacing: 0.04em;
-  color: var(--accent);
   line-height: 1.15;
-  transform-origin: center top;
-  opacity: var(--hero-title-o);
-  transform: translate3d(0, calc(var(--hero-p) * -10px), 0) scale(calc(1 - var(--hero-p) * 0.14));
-  will-change: transform, opacity;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 .eyebrow {
   font-family: Cinzel, serif;
