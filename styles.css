@@ -2192,26 +2192,18 @@ button.s.danger {
 }
 .sc-prow {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 76px 44px;
+  grid-template-columns: minmax(0, 1fr) auto 86px;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 7px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-}
-.sc-prow.out {
-  opacity: 0.48;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 .sc-prow.winner {
   border-color: var(--gold-line);
   background: var(--accent-soft);
-}
-.sc-pin {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--accent-fill);
 }
 .sc-pname {
   font-weight: 650;
@@ -2221,6 +2213,18 @@ button.s.danger {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.sc-win-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.sc-prow.winner .sc-win-ico {
+  opacity: 1;
+  transform: scale(1);
+}
 .sc-vp {
   width: 100%;
   min-width: 0;
@@ -2228,25 +2232,7 @@ button.s.danger {
   padding: 4px 6px;
   text-align: center;
   font-weight: 700;
-  font-size: 15px;
-}
-.sc-crown {
-  min-width: 44px;
-  min-height: 40px;
-  padding: 0;
-  margin: 0;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-2);
-  color: var(--ink-3);
-  border: 1px solid var(--border);
-}
-.sc-crown[aria-pressed="true"] {
-  background: var(--accent-fill);
-  color: var(--accent-ink);
-  border-color: var(--accent-fill);
+  font-size: 16px;
 }
 .sc-tie {
   display: flex;

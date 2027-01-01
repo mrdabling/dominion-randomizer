@@ -1897,7 +1897,7 @@
     var bestFirst = prevState.first;
 
     for (var attempt = 0; attempt < 8; attempt++) {
-      var candSeat = shuffleArr(p.players);
+      var candSeat = shuffleArr(p.seatOrder);
       var candFirst = info.candidates.length > 1
         ? info.candidates[Math.floor(Math.random() * info.candidates.length)]
         : info.candidates[0];
@@ -1916,7 +1916,7 @@
   }
 
   /* ---- Party-Based Scoreboard ---- */
-  var scEditing = false, scLogging = false, scDeleteArmed = false, scManualWinner = false;
+  var scEditing = false, scLogging = false, scDeleteArmed = false;
   var scTieState = { top: {}, bottom: {} };
   var lastDeletedMatch = null;
 
@@ -2041,9 +2041,8 @@
     var rows = [].slice.call($('scformrows').querySelectorAll('.sc-prow'));
     var scored = [];
     rows.forEach(function (r, idx) {
-      var chk = r.querySelector('.sc-pin');
       var inp = r.querySelector('.sc-vp');
-      if (!chk || !chk.checked || !inp) return;
+      if (!inp) return;
       var raw = inp.value.trim();
       if (raw !== '' && !isNaN(Number(raw))) {
         scored.push({ idx: idx, name: p.players[idx] || ('Player ' + (idx + 1)), vp: Number(raw), row: r });
@@ -2082,25 +2081,25 @@
       return;
     }
 
-    function blockHtml(group, title, sub, players, stateMap, sameLabel) {
+    function blockHtml(group, title, sub, players, stateMap) {
       var anyOn = players.some(function (pl) { return !!stateMap[pl.name]; });
-      var pills = players.map(function (pl) {
+      var pills = '<button type="button" class="sc-tie-pill' + (!anyOn ? ' on' : '') + '" data-tiegroup="' + group + '" data-tiesame="1" aria-pressed="' + (!anyOn ? 'true' : 'false') + '">True tie (same turns)</button>';
+      pills += players.map(function (pl) {
         var on = !!stateMap[pl.name];
-        return '<button type="button" class="sc-tie-pill' + (on ? ' on' : '') + '" data-tiegroup="' + group + '" data-tiename="' + esc(pl.name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(pl.name) + '</button>';
+        return '<button type="button" class="sc-tie-pill' + (on ? ' on' : '') + '" data-tiegroup="' + group + '" data-tiename="' + esc(pl.name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(pl.name) + ' had more turns</button>';
       }).join('');
-      pills += '<button type="button" class="sc-tie-pill' + (!anyOn ? ' on' : '') + '" data-tiegroup="' + group + '" data-tiesame="1" aria-pressed="' + (!anyOn ? 'true' : 'false') + '">' + esc(sameLabel) + '</button>';
       return '<div class="sc-tie-block"><div class="sc-tie-title">' + esc(title) + '</div><div class="sc-tie-sub">' + esc(sub) + '</div><div class="sc-tie-pills">' + pills + '</div></div>';
     }
 
     var html = '';
     if (info.sameGroup) {
-      html += blockHtml('both', 'Tie-breaker (' + info.maxVp + ' VP)', 'Who had the most turns? Fewer turns wins; more turns goes first next round.', info.top, scTieState.top, 'Same turns (tie)');
+      html += blockHtml('both', 'Tie (' + info.maxVp + ' VP)', 'Was there a successful tiebreaker (fewer turns wins, more turns goes first next round) or a true tie?', info.top, scTieState.top);
     } else {
       if (info.top.length) {
-        html += blockHtml('top', 'Winner tie-breaker (' + info.maxVp + ' VP)', 'Who had the most turns? (Fewer turns wins)', info.top, scTieState.top, 'Same turns (shared win)');
+        html += blockHtml('top', 'Tie for 1st (' + info.maxVp + ' VP)', 'Was there a successful tiebreaker (fewer turns wins) or a true tie?', info.top, scTieState.top);
       }
       if (info.bottom.length) {
-        html += blockHtml('bottom', 'Last place tie-breaker (' + info.minVp + ' VP)', 'Who had the most turns? (More turns goes first next round)', info.bottom, scTieState.bottom, 'Same turns (random next)');
+        html += blockHtml('bottom', 'Tie for last place (' + info.minVp + ' VP)', 'Was there a tiebreaker (more turns goes first next round) or a true tie?', info.bottom, scTieState.bottom);
       }
     }
     box.innerHTML = html;
@@ -2110,33 +2109,19 @@
   function autoHighlightScoreWinners() {
     var info = getScoreFormTieInfo();
     renderTieBreakerUI(info);
-    if (scManualWinner) return;
     var rows = [].slice.call($('scformrows').querySelectorAll('.sc-prow'));
     var p = activeParty();
-    var anyVp = info.scored.length > 0;
+    var anyVp = info.scored.length >= 2;
     var maxVp = anyVp ? info.maxVp : -Infinity;
-    if (!anyVp && rows.length) {
-      // Single scored player still auto-highlights
-      rows.forEach(function (r) {
-        var chk = r.querySelector('.sc-pin'), inp = r.querySelector('.sc-vp');
-        if (!chk || !chk.checked || !inp) return;
-        var raw = inp.value.trim();
-        if (raw !== '' && !isNaN(Number(raw))) { anyVp = true; var v = Number(raw); if (v > maxVp) maxVp = v; }
-      });
-    }
     var topMarked = info.top.filter(function (x) { return !!scTieState.top[x.name]; });
     var resolveTopTie = info.top.length > 1 && topMarked.length > 0 && topMarked.length < info.top.length;
 
     rows.forEach(function (r, idx) {
-      var chk = r.querySelector('.sc-pin');
       var inp = r.querySelector('.sc-vp');
-      var btn = r.querySelector('.sc-crown');
-      var active = !!(chk && chk.checked);
       var raw = inp ? inp.value.trim() : '';
       var nm = p.players[idx] || ('Player ' + (idx + 1));
-      var isTop = active && anyVp && raw !== '' && !isNaN(Number(raw)) && Number(raw) === maxVp;
+      var isTop = anyVp && raw !== '' && !isNaN(Number(raw)) && Number(raw) === maxVp;
       var isWin = isTop && (!resolveTopTie || !scTieState.top[nm]);
-      if (btn) btn.setAttribute('aria-pressed', isWin ? 'true' : 'false');
       r.classList.toggle('winner', isWin);
     });
   }
@@ -2146,7 +2131,6 @@
     $('scform').hidden = !scLogging;
     $('scnewbtn').hidden = scLogging;
     if (!scLogging) return;
-    scManualWinner = false;
     scTieState = { top: {}, bottom: {} };
     var ctx = [];
     if (K.length) {
@@ -2160,10 +2144,9 @@
     $('sctie').innerHTML = '';
     $('scformrows').innerHTML = p.players.map(function (nm, idx) {
       return '<div class="sc-prow" data-scrow="' + idx + '">' +
-        '<input type="checkbox" class="sc-pin" checked aria-label="Include ' + esc(nm) + '">' +
         '<span class="sc-pname">' + esc(nm) + '</span>' +
+        '<span class="sc-win-ico" aria-hidden="true">' + SVG.crown + '</span>' +
         '<input type="text" inputmode="numeric" pattern="-?[0-9]*" class="sc-vp" placeholder="VP" aria-label="' + esc(nm) + ' Victory Points">' +
-        '<button type="button" class="sc-crown" aria-pressed="false" aria-label="Mark ' + esc(nm) + ' as winner" title="Mark winner">' + SVG.crown + '</button>' +
         '</div>';
     }).join('');
   }
@@ -2268,58 +2251,39 @@
     var p = activeParty();
     var rows = [].slice.call($('scformrows').querySelectorAll('.sc-prow'));
     var scores = [];
-    var hasWinner = false;
     var tieInfo = getScoreFormTieInfo();
     rows.forEach(function (r, idx) {
-      var chk = r.querySelector('.sc-pin');
-      if (!chk || !chk.checked) return;
       var inp = r.querySelector('.sc-vp');
-      var btn = r.querySelector('.sc-crown');
       var raw = inp ? inp.value.trim() : '';
-      var vp = (raw !== '' && !isNaN(Number(raw))) ? Number(raw) : null;
-      var won = !!(btn && btn.getAttribute('aria-pressed') === 'true');
-      if (won) hasWinner = true;
+      if (raw === '' || isNaN(Number(raw))) return;
+      var vp = Number(raw);
       var nm = p.players[idx] || ('Player ' + (idx + 1));
-      var entryScore = { name: nm, vp: vp, won: won };
+      var entryScore = { name: nm, vp: vp, won: false };
       if (scTieState.top[nm] || scTieState.bottom[nm]) entryScore.moreTurns = true;
       scores.push(entryScore);
     });
-    if (!scores.length) { showToast('Include at least 1 player.'); return; }
-    if (!hasWinner) {
-      var maxVp = -Infinity, anyVp = false;
-      scores.forEach(function (s) {
-        if (typeof s.vp === 'number') { anyVp = true; if (s.vp > maxVp) maxVp = s.vp; }
-      });
-      if (anyVp) {
-        var topMarked = tieInfo.top.filter(function (x) { return !!scTieState.top[x.name]; });
-        var resolveTop = tieInfo.top.length > 1 && topMarked.length > 0 && topMarked.length < tieInfo.top.length;
-        scores.forEach(function (s) {
-          if (s.vp === maxVp && (!resolveTop || !scTieState.top[s.name])) s.won = true;
-        });
-        hasWinner = true;
-      }
-    }
-    if (!hasWinner) { showToast('Tap a crown to mark the winner (or enter VP scores).'); return; }
+    if (scores.length < 2) { showToast('Enter VP for at least 2 players.'); return; }
 
+    var maxVp = scores.reduce(function (mx, s) { return Math.max(mx, s.vp); }, -Infinity);
+    var topMarked = tieInfo.top.filter(function (x) { return !!scTieState.top[x.name]; });
+    var resolveTop = tieInfo.top.length > 1 && topMarked.length > 0 && topMarked.length < tieInfo.top.length;
+    scores.forEach(function (s) {
+      if (s.vp === maxVp && (!resolveTop || !scTieState.top[s.name])) s.won = true;
+    });
+
+    var minVp = scores.reduce(function (mn, s) { return Math.min(mn, s.vp); }, Infinity);
+    var mins = scores.filter(function (s) { return s.vp === minVp; });
     var losers = [];
-    var withVp = scores.filter(function (s) { return typeof s.vp === 'number' && !isNaN(s.vp); });
-    if (withVp.length) {
-      var minVp = withVp.reduce(function (mn, s) { return Math.min(mn, s.vp); }, Infinity);
-      var mins = withVp.filter(function (s) { return s.vp === minVp; });
-      if (mins.length === 1) {
-        losers = [mins[0].name];
-      } else {
-        var botMap = tieInfo.sameGroup ? scTieState.top : scTieState.bottom;
-        var botMarked = mins.filter(function (s) { return !!botMap[s.name]; });
-        if (botMarked.length > 0 && botMarked.length < mins.length) {
-          losers = botMarked.map(function (s) { return s.name; });
-        } else {
-          losers = mins.map(function (s) { return s.name; });
-        }
-      }
+    if (mins.length === 1) {
+      losers = [mins[0].name];
     } else {
-      var nonWin = scores.filter(function (s) { return !s.won; }).map(function (s) { return s.name; });
-      losers = nonWin.length ? nonWin : scores.map(function (s) { return s.name; });
+      var botMap = tieInfo.sameGroup ? scTieState.top : scTieState.bottom;
+      var botMarked = mins.filter(function (s) { return !!botMap[s.name]; });
+      if (botMarked.length > 0 && botMarked.length < mins.length) {
+        losers = botMarked.map(function (s) { return s.name; });
+      } else {
+        losers = mins.map(function (s) { return s.name; });
+      }
     }
 
     var entry = {
@@ -3277,31 +3241,6 @@
       autoHighlightScoreWinners();
     }
   });
-  $('scformrows').addEventListener('change', function (e) {
-    if (e.target && e.target.classList && e.target.classList.contains('sc-pin')) {
-      var row = e.target.closest('.sc-prow');
-      if (row) {
-        row.classList.toggle('out', !e.target.checked);
-        if (!e.target.checked) {
-          var btn = row.querySelector('.sc-crown');
-          if (btn) btn.setAttribute('aria-pressed', 'false');
-          row.classList.remove('winner');
-        }
-      }
-      autoHighlightScoreWinners();
-    }
-  });
-  $('scformrows').addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.sc-crown') : null;
-    if (!btn) return;
-    var row = btn.closest('.sc-prow');
-    var chk = row && row.querySelector('.sc-pin');
-    if (chk && !chk.checked) { chk.checked = true; row.classList.remove('out'); }
-    scManualWinner = true;
-    var on = btn.getAttribute('aria-pressed') !== 'true';
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (row) row.classList.toggle('winner', on);
-  });
   $('sctie').addEventListener('click', function (e) {
     var pill = e.target.closest ? e.target.closest('.sc-tie-pill') : null;
     if (!pill) return;
@@ -3314,12 +3253,10 @@
         if (scTieState.top[nm]) { delete scTieState.top[nm]; delete scTieState.bottom[nm]; }
         else { scTieState.top[nm] = 1; scTieState.bottom[nm] = 1; }
       }
-      scManualWinner = false;
     } else if (group === 'top') {
       if (isSame) scTieState.top = {};
       else if (scTieState.top[nm]) delete scTieState.top[nm];
       else scTieState.top[nm] = 1;
-      scManualWinner = false;
     } else if (group === 'bottom') {
       if (isSame) scTieState.bottom = {};
       else if (scTieState.bottom[nm]) delete scTieState.bottom[nm];
