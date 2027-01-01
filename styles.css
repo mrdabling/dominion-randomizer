@@ -192,10 +192,9 @@ body.rulock {
 
 /* Sticky frosted iOS title bar (always-pinned corner actions + scroll-linked frosted glass) */
 .navbar {
-  --nav-glass: 0;
   --nav-pill: 1;
-  --title-dy: 43px;
-  --title-scale: 1;
+  --title-travel: 43px;
+  --title-target-scale: 0.68;
   position: fixed;
   top: 0;
   left: 0;
@@ -209,20 +208,16 @@ body.rulock {
   pointer-events: none;
   transform: translateZ(0);
 }
-.navbar::before {
-  content: "";
+.navbar-bg {
   position: absolute;
   inset: 0;
   background: var(--glass);
   -webkit-backdrop-filter: blur(22px) saturate(1.35);
   backdrop-filter: blur(22px) saturate(1.35);
   border-bottom: 1px solid var(--glass-border);
-  opacity: var(--nav-glass);
+  opacity: 0;
   pointer-events: none;
   will-change: opacity;
-}
-.navbar.on {
-  pointer-events: auto;
 }
 .navbar-inner {
   width: 100%;
@@ -249,11 +244,10 @@ body.rulock {
   pointer-events: none;
   white-space: nowrap;
   transform-origin: center center;
-  transform: translate3d(-50%, calc(-50% + var(--title-dy)), 0) scale(var(--title-scale));
+  transform: translate3d(-50%, calc(-50% + var(--title-travel)), 0) scale(1);
   will-change: transform;
-}
-.navbar.on .navbar-title {
-  text-shadow: var(--nav-shadow);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 .navbar .icon-btn {
   position: relative;
@@ -281,12 +275,11 @@ body.rulock {
   opacity: var(--nav-pill);
   pointer-events: none;
   z-index: -1;
+  will-change: opacity;
 }
 
 /* Hero header (seamless single-title scroll morph into compact navbar) */
 header.hero {
-  --hero-p: 0;
-  --hero-meta-o: 1;
   position: relative;
   text-align: center;
   margin: 0 calc(-1 * max(14px, env(safe-area-inset-right))) 10px calc(-1 * max(14px, env(safe-area-inset-left)));
@@ -302,8 +295,6 @@ header.hero {
   padding: 0 54px;
   color: var(--accent);
   margin-bottom: 4px;
-  opacity: var(--hero-meta-o);
-  transform: translate3d(0, calc(var(--hero-p) * -6px), 0) scale(calc(1 - var(--hero-p) * 0.08));
   will-change: transform, opacity;
 }
 .crest .line {
@@ -339,9 +330,46 @@ header.hero {
   text-transform: uppercase;
   color: var(--gold);
   margin-top: 4px;
-  opacity: var(--hero-meta-o);
-  transform: translate3d(0, calc(var(--hero-p) * -6px), 0);
   will-change: transform, opacity;
+}
+
+/* Native compositor-driven scroll morph (120fps ProMotion, zero JS scroll lag) */
+@keyframes navTitleMorph {
+  from { transform: translate3d(-50%, calc(-50% + var(--title-travel)), 0) scale(1); }
+  to { transform: translate3d(-50%, -50%, 0) scale(var(--title-target-scale)); }
+}
+@keyframes navGlassIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes navPillOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes heroMetaOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(0, -6px, 0); }
+}
+html.sda .navbar-title {
+  animation: navTitleMorph linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0px 44px;
+}
+html.sda .navbar-bg {
+  animation: navGlassIn linear both;
+  animation-timeline: scroll(root);
+  animation-range: 6px 44px;
+}
+html.sda .navbar .icon-btn::before {
+  animation: navPillOut linear both;
+  animation-timeline: scroll(root);
+  animation-range: 4px 32px;
+}
+html.sda .crest,
+html.sda .eyebrow {
+  animation: heroMetaOut linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0px 30px;
 }
 
 h2 {

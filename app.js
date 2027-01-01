@@ -3667,12 +3667,16 @@
   // Seamless single-title Large Header -> Compact frosted navbar morph on scroll
   (function () {
     var hero = document.querySelector('header.hero'), heroTitle = $('herotitle');
-    var nav = $('navbar'), navInner = nav ? nav.querySelector('.navbar-inner') : null, navTitle = $('navtitle');
-    var tick = false, heroCenterY = 0, navCenterY = 0, travel = 43, targetScale = 0.68;
+    var crest = hero ? hero.querySelector('.crest') : null;
+    var eyebrow = hero ? hero.querySelector('.eyebrow') : null;
+    var nav = $('navbar'), navBg = $('navbg'), navInner = nav ? nav.querySelector('.navbar-inner') : null, navTitle = $('navtitle');
+    var useSda = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+    var heroCenterY = 0, navCenterY = 0, travel = 43, targetScale = 0.68;
+    if (useSda) document.documentElement.classList.add('sda');
+
     function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-    function smooth(v) { var t = clamp01(v); return t * t * (3 - 2 * t); }
     function measure() {
-      if (!heroTitle || !navInner || !navTitle) return;
+      if (!heroTitle || !navInner || !navTitle || !nav) return;
       var hr = heroTitle.getBoundingClientRect();
       var nr = navInner.getBoundingClientRect();
       heroCenterY = hr.top + (window.scrollY || 0) + hr.height / 2;
@@ -3683,35 +3687,46 @@
       var natW = navTitle.scrollWidth || navTitle.offsetWidth || 240;
       var availW = Math.max(140, nr.width - 108);
       targetScale = Math.min(1, compactFs / largeFs, availW / natW);
+
+      nav.style.setProperty('--title-travel', travel.toFixed(2) + 'px');
+      nav.style.setProperty('--title-target-scale', targetScale.toFixed(4));
+      if (useSda) {
+        var tr = travel.toFixed(1) + 'px';
+        navTitle.style.animationRange = '0px ' + tr;
+        if (navBg) navBg.style.animationRange = (travel * 0.14).toFixed(1) + 'px ' + tr;
+        var metaEnd = (travel * 0.68).toFixed(1) + 'px';
+        if (crest) crest.style.animationRange = '0px ' + metaEnd;
+        if (eyebrow) eyebrow.style.animationRange = '0px ' + metaEnd;
+      }
     }
     function sync() {
-      tick = false;
+      if (useSda || !navTitle || !nav) return;
       var rawY = window.scrollY || 0;
       var y = Math.max(0, rawY);
       var p = clamp01(y / travel);
       var dy = rawY < 0 ? (travel - rawY) : (travel * (1 - p));
-      var sc = 1 - (1 - targetScale) * smooth(p);
+      var sc = 1 - (1 - targetScale) * p;
+      var metaO = 1 - clamp01(p / 0.68);
+      var metaY = (-6 * clamp01(p / 0.68)).toFixed(2);
+      var glassO = clamp01((p - 0.14) / 0.86);
+      var pillO = 1 - clamp01((p - 0.10) / 0.62);
 
-      var heroMetaO = 1 - smooth(p / 0.65);
-      var navGlass = smooth((p - 0.12) / 0.78);
-      var navPill = 1 - smooth((p - 0.10) / 0.60);
-
-      hero.style.setProperty('--hero-p', p.toFixed(4));
-      hero.style.setProperty('--hero-meta-o', heroMetaO.toFixed(4));
-
-      nav.style.setProperty('--title-dy', dy.toFixed(2) + 'px');
-      nav.style.setProperty('--title-scale', sc.toFixed(4));
-      nav.style.setProperty('--nav-glass', navGlass.toFixed(4));
-      nav.style.setProperty('--nav-pill', navPill.toFixed(4));
-
-      nav.classList.toggle('on', navGlass > 0.12);
+      navTitle.style.transform = 'translate3d(-50%, calc(-50% + ' + dy.toFixed(2) + 'px), 0) scale(' + sc.toFixed(4) + ')';
+      if (navBg) navBg.style.opacity = glassO.toFixed(3);
+      nav.style.setProperty('--nav-pill', pillO.toFixed(3));
+      if (crest) {
+        crest.style.opacity = metaO.toFixed(3);
+        crest.style.transform = 'translate3d(0,' + metaY + 'px,0)';
+      }
+      if (eyebrow) {
+        eyebrow.style.opacity = metaO.toFixed(3);
+        eyebrow.style.transform = 'translate3d(0,' + metaY + 'px,0)';
+      }
     }
     function onLayout() { measure(); sync(); }
-    window.addEventListener('scroll', function () {
-      if (tick) return;
-      tick = true;
-      requestAnimationFrame(sync);
-    }, { passive: true });
+    if (!useSda) {
+      window.addEventListener('scroll', sync, { passive: true });
+    }
     window.addEventListener('resize', onLayout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(onLayout);
     onLayout();
