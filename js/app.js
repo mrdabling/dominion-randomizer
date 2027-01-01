@@ -162,18 +162,29 @@
       return '<span class="cost' + (k ? ' ci' : '') + '" data-c="' + esc(Core.fmt(c.cost)) + '">' + (k || esc(Core.fmt(c.cost))) + '</span>';
     })() : '';
     var isLocked = !isL && !!S.locked[c.name];
+    var isChanged = Core.isChangedFromBase(c, !!isL, S.baseK, S.baseLS);
+    var chKind = isChanged ? (S.changeKinds[(isL ? 'L:' : 'K:') + c.name] || (isL ? 'changed' : 'reroll')) : '';
+    var chLabel = chKind === 'swap' ? 'Swapped' : (chKind === 'changed' ? 'Changed' : 'Rerolled');
+    var chIcon = chKind === 'swap' ? SVG.swap : SVG.reroll;
+    var chTip = S.setName ? 'Changed from standard set' : 'Changed from base seed';
+    var flags = [];
+    if (isChanged) flags.push('<span class="rerolled-lab" title="' + esc(chTip) + '">' + chIcon + ' ' + chLabel + '</span>');
+    if (isLocked) flags.push('<span class="locklab">' + SVG.lock + ' Locked</span>');
+    var flagsHtml = flags.length ? '<div class="card-flags">' + flags.join('') + '</div>' : '';
+
     var lockBtn = isL ? '' : '<button type="button" class="s btn-ico' + (isLocked ? ' locked-on' : '') + '" data-a="lock" data-i="' + i + '" aria-pressed="' + (isLocked ? 'true' : 'false') + '" aria-label="' + (isLocked ? 'Unlock ' : 'Lock ') + esc(plain) + '" title="' + (isLocked ? 'Unlock' : 'Lock') + '">' + (isLocked ? SVG.lock : SVG.unlock) + '</button>';
     var popBtns = '<button type="button" class="s" data-a="swap" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '">' + SVG.swap + ' Swap ' + (isL ? 'landscape' : 'card') + '…</button>' +
       '<button type="button" class="s danger" data-a="ban" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '">' + SVG.ban + ' Ban</button>';
     var more = '<div class="menu"><button type="button" class="s btn-ico" data-a="more" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '" aria-expanded="false" aria-label="More actions for ' + esc(plain) + '" title="More">' + SVG.more + '</button><div class="pop">' + popBtns + '</div></div>';
+    var ariaLbl = esc(plain) + (isChanged ? ', ' + chTip.toLowerCase() : '') + (isLocked ? ', locked' : '') + ', open rules';
 
-    return '<div class="card' + (isL ? ' land' : '') + (c.name.indexOf('/') >= 0 ? ' split' : '') + (isLocked ? ' lock' : '') + (bar === '#f3efe6' ? ' bar-white' : '') + '" data-name="' + esc(c.name) + '" role="button" tabindex="0" aria-label="' + esc(plain) + ', open rules" style="border-top-color:' + bar + (S.dealNext ? ';--n:' + (S.dealSeq++) : '') + '">' +
+    return '<div class="card' + (isL ? ' land' : '') + (c.name.indexOf('/') >= 0 ? ' split' : '') + (isChanged ? ' rerolled' : '') + (isLocked ? ' lock' : '') + (bar === '#f3efe6' ? ' bar-white' : '') + '" data-name="' + esc(c.name) + '" role="button" tabindex="0" aria-label="' + ariaLbl + '" style="border-top-color:' + bar + (S.dealNext ? ';--n:' + (S.dealSeq++) : '') + '">' +
       '<div class="hd"><b>' + title + '</b>' + costHtml + '</div>' +
       '<div class="set">' + Core.gi(c.set) + '<span>' + esc(c.set) + '</span></div>' +
       '<div class="ty">' + esc(ty) + '</div>' +
       pile +
       (tg ? '<div class="tags">' + esc(tg) + '</div>' : '') +
-      (isLocked ? '<div class="locklab">' + SVG.lock + ' Locked</div>' : '') +
+      flagsHtml +
       '<div class="acts">' +
       '<button type="button" class="s btn-reroll" data-a="re" data-i="' + i + '" data-l="' + (isL ? 1 : 0) + '" aria-label="Reroll ' + esc(plain) + '">' + SVG.reroll + ' Reroll</button>' +
       lockBtn + more +
@@ -1114,7 +1125,7 @@
       S.locked = prev.locked;
       $('jpplayers').value = $('players').value;
       if (prev.snap) Engine.restore(prev.snap);
-      else { S.K = []; S.LS = []; render(); }
+      else { S.K = []; S.LS = []; S.baseK = []; S.baseLS = []; S.changeKinds = {}; render(); }
       $('seed').value = prev.seed;
       S.seedPinned = !!String(prev.seed || '').trim();
       showOpts();

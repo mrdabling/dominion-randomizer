@@ -409,3 +409,32 @@ test('mergeBackupData() remaps player IDs across v1/v2 imports and carries over 
   const eve = workParty.players.find((x) => x.name === 'Eve');
   assert.deepEqual(workParty.lastTurnPick, { matchId: 'm_work_1', first: eve.id });
 });
+
+test('isChangedFromBase() and hasBaseChanges() track rerolled cards, landscapes, and retargeted traits', () => {
+  const village = { name: 'Village' };
+  const chapel = { name: 'Chapel' };
+  const moat = { name: 'Moat' };
+  const alms = { name: 'Alms', kind: 'Event' };
+  const borrow = { name: 'Borrow', kind: 'Event' };
+  const traitOrig = { name: 'Cursed', kind: 'Trait', note: 'on Village' };
+  const traitMoved = { name: 'Cursed', kind: 'Trait', note: 'on Moat' };
+
+  const baseK = ['Village', 'Chapel'];
+  const baseLS = [Core.landBaseKey(alms), Core.landBaseKey(traitOrig)];
+
+  assert.equal(Core.isChangedFromBase(village, false, baseK, baseLS), false);
+  assert.equal(Core.isChangedFromBase(moat, false, baseK, baseLS), true);
+  assert.equal(Core.isChangedFromBase(alms, true, baseK, baseLS), false);
+  assert.equal(Core.isChangedFromBase(borrow, true, baseK, baseLS), true);
+  assert.equal(Core.isChangedFromBase(traitOrig, true, baseK, baseLS), false);
+  assert.equal(Core.isChangedFromBase(traitMoved, true, baseK, baseLS), true);
+
+  assert.equal(Core.hasBaseChanges([village, chapel], [alms, traitOrig], baseK, baseLS), false);
+  assert.equal(Core.hasBaseChanges([moat, chapel], [alms, traitOrig], baseK, baseLS), true);
+  assert.equal(Core.hasBaseChanges([village, chapel], [alms, traitMoved], baseK, baseLS), true);
+
+  // Backward compatibility: empty base arrays never flag cards as changed
+  assert.equal(Core.isChangedFromBase(moat, false, [], []), false);
+  assert.equal(Core.hasBaseChanges([moat, chapel], [borrow], [], []), false);
+});
+

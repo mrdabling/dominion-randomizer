@@ -809,6 +809,9 @@
 
       S.K = best;
       pickLand();
+      S.baseK = S.K.map(function (c) { return c.name; });
+      S.baseLS = S.LS.map(Core.landBaseKey);
+      S.changeKinds = {};
       setup();
       S.dealNext = true;
       App.ui.render();
@@ -856,6 +859,22 @@
         picks: Core.cloneSnap(S.setupPicks),
         settings: settings()
       };
+      if (Core.hasBaseChanges(S.K, S.LS, S.baseK, S.baseLS)) {
+        snap.baseK = S.baseK.slice();
+        snap.baseLS = S.baseLS.slice();
+        var activeKinds = {};
+        S.K.forEach(function (c) {
+          if (Core.isChangedFromBase(c, false, S.baseK, S.baseLS) && S.changeKinds['K:' + c.name]) {
+            activeKinds['K:' + c.name] = S.changeKinds['K:' + c.name];
+          }
+        });
+        S.LS.forEach(function (l) {
+          if (Core.isChangedFromBase(l, true, S.baseK, S.baseLS) && S.changeKinds['L:' + l.name]) {
+            activeKinds['L:' + l.name] = S.changeKinds['L:' + l.name];
+          }
+        });
+        if (Object.keys(activeKinds).length) snap.changeKinds = activeKinds;
+      }
       if (S.setName) {
         snap.setName = S.setName;
         snap.setChanged = S.setChanged ? 1 : 0;
@@ -899,6 +918,9 @@
         if (x.note) l.note = x.note;
         return l;
       }).filter(Boolean);
+      S.baseK = Array.isArray(snap.baseK) ? snap.baseK.map(Core.canon) : S.K.map(function (c) { return c.name; });
+      S.baseLS = Array.isArray(snap.baseLS) ? snap.baseLS.slice() : S.LS.map(Core.landBaseKey);
+      S.changeKinds = (snap.changeKinds && typeof snap.changeKinds === 'object') ? Object.assign({}, snap.changeKinds) : {};
       S.locked = {};
       (snap.locked || []).forEach(function (n) { S.locked[Core.canon(n)] = 1; });
       S.setName = snap.setName || '';
@@ -936,6 +958,9 @@
         if (tr) l.note = 'on ' + tr.on;
         return l;
       }).filter(Boolean);
+      S.baseK = S.K.map(function (c) { return c.name; });
+      S.baseLS = S.LS.map(Core.landBaseKey);
+      S.changeKinds = {};
       S.locked = {};
       S.setName = s.n;
       S.setChanged = 0;
@@ -990,6 +1015,7 @@
             if (tgt) next.note = 'on ' + tgt.name;
           }
           S.LS[i] = next;
+          S.changeKinds['L:' + next.name] = 'reroll';
           if (S.setName) S.setChanged = 1;
           App.ui.animateSwap(next.name, function () { showSwap(next.name); App.ui.touchHist(prevL); App.ui.showUndo(undoMsg || 'Landscape rerolled.'); }, [oldLandName], false);
           return true;
@@ -1002,6 +1028,7 @@
         var oldCardName = S.K[i].name;
         delete S.locked[oldCardName];
         S.K[i] = b;
+        S.changeKinds['K:' + b.name] = 'reroll';
         syncLand();
         if (S.setName) S.setChanged = 1;
         App.ui.animateSwap(b.name, function () { showSwap(b.name); App.ui.touchHist(prevK); App.ui.showUndo(undoMsg || 'Card rerolled.'); }, [oldCardName], false);
@@ -1026,6 +1053,7 @@
           if (tgt) next.note = 'on ' + tgt.name;
         }
         S.LS[i] = next;
+        S.changeKinds['L:' + next.name] = 'swap';
         if (S.setName) S.setChanged = 1;
         App.ui.animateSwap(next.name, function () { showSwap(next.name); App.ui.touchHist(prev); App.ui.showUndo('Swapped in ' + next.name + '.'); }, [oldL], false);
         return;
@@ -1034,6 +1062,7 @@
       var oldC = S.K[i].name;
       delete S.locked[oldC];
       S.K[i] = replacement;
+      S.changeKinds['K:' + replacement.name] = 'swap';
       syncLand();
       if (S.setName) S.setChanged = 1;
       App.ui.animateSwap(replacement.name, function () { showSwap(replacement.name); App.ui.touchHist(prev); App.ui.showUndo('Swapped in ' + replacement.name + '.'); }, [oldC], false);
@@ -1056,6 +1085,7 @@
       }
       var prev = App.ui.currentKey();
       S.LS = next;
+      next.forEach(function (l) { S.changeKinds['L:' + l.name] = 'reroll'; });
       if (S.setName) S.setChanged = 1;
       var nextNames = next.map(function (l) { return l.name; });
       App.ui.animateSwap(nextNames, function () { S.flipNames = nextNames.slice(); showSwap(''); App.ui.touchHist(prev); App.ui.showUndo('Landscapes rerolled.'); }, avoid, false);

@@ -283,11 +283,45 @@
     };
   }
 
+  function landBaseKey(l) {
+    if (!l) return '';
+    return l.name + (l.kind === 'Trait' && l.note ? '|' + l.note : '');
+  }
+
+  function isChangedFromBase(item, isL, baseK, baseLS) {
+    if (!item) return false;
+    if (isL) {
+      if (!Array.isArray(baseLS) || !baseLS.length) return false;
+      return baseLS.indexOf(landBaseKey(item)) < 0;
+    }
+    if (!Array.isArray(baseK) || !baseK.length) return false;
+    return baseK.indexOf(canon(item.name)) < 0;
+  }
+
+  function hasBaseChanges(K, LS, baseK, baseLS) {
+    if (Array.isArray(baseK) && baseK.length) {
+      if (K.length !== baseK.length) return true;
+      for (var i = 0; i < K.length; i++) {
+        if (baseK.indexOf(canon(K[i].name)) < 0) return true;
+      }
+    }
+    if (Array.isArray(baseLS) && baseLS.length) {
+      if (LS.length !== baseLS.length) return true;
+      for (var j = 0; j < LS.length; j++) {
+        if (baseLS.indexOf(landBaseKey(LS[j])) < 0) return true;
+      }
+    }
+    return false;
+  }
+
   /* ---- Shared App State ---- */
   App.state = {
     bootTime: Date.now(),
     K: [],
     LS: [],
+    baseK: [],
+    baseLS: [],
+    changeKinds: {},
     locked: {},
     banned: {},
     bannedVer: 0,
@@ -343,6 +377,9 @@
     newId: newId,
     preview: preview,
     histKey: histKey,
+    landBaseKey: landBaseKey,
+    isChangedFromBase: isChangedFromBase,
+    hasBaseChanges: hasBaseChanges,
     buildIndexes: buildIndexes,
     cardByName: idx.cardByName,
     landByName: idx.landByName,
