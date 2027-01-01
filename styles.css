@@ -445,12 +445,24 @@ summary:active { background: var(--accent-soft); }
   height: 8px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.18s ease;
-  margin-right: 4px;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+  margin-right: 6px;
   opacity: 0.72;
 }
-details[open] > summary .chev { transform: rotate(45deg); }
+details[open] > summary .chev { transform: translateY(2px) rotate(-135deg); }
+.drawer-cue {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--accent);
+}
 #setsum, #optsum, #stdsum, #histsun, #savedsum, #guidesum, #setupsum, #scoresum, #infosum {
   font-weight: 500;
   margin-top: 2px;
